@@ -45,8 +45,8 @@ export class SurveyFileContentValidationV2 extends Validation {
             type: string().matches(/(plsv)/),
             data: object({
                 ...Object.values(DataFields)
-                    .reduce((obj, key) => ({
-                        ...obj,
+                    .reduce((objInner, key) => ({
+                        ...objInner,
                         [key]: array().of(array())
                     }), {}),
                 [DataFields.SURVEY]: this.surveyFileSchemas[DataFields.SURVEY]
@@ -94,8 +94,8 @@ export class SurveyFileContentValidationV2 extends Validation {
             type: mixed().is(['plsv']).required(),
             data: object({
                 ...Object.values(DataFields)
-                    .reduce((obj, key) => ({
-                        ...obj,
+                    .reduce((objInner2, key) => ({
+                        ...objInner2,
                         [key]: array().of(array()).compact(v => {
                             if (key === DataFields.SUBITEMS) {
                                 const typeValid = this.subitemType.isValidSync(v[3])

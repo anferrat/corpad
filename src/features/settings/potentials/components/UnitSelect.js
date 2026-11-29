@@ -6,7 +6,7 @@ import { PotentialUnitLabels, PotentialUnitDescriptionLabels } from "../../../..
 import { translate } from '../../../../localization'
 
 const UnitSelect = ({ unit, updateUnit }) => {
-    const itemList = React.useMemo(() => Object.values(PotentialUnits).map(unit => ({ index: unit, item: `${PotentialUnitDescriptionLabels[unit]} (${PotentialUnitLabels[unit]})` })), [])
+    const itemList = React.useMemo(() => Object.values(PotentialUnits).map(unitInner => ({ index: unitInner, item: `${PotentialUnitDescriptionLabels[unitInner]} (${PotentialUnitLabels[unitInner]})` })), [])
     return (
         <Select
             style={styles.select}

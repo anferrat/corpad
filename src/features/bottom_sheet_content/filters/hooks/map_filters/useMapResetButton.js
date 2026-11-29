@@ -9,7 +9,7 @@ export const useMapResetButton = ({ closeSheet }) => {
     const onResetPress = useCallback(() => {
         closeSheet()
         dispatch(resetMapFilters())
-    }, [])
+    }, [dispatch, closeSheet])
 
     return {
         onResetPress,

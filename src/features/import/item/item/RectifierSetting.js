@@ -12,7 +12,7 @@ const RectifierSetting = () => {
     const setSetting = React.useCallback((value) => {
         if (value !== setting)
             dispatch(setImportItemSetting('tapSetting', value))
-    }, [setting])
+    }, [setting, dispatch])
 
     return (
         <View>

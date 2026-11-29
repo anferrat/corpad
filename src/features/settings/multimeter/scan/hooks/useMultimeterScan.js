@@ -27,7 +27,7 @@ const useMultimeterScan = ({ initialBleState }) => {
 
     const onPaywallShow = useCallback(() => {
         dispatch(showPaywall())
-    }, [])
+    }, [dispatch])
 
     useEffect(() => {
         componentMounted.current = true
@@ -107,9 +107,9 @@ const useMultimeterScan = ({ initialBleState }) => {
                 errorHandler(status)
             }
         }
-    }, [scanning, isBluetoothOn, connecting])
+    }, [scanning, isBluetoothOn, connecting, hideModal])
 
-    const onShowModal = useCallback(() => isPro ? showModal() : onPaywallShow(), [isPro])
+    const onShowModal = useCallback(() => isPro ? showModal() : onPaywallShow(), [isPro, showModal])
 
     return {
         visible,

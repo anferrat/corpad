@@ -69,8 +69,8 @@ export class SubitemImport {
     convertKeys(subitemData, keyMap) {
         const { sideA, sideB, pipelineCardKey } = subitemData
         if (sideA && sideB) {
-            const convertSide = (side, keyMap) =>
-                side.map(key => keyMap.get(key))
+            const convertSide = (side, keyMapInner) =>
+                side.map(key => keyMapInner.get(key))
                     .filter(id => id !== undefined)
             return {
                 sideA: convertSide(sideA, keyMap),

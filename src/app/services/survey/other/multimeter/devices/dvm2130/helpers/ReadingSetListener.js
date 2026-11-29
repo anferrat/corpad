@@ -133,7 +133,7 @@ export class ReadingSetListener {
     addListener(callback, id, getCurrentRange, cycleTime, rate, mode) {
         const numberOfReadings = Math.ceil(cycleTime / this._getOffset(rate))
         let isListenerActive = true
-        let remove = () => isListenerActive = false
+        let remove = () => { isListenerActive = false }
         let getIsListenerActive = () => isListenerActive
         try {
             this._extractValues(callback, id, getCurrentRange, numberOfReadings, mode, rate, getIsListenerActive, remove)

@@ -12,11 +12,11 @@ export class MultimeterStatusListener {
                 callback({ isConnected: status })
         }
 
-        const onAppStateChange = async (callback) => {
+        const onAppStateChange = async (callbackInner) => {
             try {
                 if (peripheralId !== null) {
                     const status = await this.bluetoothRepo.isDeviceConnected(peripheralId)
-                    callback({ isConnected: status })
+                    callbackInner({ isConnected: status })
                 }
             }
             catch { }

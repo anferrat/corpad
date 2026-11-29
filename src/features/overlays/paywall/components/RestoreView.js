@@ -1,4 +1,4 @@
-import { Button, Text } from '@ui-kitten/components'
+import { Text } from '@ui-kitten/components'
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
 import Pressable from '../../../../components/Pressable'

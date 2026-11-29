@@ -14,7 +14,7 @@ const pipeAccessory = {
 const PLCard = ({ pipelineList, data, itemId, subitemId, update, validate }) => {
     const { name, defaultName, valid, wireColor, wireGauge, pipelineId } = data
 
-    const itemList = useMemo(() => pipelineList.map(({ id, name }) => ({ item: name, id })), [pipelineList])
+    const itemList = useMemo(() => pipelineList.map(({ id, name: nameInner }) => ({ item: nameInner, id })), [pipelineList])
 
     const selectedIndex = useMemo(() => {
         const index = itemList.findIndex(({ id }) => pipelineId === id)

@@ -9,8 +9,8 @@ import { PipeDiameterLabels, PipelineMaterialLabels, PipelineProductLabels } fro
 
 const PL = ({ update, validate, data }) => {
     const { name, defaultName, valid, licenseNumber, coating, material, nps, product, comment } = data
-    const pipeMaterials = React.useMemo(() => Object.values(PipelineMaterials).map(material => ({ item: PipelineMaterialLabels[material], index: material })), [])
-    const pipeProducts = React.useMemo(() => Object.values(PipelineProducts).map(product => ({ item: PipelineProductLabels[product], index: product })), [])
+    const pipeMaterials = React.useMemo(() => Object.values(PipelineMaterials).map(materialInner => ({ item: PipelineMaterialLabels[materialInner], index: materialInner })), [])
+    const pipeProducts = React.useMemo(() => Object.values(PipelineProducts).map(productInner => ({ item: PipelineProductLabels[productInner], index: productInner })), [])
     const pipeDiameters = React.useMemo(() => Object.values(PipeDiameters).map(diameter => ({ item: PipeDiameterLabels[diameter], index: diameter })), [])
     return (
         <View style={globalStyle.card}>

@@ -11,8 +11,8 @@ export class SurveyFileRepo extends SQLiteRepository {
     async getList(isCloud) {
         try {
             const result = await this.runSingleQueryTransaction('SELECT * FROM surveyFiles WHERE isCloud=?', [isCloud])
-            return super.generateArray(result.rows.length, result.rows.item).map(({ uid, name, filename, cloudId, path, hash, isCloud, timeModified, assetCount, tpCount, rtCount, plCount, successRate }) =>
-                new SurveyFile(uid, filename, isCloud, hash, path, cloudId, timeModified, name, tpCount, plCount, rtCount, successRate, assetCount))
+            return super.generateArray(result.rows.length, result.rows.item).map(({ uid, name, filename, cloudId, path, hash, isCloud: isCloudInner, timeModified, assetCount, tpCount, rtCount, plCount, successRate }) =>
+                new SurveyFile(uid, filename, isCloudInner, hash, path, cloudId, timeModified, name, tpCount, plCount, rtCount, successRate, assetCount))
         }
         catch (er) {
             throw new Error(errors.DATABASE, 'Unable to get survey file list', er)

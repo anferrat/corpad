@@ -18,7 +18,7 @@ const RSCard = ({ pipelineList, data, itemId, subitemId, update, validate }) => 
 
     const onSelectSize = React.useCallback((index) => update(index, 'nps'), [update])
 
-    const itemList = useMemo(() => pipelineList.map(({ id, name }) => ({ item: name, id })), [pipelineList])
+    const itemList = useMemo(() => pipelineList.map(({ id, name: nameInner }) => ({ item: nameInner, id })), [pipelineList])
 
     const selectedIndex = useMemo(() => {
         const index = itemList.findIndex(({ id }) => pipelineId === id)

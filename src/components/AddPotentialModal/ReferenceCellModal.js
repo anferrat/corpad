@@ -12,10 +12,10 @@ const ReferenceCellModal = ({ referenceCellList, itemList, onSelect, dismiss, se
     const portableList = list.filter(referenceCell => referenceCellList[referenceCell.index].isPortable).map(rc => rc.index)
     const stationaryList = list.filter(referenceCell => !referenceCellList[referenceCell.index].isPortable).map(rc => rc.index)
 
-    const genReferenceCellList = React.useCallback((list) => {
-        if (list.length === 0)
+    const genReferenceCellList = React.useCallback((listInner) => {
+        if (listInner.length === 0)
             return <Text appearance='hint' style={styles.emptyValue}>{translatePotentialSelection('noAvailableOptions')}</Text>
-        else return list.map(rc => (
+        else return listInner.map(rc => (
             <PoitentialListItem
                 key={`Reference cell-${referenceCellList[rc].id}`}
                 icon='RE'

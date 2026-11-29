@@ -18,7 +18,7 @@ const CNCard = ({ subitemList, itemId, subitemId, data, update, validate, valida
 
     const itemList = React.useMemo(() =>
         subitemList.filter(({ type }) => ~couponAttachmentTypes.indexOf(type))
-            .map(({ id, name, type }) => ({ item: name, id, type })),
+            .map(({ id, name: nameInner, type }) => ({ item: nameInner, id, type })),
         [subitemList])
 
     const selectedIndex = React.useMemo(() => {

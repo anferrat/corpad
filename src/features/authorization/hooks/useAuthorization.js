@@ -18,7 +18,7 @@ const useAuthorization = () => {
             ({ userName }) => {
                 dispatch(updateSession(true, false, userName))
             })
-    }, [])
+    }, [dispatch])
 
     return {
         signing,

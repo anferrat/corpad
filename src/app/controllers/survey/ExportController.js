@@ -3,9 +3,9 @@ import { GetExportItemProperties } from "../../services/survey/manager/export/cs
 import { GetExportPotentailPropertiesData } from "../../services/survey/manager/export/csv/GetExportPotentialPropertiesData"
 import { GetExportSubitemProperties } from "../../services/survey/manager/export/csv/GetExportSubitemProperties"
 import { Controller } from "../../utils/Controller"
-import { commaSeparatedFileParser, fileNameGenerator, geoParser } from "../_instances/general_services"
-import { listPresenter } from "../_instances/presenters"
-import { assetRepo, fileSystemRepo, mapLayerRepo, pipelineRepo, potentialRepo, potentialTypeRepo, rectifierRepo, referenceCellRepo, surveyRepo, testPointRepo } from "../_instances/repositories"
+import { commaSeparatedFileParser, fileNameGenerator as sharedFileNameGenerator } from "../_instances/general_services"
+import { listPresenter as sharedListPresenter } from "../_instances/presenters"
+import { assetRepo as sharedAssetRepo, fileSystemRepo as sharedFileSystemRepo, mapLayerRepo as sharedMapLayerRepo, pipelineRepo as sharedPipelineRepo, potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, rectifierRepo as sharedRectifierRepo, referenceCellRepo as sharedReferenceCellRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../_instances/repositories"
 import { surveyOperationLock } from "../_instances/survey_operation"
 
 
@@ -50,20 +50,20 @@ class ExportController extends Controller {
 }
 
 const exportController = new ExportController(
-    pipelineRepo,
-    referenceCellRepo,
-    potentialTypeRepo,
-    listPresenter,
-    testPointRepo,
-    rectifierRepo,
-    potentialRepo,
-    potentialTypeRepo,
-    fileSystemRepo,
-    surveyRepo,
+    sharedPipelineRepo,
+    sharedReferenceCellRepo,
+    sharedPotentialTypeRepo,
+    sharedListPresenter,
+    sharedTestPointRepo,
+    sharedRectifierRepo,
+    sharedPotentialRepo,
+    sharedPotentialTypeRepo,
+    sharedFileSystemRepo,
+    sharedSurveyRepo,
     commaSeparatedFileParser,
-    fileNameGenerator,
-    assetRepo,
-    mapLayerRepo,
+    sharedFileNameGenerator,
+    sharedAssetRepo,
+    sharedMapLayerRepo,
     surveyOperationLock
 )
 

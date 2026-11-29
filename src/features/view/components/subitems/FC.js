@@ -16,7 +16,11 @@ const FC = ({
     selectedCaptureField,
     isMultimeterCaptureLoading
 }) => {
-    const { potentials, type, name, description } = data
+    const {
+  potentials,
+  type,
+  name
+} = data
 
     return (
         <>

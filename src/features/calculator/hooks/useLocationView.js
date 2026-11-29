@@ -5,8 +5,8 @@ import validation from "../../../helpers/validation"
 const useLocationView = (setCalculatorData, setCoordValid, latitude, longitude) => {
     const { visible, showModal, hideModal } = useModal()
 
-    const updateLatAndLon = useCallback((latitude, longitude) => {
-        setCalculatorData({ latitude, longitude })
+    const updateLatAndLon = useCallback((latitudeInner, longitudeInner) => {
+        setCalculatorData({ latitude: latitudeInner, longitude: longitudeInner })
         setCoordValid({ latitude: true, longitude: true })
     }, [])
 

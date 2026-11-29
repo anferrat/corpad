@@ -43,7 +43,7 @@ export class MultimeterModalDefaultParams {
                 switch (toggleStatus) {
                     case MultimeterToggleStatuses.POKIT.VOLTAGE:
                         const values = Object.values(MultimeterVoltageRanges.POKIT)
-                        const auto = values.pop()
+                        values.pop()
                         return {
                             modes: [MultimeterModes.POKIT.DC_VOLTS, MultimeterModes.POKIT.AC_VOLTS],
                             ranges: values

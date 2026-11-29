@@ -1,5 +1,5 @@
 import { Controller } from "../../../utils/Controller"
-import { unitConverter } from "../../_instances/general_services"
+import { unitConverter as sharedUnitConverter } from "../../_instances/general_services"
 
 class ConverterController extends Controller {
     constructor(unitConverter) {
@@ -32,7 +32,7 @@ class ConverterController extends Controller {
     }
 }
 
-const converterController = new ConverterController(unitConverter)
+const converterController = new ConverterController(sharedUnitConverter)
 
 export const convertAmps = ({ value, inputUnit, outputUnit }, onError, onSuccess) => converterController.convertAmps({ value, inputUnit, outputUnit }, onError, onSuccess)
 

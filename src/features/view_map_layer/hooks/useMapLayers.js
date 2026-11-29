@@ -38,7 +38,7 @@ const useMapLayers = ({ navigateToEditMapLayer, goBack }) => {
             if (status === 200)
                 dispatch(deleteMapLayer(index))
         }
-    }, [])
+    }, [dispatch])
 
     const onToggle = useCallback(async (layerId, name, color, comment, width, index, isVisible) => {
         dispatch(updateLoader(translateMapLayer('applyingSettings')))
@@ -49,14 +49,14 @@ const useMapLayers = ({ navigateToEditMapLayer, goBack }) => {
                 dispatch(resetActiveMapLayerMarker(layerId))
         }
         dispatch(hideLoader())
-    }, [])
+    }, [dispatch])
 
     const onAddLayer = useCallback(() => {
         isPro ?
             navigateToEditMapLayer(true)
             :
             dispatch(showPaywall())
-    }, [isPro])
+    }, [isPro, dispatch])
 
     return {
         visible,

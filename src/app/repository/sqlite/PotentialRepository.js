@@ -72,12 +72,12 @@ export class PotentialRepository extends SQLiteRepository {
 
     async updateList(potentials, subitemId) {
         try {
-            const [onDelete, onInsert, onSelect] = await super.runMultiQueryTransaction(tx => [
+            const [,, onSelect] = await super.runMultiQueryTransaction(tx => [
                 this.runQuery(tx, `DELETE FROM potentials WHERE cardId = ? `, [subitemId]),
                 potentials.length > 0 ? this.runQuery(tx,
                     `INSERT INTO potentials (id, uid, cardId, type, portableReferenceId, permanentReferenceid, value, oldValue) 
-                                VALUES ${potentials.map(({ id, uid, subitemId, potentialType, referenceCellId, value, isPortableReference, prevValue }) =>
-                        `(${id}, "${uid}", ${subitemId}, ${potentialType}, ${isPortableReference ? referenceCellId : null}, ${!isPortableReference ? referenceCellId : null}, ${value}, ${prevValue})`).join(', ')} `) : null,
+                                VALUES ${potentials.map(({ id, uid, subitemId: subitemIdInner, potentialType, referenceCellId, value, isPortableReference, prevValue }) =>
+                        `(${id}, "${uid}", ${subitemIdInner}, ${potentialType}, ${isPortableReference ? referenceCellId : null}, ${!isPortableReference ? referenceCellId : null}, ${value}, ${prevValue})`).join(', ')} `) : null,
                 this.runQuery(tx, `SELECT potentials.id, potentials.uid, potentials.value, potentials.type, potentials.permanentReferenceId, potentials.portableReferenceId, potentials.oldValue FROM potentials 
             INNER JOIN potentialTypes ON potentialTypes.id = potentials.type
             WHERE potentials.cardId=? 

@@ -3,7 +3,7 @@ import { SearchBar } from '../features/survey_search/index'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 
 
-export default SearchModalScreen = ({ navigation }) => {
+const SearchModalScreen = ({ navigation }) => {
     const navigateToView = (id, itemType) => navigation.navigate('ViewItem', { itemId: id, itemType: itemType })
     return (
         <SafeAreaProvider>
@@ -12,3 +12,5 @@ export default SearchModalScreen = ({ navigation }) => {
         </SafeAreaProvider>
     )
 }
+
+export default SearchModalScreen

@@ -128,7 +128,7 @@ export const getPreviewList = (data, fields, fieldIndex, fieldIndexList, importT
         return (data.filter((_, i) => i < NUMBER_OF_ELEMENTS)).map(dataRow => dataRow[fields[fieldIndex]]) ?? []
     }
     else if (importType === 3) {
-        return data.filter((_, i) => i < NUMBER_OF_ELEMENTS).map(dataRow => fieldIndexList.map(fieldIndex => dataRow[fields[fieldIndex]] ?? null).filter(v => v !== null).join(', '))
+        return data.filter((_, i) => i < NUMBER_OF_ELEMENTS).map(dataRow => fieldIndexList.map(fieldIndexInner => dataRow[fields[fieldIndexInner]] ?? null).filter(v => v !== null).join(', '))
     }
     else return []
 }

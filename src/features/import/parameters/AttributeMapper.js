@@ -1,5 +1,5 @@
 import React from 'react'
-import { Divider, Text } from '@ui-kitten/components'
+import { Text } from '@ui-kitten/components'
 import { View, StyleSheet } from 'react-native'
 import { fieldProperties } from '../../../constants/fieldProperties'
 import AttributeMapElement from './components/AttributeMapElement'

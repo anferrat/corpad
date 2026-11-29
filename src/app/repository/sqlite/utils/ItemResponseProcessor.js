@@ -1,6 +1,6 @@
 import { DisplayCardReading } from "../../../entities/survey/other/DisplayCard/DisplayCardReading"
 import { DisplayCard } from "../../../entities/survey/other/DisplayCard/DisplayCard"
-import { ItemTypes, IconTypes, ItemStatuses, DisplayCardDataTypes, SortingOptions } from "../../../../constants/global"
+import { ItemStatuses, DisplayCardDataTypes, SortingOptions } from "../../../../constants/global"
 
 export class ItemResponseProcessor {
     constructor() {

@@ -84,7 +84,7 @@ const useExportLabels = (navigateToExportItem) => {
 
     const exportToSpreadsheet = useCallback(async () => {
         dispatch(updateLoader(translateSettings('exporting'), translateSettings('creatingFile', {type: exportType})))
-        const { response, status, errorMessage } = await exportSurveyToSpreadsheet({ itemType, sorting, itemProperties, exportPotentials, referenceCellId, potentialTypeIdList, selectedSubitemTypes, pipelineIdList, groupPotentialsByPipeline, subitemProperties, includeAssets: includeAssets && assetOptionAvailable, includeMapLayers: mapLayerOptionAvailable && includeMapLayers, exportType })
+        const { response, status } = await exportSurveyToSpreadsheet({ itemType, sorting, itemProperties, exportPotentials, referenceCellId, potentialTypeIdList, selectedSubitemTypes, pipelineIdList, groupPotentialsByPipeline, subitemProperties, includeAssets: includeAssets && assetOptionAvailable, includeMapLayers: mapLayerOptionAvailable && includeMapLayers, exportType })
         if (status === 200) {
             navigateToExportItem()
             dispatch(resetExport())

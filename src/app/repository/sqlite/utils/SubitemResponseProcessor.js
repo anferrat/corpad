@@ -46,7 +46,15 @@ layers [] = SoilResistivityLayers array for SR subitem
                 if (value.sideBId && value.sideBId !== null)
                     savedValue.sideB.push(value.sideBId)
                 else if (value.potentialId && value.potentialId !== null) {
-                    const { potentialId, potentialTypeId, potentialValue, potentialOldValue, permanentReferenceId, portableReferenceId, potentialUid, id } = value
+                    const {
+  potentialId,
+  potentialTypeId,
+  potentialValue,
+  potentialOldValue,
+  permanentReferenceId,
+  portableReferenceId,
+  potentialUid
+} = value
                     const isPortable = permanentReferenceId === null
                     savedValue.potentials.push(new Potential(potentialId, potentialUid, value.id, potentialValue, potentialTypeId, isPortable ? portableReferenceId : permanentReferenceId, isPortable, potentialOldValue))
                 }

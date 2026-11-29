@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, StyleSheet, ScrollView } from 'react-native'
-import { CheckBox, RadioGroup, Text } from '@ui-kitten/components'
+import { CheckBox, RadioGroup } from '@ui-kitten/components'
 import Radio from './components/Radio'
 import { globalStyle } from '../../../styles/styles'
 import Title from './components/Title'

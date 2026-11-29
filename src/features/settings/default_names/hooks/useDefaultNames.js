@@ -31,12 +31,12 @@ const useDefaultNames = () => {
         componentMounted.current = true
         getDefaultNameList(
             er => errorHandler(er),
-            ({ defaultNames, pipelineNameAsDefault }) => {
-                setDefaultNames(defaultNames)
-                setPipelineNameAsDefault(pipelineNameAsDefault)
+            ({ defaultNames: defaultNamesInner, pipelineNameAsDefault: pipelineNameAsDefaultInner }) => {
+                setDefaultNames(defaultNamesInner)
+                setPipelineNameAsDefault(pipelineNameAsDefaultInner)
                 setLoading(false)
                 setName({
-                    value: defaultNames[selectedType] ?? null,
+                    value: defaultNamesInner[selectedType] ?? null,
                     valid: true
                 })
             }
@@ -75,7 +75,7 @@ const useDefaultNames = () => {
 
     const updateNames = useCallback(() => {
         updateDefaultNameList({ defaultNames, pipelineNameAsDefault }, (er) => errorHandler(er), () => navigation.goBack())
-    }, [defaultNames, pipelineNameAsDefault])
+    }, [defaultNames, pipelineNameAsDefault, navigation])
 
 
     return {

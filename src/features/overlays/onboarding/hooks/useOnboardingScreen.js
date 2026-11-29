@@ -12,7 +12,7 @@ const useOnboardingScreen = () => {
     const markVisited = useCallback(async () => {
         await markOnboardingCompleted()
         dispatch(updateOnboarding('main', currentVersion))
-    }, [])
+    }, [dispatch])
 
     return {
         visible: visible || version !== currentVersion,

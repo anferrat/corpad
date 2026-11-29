@@ -11,7 +11,7 @@ const useOnboardingOverlay = (onboardingScreen) => {
         //Dont await to speed up
         markOnboardingOverlayVisited({ onboardingScreen })
         dispatch(updateOnboarding(onboardingScreen))
-    }, [onboardingScreen])
+    }, [onboardingScreen, dispatch])
 
     return {
         visible,

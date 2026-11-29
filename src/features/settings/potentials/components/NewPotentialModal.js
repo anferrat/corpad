@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react"
-import { StyleSheet, ScrollView, Keyboard } from "react-native"
+import { StyleSheet, ScrollView } from "react-native"
 import { Modal, Button } from "@ui-kitten/components"
 import { control } from "../../../../styles/colors"
 import Input from "../../../../components/Input"

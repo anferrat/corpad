@@ -1,5 +1,4 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
 import { SubscriptionStatuses } from '../../../../constants/global'
 import Message from './Message'
 import Features from './Features'
@@ -30,11 +29,3 @@ const ContentFactory = ({ status, expirationTime }) => {
 }
 
 export default ContentFactory
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-})

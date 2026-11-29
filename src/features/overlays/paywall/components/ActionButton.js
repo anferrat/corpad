@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { SubscriptionStatuses } from '../../../../constants/global'
 import { Button } from '@ui-kitten/components'
 import RestoreView from './RestoreView'

@@ -21,10 +21,10 @@ export class _Potentials {
                     return typeSelected && !isPipelineType || pipelineSelected && isPipelineType
                 else return typeSelected
             })
-                .map(({ type, potentials, pipelineId }) => {
+                .map(({ type, potentials: potentialsInner, pipelineId }) => {
                     const index = subitemIndexCount[type]
                     subitemIndexCount[type] = subitemIndexCount[type] ? subitemIndexCount[type] + 1 : 1
-                    return potentials
+                    return potentialsInner
                         .filter((potential) => {
                             const potentialTypeSelected = ~potentialTypeIdList.indexOf(potential.potentialType)
                             const referenceCellCheck = potential.referenceCellId === referenceCellId && potential.isPortableReference

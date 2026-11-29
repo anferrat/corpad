@@ -25,8 +25,7 @@ const Header = ({ title, onBackPress }) => {
                         color={control} />
                     <Text category='h5' ellipsizeMode='tail' numberOfLines={1} style={styles.title} status={'control'}>{title}</Text>
                 </View>
-                <View style={styles.rightRow}>
-                </View>
+                <View style={styles.rightRow} />
             </View>
         </>
     )

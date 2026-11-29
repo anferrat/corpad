@@ -10,8 +10,8 @@ import { SearchItem } from "../../../services/survey/items/SearchItems"
 import { GetNearbyItems } from "../../../services/survey/items/GetNearbyItems"
 import { GeolocationCalculator } from "../../../services/other/GeolocationCalculator"
 import { GetItemPhotos } from "../../../services/survey/items/GetItemPhotos"
-import { assetRepo, defaultNameRepo, fileSystemRepo, geolocationRepo, pipelineRepo, rectifierRepo, surveyRepo, testPointRepo } from "../../_instances/repositories"
-import { basicPresenter, itemPresenter, listPresenter } from "../../_instances/presenters"
+import { assetRepo as sharedAssetRepo, defaultNameRepo as sharedDefaultNameRepo, fileSystemRepo as sharedFileSystemRepo, geolocationRepo as sharedGeolocationRepo, pipelineRepo as sharedPipelineRepo, rectifierRepo as sharedRectifierRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
+import { basicPresenter as sharedBasicPresenter, itemPresenter as sharedItemPresenter, listPresenter as sharedListPresenter } from "../../_instances/presenters"
 import { GetPipelineList } from "../../../services/survey/items/GetPipelineList"
 
 class ItemController extends Controller {
@@ -112,17 +112,17 @@ class ItemController extends Controller {
 }
 
 const itemController = new ItemController(
-    testPointRepo,
-    rectifierRepo,
-    pipelineRepo,
-    surveyRepo,
-    defaultNameRepo,
-    geolocationRepo,
-    fileSystemRepo,
-    assetRepo,
-    basicPresenter,
-    itemPresenter,
-    listPresenter)
+    sharedTestPointRepo,
+    sharedRectifierRepo,
+    sharedPipelineRepo,
+    sharedSurveyRepo,
+    sharedDefaultNameRepo,
+    sharedGeolocationRepo,
+    sharedFileSystemRepo,
+    sharedAssetRepo,
+    sharedBasicPresenter,
+    sharedItemPresenter,
+    sharedListPresenter)
 
 export const createItem = ({ itemType, latitude, longitude }, onError, onSuccess) => itemController.create({ itemType, latitude, longitude }, onError, onSuccess)
 

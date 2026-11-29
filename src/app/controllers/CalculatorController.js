@@ -5,9 +5,9 @@ import { GetCalculatorListByType } from "../services/calculator/GetCalculatorLis
 import { SaveCalculator } from "../services/calculator/SaveCalculator"
 import { WriteCalculatorToFile } from "../services/calculator/WriteCalculatorToFile"
 import { CalculatorValidation } from "../validation/CalculatorValidation"
-import { calculatorRepo, fileSystemRepo, settingRepo } from "./_instances/repositories"
-import { basicPresenter, listPresenter } from "./_instances/presenters"
-import { commaSeparatedFileParser, fileNameGenerator } from "./_instances/general_services"
+import { calculatorRepo as sharedCalculatorRepo, fileSystemRepo as sharedFileSystemRepo, settingRepo as sharedSettingRepo } from "./_instances/repositories"
+import { basicPresenter as sharedBasicPresenter, listPresenter as sharedListPresenter } from "./_instances/presenters"
+import { commaSeparatedFileParser as sharedCommaSeparatedFileParser, fileNameGenerator as sharedFileNameGenerator } from "./_instances/general_services"
 import { GetAllCalculatorsForDisplay } from "../services/calculator/GetAllCalculatorsForDisplay"
 import { UpdateCalculatorMarkerDisplaySetting } from "../services/calculator/UpdateCalculatorMarkerDisplaySetting"
 
@@ -80,13 +80,13 @@ class CalculatorController extends Controller {
 }
 
 const calculatorController = new CalculatorController(
-    calculatorRepo,
-    fileSystemRepo,
-    listPresenter,
-    basicPresenter,
-    commaSeparatedFileParser,
-    fileNameGenerator,
-    settingRepo
+    sharedCalculatorRepo,
+    sharedFileSystemRepo,
+    sharedListPresenter,
+    sharedBasicPresenter,
+    sharedCommaSeparatedFileParser,
+    sharedFileNameGenerator,
+    sharedSettingRepo
 )
 
 

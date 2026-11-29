@@ -23,8 +23,8 @@ const useMarkerSearch = () => {
 
     const hideModal = useCallback(() => setSearch(state => ({ ...state, modalEnabled: false })), [])
 
-    const debounceSearch = useCallback(debounce((keyword) => {
-        _searchMarkers(keyword, markers)
+    const debounceSearch = useCallback(debounce((keywordInner) => {
+        _searchMarkers(keywordInner, markers)
     }, 400), [_searchMarkers, markers])
 
     const onChangeKeyword = (text) => {
@@ -32,8 +32,8 @@ const useMarkerSearch = () => {
         debounceSearch(text)
     }
 
-    const _searchMarkers = useCallback(async (keyword, markers) => {
-        const found = searchMarker(markers, keyword)
+    const _searchMarkers = useCallback(async (keywordInner2, markersInner) => {
+        const found = searchMarker(markersInner, keywordInner2)
         setSearch(state => ({ ...state, markersFound: found, searching: false }))
     }, [setSearch])
 

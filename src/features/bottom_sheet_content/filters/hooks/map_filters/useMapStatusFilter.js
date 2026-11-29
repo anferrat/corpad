@@ -6,7 +6,7 @@ export const useMapStatusFilter = () => {
     const dispatch = useDispatch()
     const filter = useSelector(state => state.map.filters.statusFilter)
 
-    const onApply = useCallback((filter) => dispatch(applyMapFilter('statusFilter', filter)), [])
+    const onApply = useCallback((filterInner) => dispatch(applyMapFilter('statusFilter', filterInner)), [dispatch])
 
     return {
         filter,

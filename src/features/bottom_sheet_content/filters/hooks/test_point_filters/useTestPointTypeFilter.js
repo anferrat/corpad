@@ -7,7 +7,7 @@ export const useTestPointTypeFilter = () => {
     const dispatch = useDispatch()
     const filter = useSelector(state => state.testPointList.settings.appliedFilters.testPointTypeFilter)
 
-    const onApply = useCallback((filter) => dispatch(applyFilter(ItemTypes.TEST_POINT, 'testPointTypeFilter', filter)), [])
+    const onApply = useCallback((filterInner) => dispatch(applyFilter(ItemTypes.TEST_POINT, 'testPointTypeFilter', filterInner)), [dispatch])
 
     return {
         filter,

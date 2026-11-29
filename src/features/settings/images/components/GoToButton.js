@@ -47,7 +47,7 @@ const GoToButton = ({ onPress, name, icon, pack, timeCreated }) => {
                              {translateSettings('added')}
                         </Text>
                         <Text
-                            style={{ flex: 1 }}
+                            style={styles.text}
                             status='control'
                             ellipsizeMode={'tail'}
                             numberOfLines={1}>

@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { StatusBar } from 'react-native'
+
 import ImageViewDefault from 'react-native-image-viewing'
 import ImageViewControlBar from './ImageViewControlBar'
 import { ImageViewContext } from '../contexts/ImageViewContext'

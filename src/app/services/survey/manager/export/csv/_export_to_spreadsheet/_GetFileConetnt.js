@@ -1,5 +1,5 @@
 import { ExportFormatTypes } from "../../../../../../../constants/global";
-import { MapLayerFillColors, MapLayerStrokeColors } from "../../../../../../../styles/colors";
+import { MapLayerStrokeColors } from "../../../../../../../styles/colors"
 
 export class _GetFileContent {
     constructor(mapLayerRepo, csvParser, parseToKml) {

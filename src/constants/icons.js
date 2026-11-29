@@ -1,4 +1,6 @@
-import { ItemTypes, ItemStatuses, SubitemTypes, CalculatorTypes, TestPointTypes, SubscriptionStatuses, ExternalLinkTypes, SortingOptions } from './global'
+import { ItemTypes, ItemStatuses, SubitemTypes, CalculatorTypes, TestPointTypes, SubscriptionStatuses, ExternalLinkTypes } from './global';
+
+//List of icons that are tightly coupled with constants
 
 //List of icons that are tightly coupled with constants
 export const ItemTypeSingleIcons = Object.freeze({

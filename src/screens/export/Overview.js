@@ -3,7 +3,7 @@ import { globalStyle } from '../../styles/styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ExportOverview } from '../../features/settings/export'
 
-export default ExportOverviewScreen = ({ navigation, route }) => {
+const ExportOverviewScreen = ({ navigation, route }) => {
     const navigateToExportItem = () => navigation.navigate('PipelineSurvey')
     return (
         <SafeAreaView
@@ -14,3 +14,5 @@ export default ExportOverviewScreen = ({ navigation, route }) => {
         </SafeAreaView>
     )
 }
+
+export default ExportOverviewScreen

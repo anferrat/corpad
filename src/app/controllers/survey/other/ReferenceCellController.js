@@ -4,11 +4,11 @@ import { CreateReferenceCell } from "../../../services/survey/other/reference_ce
 import { DeleteReferenceCell } from "../../../services/survey/other/reference_cells/DeleteReferenceCell"
 import { Controller } from "../../../utils/Controller"
 import { ReferenceCellValidation } from "../../../validation/ReferenceCellValidation"
-import { ReferenceCellRepository } from "../../../repository/sqlite/ReferenceCellRepository"
-import { BasicPresenter } from "../../../presenters/BasciPresenter"
-import { ListPresenter } from "../../../presenters/ListPresenter"
+
+
+
 import { referenceCellRepo } from "../../_instances/repositories"
-import { basicPresenter, listPresenter } from "../../_instances/presenters"
+import { basicPresenter as sharedBasicPresenter, listPresenter as sharedListPresenter } from "../../_instances/presenters"
 
 class ReferenceCellController extends Controller {
     constructor(referenceCellRepository, basicPresenter, listPresenter) {
@@ -50,8 +50,8 @@ class ReferenceCellController extends Controller {
 
 const referenceCellController = new ReferenceCellController(
     referenceCellRepo,
-    basicPresenter,
-    listPresenter)
+    sharedBasicPresenter,
+    sharedListPresenter)
 
 export const getAllReferenceCells = (onError, onSuccess) => referenceCellController.getAll(onError, onSuccess)
 

@@ -1,13 +1,18 @@
 import * as React from "react"
 import Svg, { Path } from "react-native-svg"
 
+const drawingStyles = {
+    style1: {
+  enableBackground: "new 0 0 240 96"
+},
+}
+
+
 export const CoatingDrawing = (props) => (
     <Svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 240 96"
-        style={{
-            enableBackground: "new 0 0 240 96",
-        }}
+        style={drawingStyles.style1}
         xmlSpace="preserve"
         {...props}
     >
@@ -24,9 +29,7 @@ export const FourWireDrawing = (props) => (
     <Svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 240 96"
-        style={{
-            enableBackground: "new 0 0 240 96",
-        }}
+        style={drawingStyles.style1}
         xmlSpace="preserve"
         {...props}
     >
@@ -41,9 +44,7 @@ export const TwoWireDrawing = (props) => (
     <Svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 240 96"
-        style={{
-            enableBackground: "new 0 0 240 96",
-        }}
+        style={drawingStyles.style1}
         xmlSpace="preserve"
         {...props}
     >
@@ -56,9 +57,7 @@ export const ShuntDrawing = (props) => (
     <Svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 240 96"
-        style={{
-            enableBackground: "new 0 0 240 96",
-        }}
+        style={drawingStyles.style1}
         xmlSpace="preserve"
         {...props}>
         <Path d="M157.5 15v12h-75V15h-67v46h67V49h75v12h67V15h-67zm-77 44h-63V17h63v42zm2-12V29h75v18h-75zm140 12h-63V17h63v42zM115.1 79.3h1l3.4 8.5h-8l3.6-8.5zm-2.1 7.6h4.9l-2.4-6.2-2.5 6.2zM124.8 85.3l2.7-8.5h1.9l-4 11.1H124l-4-11.1h1.9l2.9 8.5z" />
@@ -70,9 +69,7 @@ export const WennerDrawing = (props) => (
     <Svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 240 96"
-        style={{
-            enableBackground: "new 0 0 240 96",
-        }}
+        style={drawingStyles.style1}
         xmlSpace="preserve"
         {...props}>
         <Path d="M224.4 72c0 .5-.5 1-1 1h-2.1v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.6v14c0 .5-.5 1-1 1s-1-.5-1-1V73h-8.1v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.6v14c0 .5-.5 1-1 1s-1-.5-1-1V73h-8.1v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.6v14c0 .5-.5 1-1 1s-1-.5-1-1V73h-8.1v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.7v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-7.6v14c0 .5-.5 1-1 1s-1-.5-1-1V73h-8.1v.1l-4 6.9c-.2.3-.5.5-.9.5-.2 0-.3 0-.5-.1-.5-.3-.6-.9-.4-1.4l3.5-6h-5.6c-.5 0-1-.5-1-1s.5-1 1-1h16V53h-11c-.5 0-1-.5-1-1s.5-1 1-1h24c.5 0 1 .5 1 1s-.5 1-1 1h-11v18h58V53h-11c-.5 0-1-.5-1-1s.5-1 1-1h24c.5 0 1 .5 1 1s-.5 1-1 1h-11v18h58V53h-11c-.5 0-1-.5-1-1s.5-1 1-1h24c.5 0 1 .5 1 1s-.5 1-1 1h-11v18h58V53h-11c-.5 0-1-.5-1-1s.5-1 1-1h24c.5 0 1 .5 1 1s-.5 1-1 1h-11v18h12c.6 0 1 .5 1 1zM30.3 47.3c-.6 0-1-.5-1-1 .1-20.2 34.3-36.5 76.1-36.3.6 0 1 .5 1 1 0 .6-.4 1-1 1h-.7c-40.5 0-73.3 15.3-73.4 34.3 0 .5-.4 1-1 1z" />

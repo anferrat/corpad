@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react'
-import { View, StyleSheet } from 'react-native'
-import { ListItem, Text } from '@ui-kitten/components'
-import { CurrentUnits, MultimeterReadingTypes, PotentialUnits } from '../../../../constants/global'
+import { StyleSheet } from 'react-native'
+import { ListItem } from '@ui-kitten/components'
+import { MultimeterReadingTypes, PotentialUnits } from '../../../../constants/global'
 import { CurrentUnitLabels, MultimeterTypeLabels, PotentialUnitLabels } from '../../../../constants/labels'
 import { getFormattedDate } from '../../../../helpers/functions'
 import IconButton from '../../../../components/IconButton'
 import { basic400, danger } from '../../../../styles/colors'
-import { globalStyle } from '../../../../styles/styles'
+
 import { copyToClipboard } from '../../../../native_libs/clipboard'
 
 

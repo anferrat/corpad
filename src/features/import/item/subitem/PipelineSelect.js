@@ -18,8 +18,8 @@ const PipelineSelect = () => {
     const pipelineList = React.useMemo(() => importData.extraData.pipelineList.map(pipeline => pipeline.name), [importData.extraData.pipeineList])
     const dispatch = useDispatch()
 
-    const onSelect = (selectedIndex) => {
-        dispatch(setImportSubitemSetting('pipelineIndex', importData.subitemIndex, selectedIndex))
+    const onSelect = (selectedIndexInner) => {
+        dispatch(setImportSubitemSetting('pipelineIndex', importData.subitemIndex, selectedIndexInner))
     }
 
     return (

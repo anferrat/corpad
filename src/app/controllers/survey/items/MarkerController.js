@@ -3,9 +3,9 @@ import { GetMarkerList } from "../../../services/survey/items/markers/GetMarkerL
 import { UpdateMarkerCoordinates } from "../../../services/survey/items/markers/UpdateMarkerCoordinates"
 import { Controller } from "../../../utils/Controller"
 import { MarkerValidation } from "../../../validation/MarkerValidation"
-import { permissions } from "../../_instances/general_services"
-import { basicPresenter, listPresenter } from "../../_instances/presenters"
-import { rectifierRepo, testPointRepo } from "../../_instances/repositories"
+import { permissions as sharedPermissions } from "../../_instances/general_services"
+import { basicPresenter as sharedBasicPresenter, listPresenter as sharedListPresenter } from "../../_instances/presenters"
+import { rectifierRepo as sharedRectifierRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
 
 class MarkerController extends Controller {
     constructor(testPointRepo, rectifierRepo, basicPresenter, listPresenter, permissions) {
@@ -39,11 +39,11 @@ class MarkerController extends Controller {
 }
 
 const markerController = new MarkerController(
-    testPointRepo,
-    rectifierRepo,
-    basicPresenter,
-    listPresenter,
-    permissions
+    sharedTestPointRepo,
+    sharedRectifierRepo,
+    sharedBasicPresenter,
+    sharedListPresenter,
+    sharedPermissions
 )
 
 export const getMarker = ({ itemType, itemId }, onError, onSuccess) => markerController.getMarker({ itemType, itemId }, onError, onSuccess)

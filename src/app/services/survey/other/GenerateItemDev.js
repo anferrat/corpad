@@ -91,8 +91,8 @@ export class GenerateItem {
     async generateSecondOrderSubitems(itemId, index, firstOrderSubitems) {
         const subitemType = this.getRandomItem([SubitemTypes.BOND, SubitemTypes.ISOLATION, SubitemTypes.SHUNT, SubitemTypes.COUPON])
         let subitem
-        const getSides = (firstOrderSubitems, acceptedTypes) => {
-            const sideOptions = firstOrderSubitems.filter(({ type }) => ~acceptedTypes.indexOf(type))
+        const getSides = (firstOrderSubitemsInner, acceptedTypes) => {
+            const sideOptions = firstOrderSubitemsInner.filter(({ type }) => ~acceptedTypes.indexOf(type))
             const sideANumber = 1
             const sideBNumber = 1
             return {

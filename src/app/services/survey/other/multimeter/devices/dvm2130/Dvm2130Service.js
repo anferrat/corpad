@@ -75,12 +75,12 @@ export class Dvm2130Service extends MultimeterAbstract {
         let listener
         let updatingRange
         let currentRange = range
-        const onRangeUpdate = async (range) => {
+        const onRangeUpdate = async (rangeInner) => {
             try {
                 updatingRange = true
-                await this.setSettings(peripheralId, mode, range, isSingleRead, rate, cycleTime)
-                onUpdate(MultimeterListenerEvents.NEW_RANGE, range)
-                currentRange = range
+                await this.setSettings(peripheralId, mode, rangeInner, isSingleRead, rate, cycleTime)
+                onUpdate(MultimeterListenerEvents.NEW_RANGE, rangeInner)
+                currentRange = rangeInner
             }
             catch (er) {
                 onError(new Error(errors.MULTIMETER, 'Unable to update range', er, 851))

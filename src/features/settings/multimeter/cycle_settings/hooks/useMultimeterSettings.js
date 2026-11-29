@@ -33,18 +33,18 @@ const useMultimeterSettings = () => {
             setIsLoading(true)
             const { status, response } = await getMultimeterSettings()
             if (status === 200) {
-                const { onTime, offTime, syncMode, onOffCaptureActive, timeSyncMode, offDelay, onSetup, captureRate, firstCycle } = response
+                const { onTime: onTimeInner, offTime: offTimeInner, syncMode: syncModeInner, onOffCaptureActive: onOffCaptureActiveInner, timeSyncMode: timeSyncModeInner, offDelay: offDelayInner, onSetup: onSetupInner, captureRate: captureRateInner, firstCycle: firstCycleInner } = response
                 if (componentMounted.current) {
-                    setOnTime({ value: onTime, valid: true })
-                    setOffTime({ value: offTime, valid: true })
+                    setOnTime({ value: onTimeInner, valid: true })
+                    setOffTime({ value: offTimeInner, valid: true })
                     setDelay({ value: delay, valid: true })
-                    setFirstCycle(firstCycle)
-                    setSyncMode(syncMode)
-                    setOnOffCaptureActive(onOffCaptureActive)
-                    setTimeSyncMode(timeSyncMode)
-                    setOffDelay({ value: offDelay, valid: true })
-                    setOnSetup({ value: onSetup, valid: true })
-                    setCaptureRate(captureRate)
+                    setFirstCycle(firstCycleInner)
+                    setSyncMode(syncModeInner)
+                    setOnOffCaptureActive(onOffCaptureActiveInner)
+                    setTimeSyncMode(timeSyncModeInner)
+                    setOffDelay({ value: offDelayInner, valid: true })
+                    setOnSetup({ value: onSetupInner, valid: true })
+                    setCaptureRate(captureRateInner)
                     setErrorCodes([])
                     setIsLoading(false)
                 }
@@ -74,8 +74,8 @@ const useMultimeterSettings = () => {
         setOffDelay(state => ({ ...state, value }))
     }, [])
 
-    const validate = useCallback((onTime, offTime, onSetup, offDelay, isTimeSync, onOffCaptureActive) => {
-        const settings = validateSettings(onTime, offTime, onSetup, offDelay, isTimeSync, onOffCaptureActive)
+    const validate = useCallback((onTimeInner2, offTimeInner2, onSetupInner2, offDelayInner2, isTimeSyncInner, onOffCaptureActiveInner2) => {
+        const settings = validateSettings(onTimeInner2, offTimeInner2, onSetupInner2, offDelayInner2, isTimeSyncInner, onOffCaptureActiveInner2)
         setOnTime({ value: settings.onTime, valid: settings.valid.onTime })
         setOffTime({ value: settings.offTime, valid: settings.valid.offTime })
         setOnSetup({ value: settings.onSetup, valid: settings.valid.onSetup })
@@ -99,8 +99,8 @@ const useMultimeterSettings = () => {
 
     const onSyncModeChange = useCallback((value) => {
         setSyncMode(value)
-        const isTimeSync = value === MultimeterSyncModes.GPS
-        validate(onTime.value, offTime.value, onSetup.value, offDelay.value, isTimeSync, onOffCaptureActive)
+        const isTimeSyncInner2 = value === MultimeterSyncModes.GPS
+        validate(onTime.value, offTime.value, onSetup.value, offDelay.value, isTimeSyncInner2, onOffCaptureActive)
     }, [onTime, offTime, onSetup, offDelay, onOffCaptureActive, validate])
 
     const onTimeSyncChanged = useCallback((value) => {
@@ -151,7 +151,7 @@ const useMultimeterSettings = () => {
         else {
             validate(onTime.value, offTime.value, onSetup.value, offDelay.value, isTimeSync, onOffCaptureActive)
         }
-    }, [onTime, offTime, syncMode, firstCycle, scrollToTop, onOffCaptureActive, firstCycle, captureRate, timeSyncMode])
+    }, [onTime, offTime, syncMode, firstCycle, scrollToTop, onOffCaptureActive, firstCycle, captureRate, timeSyncMode, dispatch, navigation])
 
     return {
         isLoading,

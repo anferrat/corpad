@@ -16,7 +16,7 @@ const useGoogleDriveAuth = () => {
         await signOutFromGoogleDrive(
             (status) => errorHandler(status),
             () => dispatch(updateSession(false, false, null)))
-    }, [])
+    }, [dispatch])
 
     return {
         signing,

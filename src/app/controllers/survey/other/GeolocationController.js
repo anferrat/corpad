@@ -6,8 +6,8 @@ import { WatchDistanseAndBearing } from "../../../services/location/WatchDistans
 import { GetDeclination } from "../../../services/location/GetDeclination"
 import { ShareLocationWithExternalApp } from "../../../services/location/ShareLocationWithExternalApp"
 import { GeolocationValidation } from "../../../validation/GeolocationValidation"
-import { geolocationRepo } from "../../_instances/repositories"
-import { geolocationCalculator, getMapRegionFromBbox, linkingService, permissions } from "../../_instances/general_services"
+import { geolocationRepo as sharedGeolocationRepo } from "../../_instances/repositories"
+import { geolocationCalculator as sharedGeolocationCalculator, getMapRegionFromBbox as sharedGetMapRegionFromBbox, linkingService as sharedLinkingService, permissions as sharedPermissions } from "../../_instances/general_services"
 
 class GeolocationController extends Controller {
     constructor(geolocationRepo, geolocationCalculator, permissions, linkingService, getMapRegionFromBbox) {
@@ -72,11 +72,11 @@ class GeolocationController extends Controller {
 }
 
 const geolocationController = new GeolocationController(
-    geolocationRepo,
-    geolocationCalculator,
-    permissions,
-    linkingService,
-    getMapRegionFromBbox)
+    sharedGeolocationRepo,
+    sharedGeolocationCalculator,
+    sharedPermissions,
+    sharedLinkingService,
+    sharedGetMapRegionFromBbox)
 
 export const getLocationPermission = (onError, onSuccess) => geolocationController.getPermission(onError, onSuccess)
 

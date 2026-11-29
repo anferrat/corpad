@@ -1,7 +1,7 @@
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Icon, Text } from '@ui-kitten/components'
-import { basic1000, basic700, primary, success } from '../../../../../styles/colors'
+import { basic700 } from '../../../../../styles/colors'
 
 const ModalText = ({ children }) => {
     return (

@@ -299,7 +299,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
             activeMarkerRef.current.itemType = itemType
             dispatch(resetActiveMarkers())
         }
-    }, [navigateToEdit, newItemMarker.latitude, newItemMarker.longitude])
+    }, [navigateToEdit, newItemMarker.latitude, newItemMarker.longitude, dispatch])
 
     const shareActiveLocation = useCallback((latitude, longitude, name) => {
         if (Number.isFinite(latitude) && Number.isFinite(longitude))

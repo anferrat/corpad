@@ -12,8 +12,8 @@ const ActiveMarker = ({ itemType, markerType, id, uid, location, timeModified, t
     const marker = { uid, id, name, latitude, longitude, status, markerType, itemType, location, comment, timeModified, timeCreated, testPointType }
     const visible = latitude !== null && longitude !== null
 
-    const onDragEnd = ({ nativeEvent: { coordinate: { latitude, longitude } } }) =>
-        updateMarkerHandler(marker, latitude, longitude)
+    const onDragEnd = ({ nativeEvent: { coordinate: { latitude: latitudeInner, longitude: longitudeInner } } }) =>
+        updateMarkerHandler(marker, latitudeInner, longitudeInner)
     if (visible)
         return (
             <Marker

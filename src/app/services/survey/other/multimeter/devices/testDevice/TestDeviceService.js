@@ -1,6 +1,6 @@
-import { MultimeterCaptureRate, MultimeterListenerEvents, MultimeterModes, MultimeterReadingTypes, MultimeterToggleStatuses, MultimeterTypes, PotentialUnits } from "../../../../../../../constants/global"
+import { MultimeterCaptureRate, MultimeterListenerEvents, MultimeterReadingTypes, MultimeterToggleStatuses, MultimeterTypes, PotentialUnits } from "../../../../../../../constants/global"
 import { Reading } from "../../../../../../entities/survey/multimeter/Reading"
-import { ReadingSet } from "../../../../../../entities/survey/multimeter/ReadingSet"
+
 import { MultimeterAbstract } from "../MultimeterAbstract"
 
 export class TestDeviceService extends MultimeterAbstract {
@@ -40,7 +40,7 @@ export class TestDeviceService extends MultimeterAbstract {
         const on = -1.87
         const off = -0.930
         let count = 0
-        const getValue = () => (Math.round((Math.random() * -2) * 1000) / 1000)
+
         const interval = setInterval(() => {
             count = count + 200
             const value = (count % 5000) <= 1000 ? off : on

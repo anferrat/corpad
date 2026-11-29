@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import ExpandedBar from './ExpandedBar'
 import ControlButton from '../../../components/ControlButton'
 import { AddReadingModal } from '../../../components/AddReadingModal'

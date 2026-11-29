@@ -25,7 +25,7 @@ const TimeSyncCaptureView = () => {
     } = useContext(MultimeterSettingContext)
     const index = timeSyncOptions.indexOf(timeSyncMode)
     const timeSyncModeIndex = index !== -1 ? index : 2
-    const onTimeSyncChangeHandler = React.useCallback((index) => { onTimeSyncChanged(timeSyncOptions[index]) }, [onTimeSyncChanged])
+    const onTimeSyncChangeHandler = React.useCallback((indexInner) => { onTimeSyncChanged(timeSyncOptions[indexInner]) }, [onTimeSyncChanged])
     const visible = (syncMode === MultimeterSyncModes.GPS) && Boolean(onOffCaptureActive)
     if (visible)
         return (

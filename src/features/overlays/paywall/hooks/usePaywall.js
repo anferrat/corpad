@@ -20,8 +20,8 @@ const usePaywall = () => {
 
     useEffect(() => {
         const loadData = async () => {
-            const { status, response } = await getOfferings()
-            if (status === 200) {
+            const { status: statusInner, response } = await getOfferings()
+            if (statusInner === 200) {
                 if (response && response.product)
                     setPrice({
                         value: response.product.priceString,
@@ -35,37 +35,37 @@ const usePaywall = () => {
 
     const onClose = useCallback(() => {
         dispatch(hidePaywall())
-    }, [])
+    }, [dispatch])
 
     const onPurchase = useCallback(async () => {
         setProcessing(true)
         await purchaseSubscription(
             { pack: price.pack },
             (er) => er !== 101 ? errorHandler(er) : null,
-            ({ status, expirationTime, managementUrl }) => dispatch(updateSubscriptionStatus(status, expirationTime, managementUrl)))
+            ({ status: statusInner2, expirationTime: expirationTimeInner, managementUrl }) => dispatch(updateSubscriptionStatus(statusInner2, expirationTimeInner, managementUrl)))
         setProcessing(false)
-    }, [price.pack])
+    }, [price.pack, dispatch])
 
     const onVerify = useCallback(async () => {
         if (isInternetOn) {
             setProcessing(true)
             await verifySubscription(
                 (er) => errorHandler(er),
-                ({ status, expirationTime, managementUrl }) => dispatch(updateSubscriptionStatus(status, expirationTime, managementUrl))
+                ({ status: statusInner3, expirationTime: expirationTimeInner2, managementUrl }) => dispatch(updateSubscriptionStatus(statusInner3, expirationTimeInner2, managementUrl))
             )
             setProcessing(false)
         }
         else
             errorHandler(116)
-    }, [isInternetOn])
+    }, [isInternetOn, dispatch])
 
     const onRestore = useCallback(async () => {
         setProcessing(true)
         await restorePurchases(
             (er) => errorHandler(er),
-            ({ status, expirationTime, managementUrl }) => dispatch(updateSubscriptionStatus(status, expirationTime, managementUrl)))
+            ({ status: statusInner4, expirationTime: expirationTimeInner3, managementUrl }) => dispatch(updateSubscriptionStatus(statusInner4, expirationTimeInner3, managementUrl)))
         setProcessing(false)
-    }, [])
+    }, [dispatch])
 
     const viewTermsAndConditions = useCallback(() => {
         openLink({ url: 'https://www.corpad.ca/legal/terms-and-conditions' },

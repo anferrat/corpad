@@ -24,7 +24,12 @@ const HistoryModal = (props) => {
 
     const displayModal = React.useCallback(async () => {
         setVisible(true)
-        const { response, status, errorMessage } = await getCalculatorListByType({ calculatorType: props.calculatorType })
+        const {
+  response,
+  status
+} = await getCalculatorListByType({
+  calculatorType: props.calculatorType
+})
         if (status === 200) {
             setHistoryList(response.map(({ id, name, type, data, latitude, longitude, timeCreated }) => ({
                 id, name, calculatorType: type, latitude, longitude, timeCreated, data

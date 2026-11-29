@@ -1,6 +1,6 @@
 import { GoogleDriveAuthorization } from "../../services/authorization/GoogleDriveAuthorization"
 import { Controller } from "../../utils/Controller"
-import { googleDriveAuthorizationRepo } from "../_instances/repositories"
+import { googleDriveAuthorizationRepo as sharedGoogleDriveAuthorizationRepo } from "../_instances/repositories"
 
 class GoogleDriveAuthorizationController extends Controller {
     constructor(googleDriveAuthorizationRepo) {
@@ -23,7 +23,7 @@ class GoogleDriveAuthorizationController extends Controller {
 
 }
 
-const authController = new GoogleDriveAuthorizationController(googleDriveAuthorizationRepo)
+const authController = new GoogleDriveAuthorizationController(sharedGoogleDriveAuthorizationRepo)
 
 export const signInToGoogleDrive = (onError, onSuccess) => authController.signIn(onError, onSuccess)
 

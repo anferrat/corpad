@@ -43,14 +43,14 @@ const LoaderCalculator = (props) => {
         setData(old => ({ ...old, calculator: { ...old.calculator, isMetric: !useImperial } }))
     }, [])
 
-    const loadCalculatorFromDataBase = React.useCallback((data, id, timeCreated) => {
+    const loadCalculatorFromDataBase = React.useCallback((dataInner, id, timeCreated) => {
         setData(old => ({
             ...old,
             timeCreated: timeCreated,
             savedInHistory: false,
             disabled: true,
             calculatorId: id,
-            calculator: data
+            calculator: dataInner
         }))
         setValid(initialValidObject[props.calculatorType])
     }, [setData])
@@ -125,7 +125,7 @@ const LoaderCalculator = (props) => {
     }, [setData, setValid, props.calculatorType])
 
     const exportCalculatorData = React.useCallback(async (exportedObject) => {
-        const { status, response, errorMessage } =
+        const { status, response } =
             await saveCalculatorDataToFile({
                 exportData: exportedObject,
                 fileName: CalculatorTypeFileNameLabels[props.calculatorType]
@@ -140,7 +140,7 @@ const LoaderCalculator = (props) => {
     }, [dispatch])
 
     const saveCalculatorToDataBase = React.useCallback(async () => {
-        const { response, status, errorMessage } = await saveCalculator({ data: data.calculator, calculatorType: props.calculatorType, latitude: data.calculator.latitude, longitude: data.calculator.longitude, name: data.calculator.name, timeCreated: data.timeCreated })
+        const { response, status } = await saveCalculator({ data: data.calculator, calculatorType: props.calculatorType, latitude: data.calculator.latitude, longitude: data.calculator.longitude, name: data.calculator.name, timeCreated: data.timeCreated })
         if (status === 200) {
             const { id } = response
             setData(old => ({ ...old, savedInHistory: true, calculatorId: id, timeCreated: data.timeCreated }))
@@ -158,7 +158,7 @@ const LoaderCalculator = (props) => {
 
 
     const deleteCalculatorFromDataBase = React.useCallback(async (id) => {
-        const { status, errorMessage } = await deleteCalculator({ id })
+        const { status } = await deleteCalculator({ id })
         if (status === 200) {
             EventRegister.emit('CALCULATOR_DELETED', id)
             return true
@@ -170,7 +170,7 @@ const LoaderCalculator = (props) => {
     }, [])
 
     const deleteAllHistory = React.useCallback(async () => {
-        const { status, errorMessage } = await deleteCalculatorsByType({ calculatorType: props.calculatorType })
+        const { status } = await deleteCalculatorsByType({ calculatorType: props.calculatorType })
         if (status === 200) {
             EventRegister.emit('CALCULATOR_GROUP_DELETED')
             return true

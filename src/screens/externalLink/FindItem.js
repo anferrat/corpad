@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { globalStyle } from '../../styles/styles'
 import FindItemInSurvey from '../../features/overlays/external_link/find'
 
-export default ExternalLinkScreen = ({ route, navigation }) => {
+const ExternalLinkScreen = ({ route, navigation }) => {
     const { uid, itemType, latitude, longitude, name } = route.params
 
     const navigateToItem = (id) => {
@@ -28,3 +28,5 @@ export default ExternalLinkScreen = ({ route, navigation }) => {
         </SafeAreaView>
     )
 }
+
+export default ExternalLinkScreen

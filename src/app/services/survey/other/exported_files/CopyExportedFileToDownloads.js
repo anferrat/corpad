@@ -1,4 +1,5 @@
 import { FileSystemLocations } from "../../../../../constants/global"
+import { errors } from "../../../../utils/Error"
 
 export class CopyExportedFileToDownloads {
     constructor(fileSystemRepo, permissions) {

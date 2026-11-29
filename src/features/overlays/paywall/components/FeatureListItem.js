@@ -1,15 +1,16 @@
 import { Icon, Text } from '@ui-kitten/components'
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import { basic1000, control, primary, primary700 } from '../../../../styles/colors'
+import { primary700 } from '../../../../styles/colors'
 
 
 const FeatureListItem = ({ title, icon, color, pack, description }) => {
+    const iconViewStyle = { ...styles.iconView, backgroundColor: color, padding: 12 }
     return (
         <View style={styles.container}>
             <View
                 style={styles.iconViewContainer}>
-                <View style={{ ...styles.iconView, backgroundColor: color, padding: 12 }}>
+                <View style={iconViewStyle}>
                     <Icon
                         fill={primary700}
                         style={styles.icon}

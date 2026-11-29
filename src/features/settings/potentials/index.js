@@ -32,10 +32,10 @@ export const PotentialTypes = () => {
                         style={styles.label}>
                          {translateSettings('standardPotentialTypes')}
                     </Text>
-                    {standard.map(({ id, name, uid }) =>
+                    {standard.map(({ id, name: nameInner, uid }) =>
                         <PotentialListItem
                             id={id}
-                            name={name}
+                            name={nameInner}
                             key={uid}
                             custom={false}
                             deletePotential={deletePotential} />)}
@@ -46,10 +46,10 @@ export const PotentialTypes = () => {
                             style={styles.label}>
                              {translateSettings('customPotentialTypes')}
                         </Text>
-                        {custom.map(({ id, name, uid }) =>
+                        {custom.map(({ id, name: nameInner2, uid }) =>
                             <PotentialListItem
                                 id={id}
-                                name={name}
+                                name={nameInner2}
                                 key={uid}
                                 custom={true}
                                 deletePotential={deletePotential} />)}

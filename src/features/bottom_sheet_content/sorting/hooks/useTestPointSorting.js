@@ -12,7 +12,7 @@ const useTestPointSorting = ({ closeSheet }) => {
         if (sorting !== selectedSorting)
             dispatch(setSortingSetting(ItemTypes.TEST_POINT, sorting))
         closeSheet()
-    }, [selectedSorting])
+    }, [selectedSorting, dispatch])
 
     const refresh = () => {
         dispatch(setSortingSetting(ItemTypes.TEST_POINT, selectedSorting))

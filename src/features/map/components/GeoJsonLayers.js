@@ -1,5 +1,4 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
 import useMapLayerData from '../hooks/useMapLayerData'
 import { Geojson } from 'react-native-maps'
 import { MapLayerStrokeColors, MapLayerFillColors } from '../../../styles/colors'
@@ -58,11 +57,3 @@ const GeoJsonLayers = () => {
 }
 
 export default GeoJsonLayers
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-})

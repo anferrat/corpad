@@ -15,12 +15,12 @@ export const useHistoryModal = ({ hideModal }) => {
         if (loading) {
             getAllHistoryReadings(
                 er => errorHandler(er, hideModal),
-                readings => {
-                    setReadings(readings)
+                readingsInner => {
+                    setReadings(readingsInner)
                     setLoading(false)
                 })
         }
-    }, [loading])
+    }, [loading, hideModal])
 
 
     const onDeletePress = useCallback(async (id) => {
@@ -37,7 +37,7 @@ export const useHistoryModal = ({ hideModal }) => {
             er => errorHandler(er),
             ({ path, mimeType }) => dispatch(setExportModal(true, path, mimeType)))
         dispatch(hideLoader())
-    }, [hideModal])
+    }, [hideModal, dispatch])
 
     const onDeleteAllPress = useCallback(async () => {
         hapticDelete()

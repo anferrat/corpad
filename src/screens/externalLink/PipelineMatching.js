@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { globalStyle } from '../../styles/styles'
 import PipelineMatching from '../../features/overlays/external_link/add'
 
-export default PipelineMatchingScreen = ({ route, navigation }) => {
+const PipelineMatchingScreen = ({ route, navigation }) => {
     const { link } = route.params
 
     const goBack = () => navigation.goBack()
@@ -27,3 +27,5 @@ export default PipelineMatchingScreen = ({ route, navigation }) => {
         </SafeAreaView>
     )
 }
+
+export default PipelineMatchingScreen

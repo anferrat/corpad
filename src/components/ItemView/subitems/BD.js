@@ -1,5 +1,4 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
 import SubitemHeader from '../components/SubitemHeader'
 import SidesDisplay from '../components/SidesDisplay'
 import TextLine from '../../TextLine'
@@ -29,8 +28,3 @@ const BD = ({ name, type, current, sideA, sideB, fromAtoB, subitemIdMap }) => {
 }
 
 export default BD
-
-const styles = StyleSheet.create({
-    container: {
-    },
-})

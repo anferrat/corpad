@@ -27,22 +27,22 @@ const useExportPotentialProperties = (navigateToExportSubitems) => {
             const { status, response } = await getExportPotentialPropertiesData()
             if (status === 200) {
                 if (componentMounted.current) {
-                    const { pipelines, referenceCells, potentialTypes } = response
+                    const { pipelines: pipelinesInner, referenceCells: referenceCellsInner, potentialTypes: potentialTypesInner } = response
 
                     //Making main reference cell active by default
-                    const mainIndex = referenceCells.findIndex(({ isMainIndex }) => isMainIndex)
+                    const mainIndex = referenceCellsInner.findIndex(({ isMainIndex }) => isMainIndex)
                     const index = ~mainIndex ? mainIndex : 0
 
                     //Making active On/Off potentials by default
-                    const potentialTypeIdList = potentialTypes.filter(({ type }) => type === 'PERM_ON' || type == "PERM_OFF").map(({ id }) => id)
+                    const potentialTypeIdListInner = potentialTypesInner.filter(({ type }) => type === 'PERM_ON' || type == "PERM_OFF").map(({ id }) => id)
 
-                    const pipelineIdList = pipelines.map(({ id }) => id).concat(null)
+                    const pipelineIdListInner = pipelinesInner.map(({ id }) => id).concat(null)
 
                     //Updating state
-                    setPipelines([{ id: null, name: translateSettings('unassigned') }].concat(pipelines))
-                    setReferenceCells(referenceCells)
-                    setPotentialTypes(potentialTypes)
-                    dispatch(setExportPotentialDefaultValues(referenceCells[index]?.id, potentialTypeIdList, ['PL', 'RS'], pipelineIdList))
+                    setPipelines([{ id: null, name: translateSettings('unassigned') }].concat(pipelinesInner))
+                    setReferenceCells(referenceCellsInner)
+                    setPotentialTypes(potentialTypesInner)
+                    dispatch(setExportPotentialDefaultValues(referenceCellsInner[index]?.id, potentialTypeIdListInner, ['PL', 'RS'], pipelineIdListInner))
                 }
             }
             else errorHandler(status)
@@ -53,22 +53,22 @@ const useExportPotentialProperties = (navigateToExportSubitems) => {
         return () => {
             componentMounted.current = false
         }
-    }, [exportPotentials])
+    }, [exportPotentials, dispatch])
 
     const selectReferenceCell = useCallback((id) => {
         if (id !== referenceCellId)
             dispatch(setExportReferenceCellId(id))
-    }, [referenceCellId])
+    }, [referenceCellId, dispatch])
 
-    const togglePotentialType = useCallback((id) => dispatch(toggleExportPotentialTypeId(id)), [])
+    const togglePotentialType = useCallback((id) => dispatch(toggleExportPotentialTypeId(id)), [dispatch])
 
-    const toggleSubitemType = useCallback((type) => dispatch(toggleExportSubitemType(type)), [])
+    const toggleSubitemType = useCallback((type) => dispatch(toggleExportSubitemType(type)), [dispatch])
 
-    const togglePipeline = useCallback((id) => dispatch(toggleExportPipeline(id)), [])
+    const togglePipeline = useCallback((id) => dispatch(toggleExportPipeline(id)), [dispatch])
 
-    const onChangePipelineGrouping = useCallback((index) => dispatch(setExportPipelineGrouping(Boolean(index))), [])
+    const onChangePipelineGrouping = useCallback((index) => dispatch(setExportPipelineGrouping(Boolean(index))), [dispatch])
 
-    const toggleExportPotentials = useCallback((checked) => dispatch(setExportPotentials(checked)), [])
+    const toggleExportPotentials = useCallback((checked) => dispatch(setExportPotentials(checked)), [dispatch])
 
     const onNextPress = useCallback(() => navigateToExportSubitems(), [])
 

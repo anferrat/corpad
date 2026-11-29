@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { Text } from '@ui-kitten/components'
 import { SubscriptionStatuses } from '../../../../constants/global'
 import { translateOverlay } from '../../../../localization'

@@ -3,7 +3,7 @@ import { globalStyle } from '../../styles/styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ExportPotentials } from '../../features/settings/export'
 
-export default ExportPotentialsScreen = ({ navigation, route }) => {
+const ExportPotentialsScreen = ({ navigation, route }) => {
     const navigateToExportSubitems = () => navigation.navigate('ExportSubitems')
     return (
         <SafeAreaView style={globalStyle.screen} edges={['left', 'right', 'bottom']}>
@@ -12,3 +12,5 @@ export default ExportPotentialsScreen = ({ navigation, route }) => {
         </SafeAreaView>
     )
 }
+
+export default ExportPotentialsScreen

@@ -1,10 +1,10 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
 import IconButton from '../../../../components/IconButton'
-import { Button, Icon, Text } from '@ui-kitten/components'
-import { basic } from '../../../../styles/colors'
+import { Button, Icon } from '@ui-kitten/components'
+
 import Input from '../../../../components/Input'
-import WireView from './WireView'
+
 import { WireGaugeLabels } from '../../../../constants/labels'
 import { WireColorColors } from '../../../../styles/colors'
 import { translateEdit } from '../../../../localization'

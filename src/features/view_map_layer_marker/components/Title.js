@@ -1,4 +1,4 @@
-import { Icon, ListItem, Text } from '@ui-kitten/components'
+import { Icon, Text } from '@ui-kitten/components'
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
 import { MapLayerStrokeColors, basic } from '../../../styles/colors'

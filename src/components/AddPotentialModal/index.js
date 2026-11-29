@@ -17,8 +17,8 @@ export const AddPotentials = React.memo(({ referenceCellList, potentialTypes, se
     const itemList = referenceCellList.map((_, i) => (
         {
             index: i,
-            potentialTypes: potentialTypes.map((_, j) => j)
-                .filter((_, j) => selectedTypes.findIndex(st => st.referenceCellIndex === i && st.potentialTypeIndex === j) === -1)
+            potentialTypes: potentialTypes.map((_Inner, j) => j)
+                .filter((_Inner2, j) => selectedTypes.findIndex(st => st.referenceCellIndex === i && st.potentialTypeIndex === j) === -1)
         }))
         .filter(referenceCell => referenceCell.potentialTypes.length !== 0)
 
@@ -41,7 +41,7 @@ export const AddPotentials = React.memo(({ referenceCellList, potentialTypes, se
                 selectedTypeIndex: typeIndex
             })
         }
-    }, [hideModal, setModalData])
+    }, [hideModal, setModalData, onSelect, referenceCellList.length])
 
     const onReferenceSelect = (rc) => {
         onSelect(modalData.selectedTypeIndex, rc)
@@ -52,7 +52,7 @@ export const AddPotentials = React.memo(({ referenceCellList, potentialTypes, se
         return null
     else
         return (
-            <> 
+            <>
                 <Button
                     disabled={itemList.length === 0}
                     onPress={showPotentialTypeSelector}

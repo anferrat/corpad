@@ -1,5 +1,5 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
+
 import PhotoListView from './components/PhotoListView'
 import ImageViewProvider from './providers/ImageViewProvider'
 

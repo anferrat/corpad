@@ -68,18 +68,18 @@ export const fetchData = async (itemType, idList, filters, displayedReading) => 
     if (status === 200)
         return response.map((displayData, index) => {
             try {
-                const { dataList, id, itemType, name, readingList, status, timeModified, uid, testPointType } = displayData
+                const { dataList, id, itemType: itemTypeInner, name, readingList, status: statusInner, timeModified, uid, testPointType } = displayData
                 return ({
                     id: id,
                     uid: uid,
                     name: name,
-                    itemType: itemType,
-                    status: status,
+                    itemType: itemTypeInner,
+                    status: statusInner,
                     timeModified: timeModified,
                     firstReadingIndex: firstReading(readingList),
                     dataList: dataListHandler(dataList),
-                    icon: itemType === ItemTypes.TEST_POINT ? TestPointTypeIcons[testPointType] : ItemTypeSingleIcons[itemType],
-                    subtitle: itemType === ItemTypes.TEST_POINT ? TestPointTypeLabels[testPointType] : ItemTypeLabels[itemType],
+                    icon: itemTypeInner === ItemTypes.TEST_POINT ? TestPointTypeIcons[testPointType] : ItemTypeSingleIcons[itemTypeInner],
+                    subtitle: itemTypeInner === ItemTypes.TEST_POINT ? TestPointTypeLabels[testPointType] : ItemTypeLabels[itemTypeInner],
                     readingList: readingListHandler(readingList, displayedReading)
                 })
             }

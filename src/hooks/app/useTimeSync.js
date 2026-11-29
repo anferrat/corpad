@@ -22,7 +22,7 @@ const useTimeSync = () => {
                 listener.response()
             }
         }
-    }, [timeSyncMode, isSyncActive])
+    }, [timeSyncMode, isSyncActive, dispatch])
 }
 
 export default useTimeSync

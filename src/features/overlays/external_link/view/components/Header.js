@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native'
 import { Icon, Text } from '@ui-kitten/components'
 import { primary } from '../../../../../styles/colors'
 import { ExternalLinkTypeLabels } from '../../../../../constants/labels'
-import IconLine from '../../../../../components/ItemView/components/IconLine'
+
 import { ExternalLinkTypeIcons } from '../../../../../constants/icons'
 import { translateOverlay } from '../../../../../localization'
 

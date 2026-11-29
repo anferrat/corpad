@@ -19,7 +19,7 @@ const PotentialTypesModal = ({ potentialTypes, itemList, onSelect, dismiss }) =>
                 key={`PotentialType-${t.potentialType.id}`}
                 title={t.potentialType.name}
                 onPress={onSelect.bind(this, t.index)} />
-        ), [displayList, potentialTypes])
+        ), [displayList, onSelect])
 
     return (
         <SafeAreaProvider>

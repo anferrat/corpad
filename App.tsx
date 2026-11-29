@@ -10,7 +10,7 @@ import {
 } from '@react-navigation/native';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
-import { ModalService } from '@ui-kitten/components';
+
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { CPIconsPack } from './assets/CPIcons';
 import { default as theme } from './src/styles/theme.json';
@@ -27,7 +27,7 @@ import importData from './src/store/reducers/importData';
 import FullScreenLoader from './src/features/overlays/loader/Loader';
 import { ExportModal } from './src/features/overlays/export_modal/';
 import { SessionModal } from './src/features/overlays/session_modal/';
-import { Animated } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import mapLayers from './src/store/reducers/mapLayers';
 import { Buffer as BufferDefault } from 'buffer';
 import { ToastComponent } from './src/features/overlays/toast';
@@ -48,6 +48,11 @@ const rootReducer = combineReducers({
 
 Buffer = BufferDefault
 const store = createStore(rootReducer);
+const styles = StyleSheet.create({
+  gestureRoot: {
+    flex: 1,
+  },
+});
 export const BS = createContext<MutableRefObject<any> | null>(null);
 export const ScrollRef = createContext<MutableRefObject<any> | null>(null);
 
@@ -70,7 +75,7 @@ scrolling ref - used to implement title scrolling animation inside View screen. 
       <IconRegistry icons={[EvaIconsPack, CPIconsPack]} />
       <SafeAreaProvider>
         <ApplicationProvider {...eva} theme={{ ...eva.light, ...theme }}>
-          <GestureHandlerRootView style={{ flex: 1 }}>
+          <GestureHandlerRootView style={styles.gestureRoot}>
             <ScrollRef.Provider value={scrollingRef}>
               <BS.Provider value={bottomSheet}>
                 <NavigationContainer

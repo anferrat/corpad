@@ -20,7 +20,11 @@ export class ReadCloudSurveyFile {
             const currentAssetFolderPath = await this.fileSystemRepo.getLocation(FileSystemLocations.CURRENT_ASSETS)
             const localAssetFiles = await this.fileSystemRepo.readDir(FileSystemLocations.ASSETS, surveyFile.survey.uid)
             const cloudAssetFiles = await this.cloudFileSystemRepo.readSurveyAssetFolder(surveyFile.survey.uid)
-            const { cloudFilesToDownload, missingAssets, localFilesToCopy } = await this.assetFileDownloadControl.execute(surveyFile.assets, cloudAssetFiles, localAssetFiles)
+            const {
+  cloudFilesToDownload,
+  localFilesToCopy
+} = await this.assetFileDownloadControl.execute(surveyFile.assets, cloudAssetFiles, localAssetFiles);
+//add warning message for missing assets
             //add warning message for missing assets
             await this.downloadFiles.execute(cloudFilesToDownload, currentAssetFolderPath, ({ total, current }) => onDownload ? onDownload(total, current + 1) : null)
             await this.fileSystemRepo.copyFiles(currentAssetFolderPath, localFilesToCopy)

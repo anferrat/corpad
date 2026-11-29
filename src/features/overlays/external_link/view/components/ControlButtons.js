@@ -1,7 +1,7 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import { activity, plusCircle, search } from '../../../../../components/Icons'
-import { Button, Icon, ListItem, Text } from '@ui-kitten/components'
+import { activity } from '../../../../../components/Icons'
+import { Icon, ListItem, Text } from '@ui-kitten/components'
 import { primary } from '../../../../../styles/colors'
 import { translateOverlay } from '../../../../../localization'
 

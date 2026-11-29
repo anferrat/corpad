@@ -69,7 +69,7 @@ const useCalculatorMarkers = (animateToCoordinates) => {
             EventRegister.removeEventListener(refreshListener)
             EventRegister.removeEventListener(onDisplayListener)
         }
-    }, [areCalculatorMarkersVisible])
+    }, [areCalculatorMarkersVisible, dispatch])
 
     return {
         markers,

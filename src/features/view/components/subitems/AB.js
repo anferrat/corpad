@@ -2,7 +2,7 @@ import React from 'react'
 import TextLine from '../../../../components/TextLine'
 import Header from '../../components/Header'
 import Divider from '../Divider'
-import { AnodeBedEnclosureTypeLabels, AnodeBedMateriaTypelLabels, AnodeBedTypeLabesl, AnodeMaterialLabels } from '../../../../constants/labels'
+import { AnodeBedEnclosureTypeLabels, AnodeBedMateriaTypelLabels, AnodeBedTypeLabesl } from '../../../../constants/labels'
 import AnodeBedAnodeView from '../AnodeBedAnodeView'
 import { translateView } from '../../../../localization'
 

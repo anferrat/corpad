@@ -31,7 +31,7 @@ const useMultimeter = ({ goBack }) => {
             else errorHandler(isOn.status, goBack)
         }
         getBleState()
-    }, [])
+    }, [dispatch])
     /*
         useEffect(() => {
             if (data.bleStatus) {

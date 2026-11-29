@@ -21,12 +21,12 @@ const useExportModal = ({ navigationRef }) => {
 
     const hideModal = useCallback(() => {
         dispatch(setExportModal(false, null, null))
-    }, [])
+    }, [dispatch])
 
     const navigateToExportedFiles = useCallback(() => {
         dispatch(setExportModal(false, null, null))
         navigationRef.navigate('SettingDetails', { setting: 'exportedFiles' })
-    }, [navigationRef])
+    }, [navigationRef, dispatch])
 
     const openInHandler = async () => {
         if (!loading) {

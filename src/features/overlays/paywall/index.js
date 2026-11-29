@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet, Modal, StatusBar } from 'react-native'
+import { View, StyleSheet, Modal } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import TopLine from './components/TopLine'
 import usePaywall from './hooks/usePaywall'

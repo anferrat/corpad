@@ -1,9 +1,9 @@
 import React, { useContext } from 'react'
-import { StyleSheet, FlatList, View } from 'react-native'
+import { StyleSheet, FlatList } from 'react-native'
 import PhotoListItem from './PhotoListItem'
 import ImageView from './ImageView'
 import { imageLength, separatorWidth, numberOfColumns } from '../constants/dimensions'
-import { globalStyle } from '../../../../styles/styles'
+
 import { ImageListContext } from '../contexts/ImageListContext'
 import ListHeader from './ListHeader'
 import EmptyListComponent from './EmptyListComponent'

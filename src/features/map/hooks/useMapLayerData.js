@@ -26,7 +26,7 @@ const useMapLayerData = () => {
     const onMapLayerMarkerPress = useCallback(({ layerId, layerName, index, color, latitude, longitude, name }) => {
         hapticMapPress()
         dispatch(setActiveMapLayerMarker(layerId, layerName, index, color, latitude, longitude, name))
-    }, [])
+    }, [dispatch])
 
     useEffect(() => {
         if (loading && isFocused)
@@ -35,14 +35,14 @@ const useMapLayerData = () => {
                     errorHandler(er)
                     dispatch(loadMapLayers([]))
                 },
-                (layers) => dispatch(loadMapLayers(layers, !isPro)))
-    }, [isFocused, loading])
+                (layersInner) => dispatch(loadMapLayers(layersInner, !isPro)))
+    }, [isFocused, loading, dispatch])
 
     useEffect(() => {
         return () => {
             dispatch(resetMapLayers())
         }
-    }, [])
+    }, [dispatch])
 
     return {
         layers,

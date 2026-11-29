@@ -9,7 +9,7 @@ import { SurveyBottomTabs } from '../features/navigation'
 
 const { Navigator, Screen } = createBottomTabNavigator()
 
-export default TabNavigator = () => {
+const TabNavigator = () => {
     const insets = useSafeAreaInsets()
     const { openCreateMenu } = useBottomSheetNavigation()
     return (
@@ -31,3 +31,5 @@ export default TabNavigator = () => {
         </Navigator>
     )
 }
+
+export default TabNavigator

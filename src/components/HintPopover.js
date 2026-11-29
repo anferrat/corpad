@@ -15,7 +15,7 @@ const HintPopover = ({ text }) => {
                 onPress={showModal}
                 iconName='question-mark-circle'
                 size='small' />
-        </View>, [])
+        </View>, [showModal])
 
     return (
         <Popover

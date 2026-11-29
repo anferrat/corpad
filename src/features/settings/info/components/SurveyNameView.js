@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback, useState } from 'react'
+import React, { useRef, useCallback, useState } from 'react'
 import { View, StyleSheet } from 'react-native'
 import { Text, } from '@ui-kitten/components'
 import SurveyNameModal from './SurveyNameModal'

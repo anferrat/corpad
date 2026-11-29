@@ -7,17 +7,17 @@ import { MultimeterInitialization } from "../services/survey/other/multimeter/in
 import { Controller } from "../utils/Controller"
 import { FileSystemInitialization } from "../services/survey_file/local/FileSystemInitialization"
 import { UrlListener } from "../services/app/UrlListener"
-import { currentSurveyStatusService, externalFileContentResolver, getDefaultPotentialTypesService, loadExternalSurveyFileService } from "./_instances/survey_file"
-import { appRepo, bluetoothRepo, defaultNameRepo, fileSystemRepo, geolocationRepo, googleDriveAuthorizationRepo, networkRepo, potentialTypeRepo, purchaseRepo, settingRepo, surveyRepo } from "./_instances/repositories"
-import { appStateListener, linkingService, permissions, urlFileAccessService, warningHandler } from "./_instances/general_services"
-import { resetCurrentSurveyService, saveCurrentSurveyService } from "./_instances/survey_manager"
+import { currentSurveyStatusService as sharedCurrentSurveyStatusService, externalFileContentResolver as sharedExternalFileContentResolver, getDefaultPotentialTypesService, loadExternalSurveyFileService as sharedLoadExternalSurveyFileService } from "./_instances/survey_file"
+import { appRepo as sharedAppRepo, bluetoothRepo as sharedBluetoothRepo, defaultNameRepo as sharedDefaultNameRepo, fileSystemRepo as sharedFileSystemRepo, geolocationRepo as sharedGeolocationRepo, googleDriveAuthorizationRepo as sharedGoogleDriveAuthorizationRepo, networkRepo as sharedNetworkRepo, potentialTypeRepo as sharedPotentialTypeRepo, purchaseRepo as sharedPurchaseRepo, settingRepo as sharedSettingRepo, surveyRepo as sharedSurveyRepo } from "./_instances/repositories"
+import { appStateListener, linkingService as sharedLinkingService, permissions as sharedPermissions, urlFileAccessService, warningHandler as sharedWarningHandler } from "./_instances/general_services"
+import { resetCurrentSurveyService as sharedResetCurrentSurveyService, saveCurrentSurveyService as sharedSaveCurrentSurveyService } from "./_instances/survey_manager"
 import { InitializePurchases } from "../services/purchases/InitializePurchases"
 import { UrlResolver } from "../services/app/UrlResolver"
 import { BlockUrlListener } from "../services/app/BlockUrlListener"
 import { UnblockUrlListener } from "../services/app/UnblockUrlListener"
-import { connectMultimeterService } from "./_instances/multimeter"
+import { connectMultimeterService as sharedConnectMultimeterService } from "./_instances/multimeter"
 import { PotentialTypeInitialization } from "../services/survey/other/PotentialTypeInitialization"
-import { surveyOperationLock } from "./_instances/survey_operation"
+import { surveyOperationLock as sharedSurveyOperationLock } from "./_instances/survey_operation"
 import { LocalizationInitialization } from "../services/app/LocalizationInitialization"
 
 class AppController extends Controller {
@@ -102,29 +102,29 @@ class AppController extends Controller {
 }
 
 const appController = new AppController(
-    currentSurveyStatusService,
-    googleDriveAuthorizationRepo,
-    surveyRepo,
-    bluetoothRepo,
-    settingRepo,
-    defaultNameRepo,
-    loadExternalSurveyFileService,
-    saveCurrentSurveyService,
-    warningHandler,
-    resetCurrentSurveyService,
-    fileSystemRepo,
-    appRepo,
-    linkingService,
-    networkRepo,
-    externalFileContentResolver,
-    purchaseRepo,
-    geolocationRepo,
-    permissions,
+    sharedCurrentSurveyStatusService,
+    sharedGoogleDriveAuthorizationRepo,
+    sharedSurveyRepo,
+    sharedBluetoothRepo,
+    sharedSettingRepo,
+    sharedDefaultNameRepo,
+    sharedLoadExternalSurveyFileService,
+    sharedSaveCurrentSurveyService,
+    sharedWarningHandler,
+    sharedResetCurrentSurveyService,
+    sharedFileSystemRepo,
+    sharedAppRepo,
+    sharedLinkingService,
+    sharedNetworkRepo,
+    sharedExternalFileContentResolver,
+    sharedPurchaseRepo,
+    sharedGeolocationRepo,
+    sharedPermissions,
     urlFileAccessService,
-    connectMultimeterService,
-    potentialTypeRepo,
+    sharedConnectMultimeterService,
+    sharedPotentialTypeRepo,
     getDefaultPotentialTypesService,
-    surveyOperationLock
+    sharedSurveyOperationLock
 )
 
 export const initializeApp = (onError, onSuccess) => appController.init(onError, onSuccess)

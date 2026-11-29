@@ -8,10 +8,10 @@ import { ReadExternalGeoFile } from "../../../services/survey/other/mapLayers/Re
 import { UpdateMapLayer } from "../../../services/survey/other/mapLayers/UpdateMapLayer"
 import { Controller } from "../../../utils/Controller"
 import { MapLayerValidation } from "../../../validation/MapLayerValidation"
-import { geoJsonParser, geoJsonPointExtractor } from "../../_instances/converters"
-import { documentPicker, geoJsonValidation, getMapRegionFromBbox, warningHandler } from "../../_instances/general_services"
-import { mapLayerPresenter } from "../../_instances/presenters"
-import { fileSystemRepo, mapLayerRepo } from "../../_instances/repositories"
+import { geoJsonParser as sharedGeoJsonParser, geoJsonPointExtractor as sharedGeoJsonPointExtractor } from "../../_instances/converters"
+import { documentPicker as sharedDocumentPicker, geoJsonValidation as sharedGeoJsonValidation, getMapRegionFromBbox as sharedGetMapRegionFromBbox, warningHandler as sharedWarningHandler } from "../../_instances/general_services"
+import { mapLayerPresenter as sharedMapLayerPresenter } from "../../_instances/presenters"
+import { fileSystemRepo as sharedFileSystemRepo, mapLayerRepo as sharedMapLayerRepo } from "../../_instances/repositories"
 
 class MapLayerController extends Controller {
     constructor(mapLayerRepo, documentPicker, fileSystemRepo, mapLayerPresenter, warningHandler, geoJsonValidation, geoJsonParser, geoJsonPointExtractor, getMapRegionFromBbox) {
@@ -71,15 +71,15 @@ class MapLayerController extends Controller {
 }
 
 const mapLayerController = new MapLayerController(
-    mapLayerRepo,
-    documentPicker,
-    fileSystemRepo,
-    mapLayerPresenter,
-    warningHandler,
-    geoJsonValidation,
-    geoJsonParser,
-    geoJsonPointExtractor,
-    getMapRegionFromBbox
+    sharedMapLayerRepo,
+    sharedDocumentPicker,
+    sharedFileSystemRepo,
+    sharedMapLayerPresenter,
+    sharedWarningHandler,
+    sharedGeoJsonValidation,
+    sharedGeoJsonParser,
+    sharedGeoJsonPointExtractor,
+    sharedGetMapRegionFromBbox
 )
 
 export const readGeoFile = (onError, onSuccess) => mapLayerController.readGeoFile(onError, onSuccess)

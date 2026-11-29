@@ -12,12 +12,12 @@ const useRectifierSorting = ({ closeSheet }) => {
         if (sorting !== selectedSorting)
             dispatch(setSortingSetting(ItemTypes.RECTIFIER, sorting))
         closeSheet()
-    }, [selectedSorting])
+    }, [selectedSorting, dispatch])
 
     const refresh = useCallback(() => {
         dispatch(setSortingSetting(ItemTypes.RECTIFIER, selectedSorting))
         closeSheet()
-    }, [selectedSorting])
+    }, [selectedSorting, dispatch])
 
     return { selectedSorting, setSelectedSorting, refresh }
 

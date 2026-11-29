@@ -50,14 +50,14 @@ export const ViewMapLayer = ({ navigateToEditMapLayer, goBack }) => {
                         </View>
                         {layers.length === 0 ?
                             <EmptyMapLayerListComponent /> :
-                            layers.map(({ id, name, comment, color, width, visible, featureCount, mapRegion }, index) => <MapLayerListItem
+                            layers.map(({ id, name, comment, color, width, visible: visibleInner, featureCount, mapRegion }, index) => <MapLayerListItem
                                 disabled={!isPro}
                                 key={id}
                                 layerId={id}
                                 width={width}
                                 name={name}
                                 index={index}
-                                selected={visible}
+                                selected={visibleInner}
                                 color={color}
                                 comment={comment}
                                 featureCount={featureCount}

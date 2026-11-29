@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { View, StyleSheet, FlatList } from 'react-native'
-import { globalStyle } from '../../../../../styles/styles'
+
 import { dimensions } from './size'
 import ImageView from './ImageView'
 import AddPhotoButton from './AddPhotoButton'
@@ -26,17 +26,19 @@ const PhotoView = ({ itemId, itemType, imageUris }) => {
             onPress={onPhotoPress}
             index={index}
             uri={item} />
-    ), [])
+    ), [onDeletePhoto, onPhotoPress])
+
+    const footerComponent = () => <AddPhotoButton
+        onPress={onAddPhoto}
+        limitReached={limitReached} />
 
     return (
         <View style={styles.mainView}>
             <Text
                 appearance='hint'
-                category='label'>{translateEdit('imagesCount', {count: imageUris.length})}</Text>
+                category='label'>{translateEdit('imagesCount', { count: imageUris.length })}</Text>
             <FlatList
-                ListFooterComponent={() => <AddPhotoButton
-                    onPress={onAddPhoto}
-                    limitReached={limitReached} />}
+                ListFooterComponent={footerComponent}
                 ref={photoListRef}
                 getItemLayout={getItemLayout}
                 style={styles.flatList}

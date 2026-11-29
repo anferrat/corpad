@@ -1,4 +1,4 @@
-import { MultimeterModes, MultimeterToggleStatuses, MultimeterTypes, PotentialUnits, SubscriptionStatuses } from '../constants/global'
+import { MultimeterModes, MultimeterToggleStatuses, PotentialUnits, SubscriptionStatuses } from '../constants/global'
 import fieldValidation from './validation'
 import { translate } from '../localization'
 

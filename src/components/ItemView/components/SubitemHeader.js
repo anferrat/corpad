@@ -2,7 +2,7 @@ import React from 'react'
 import { View, StyleSheet } from 'react-native'
 import { Text, Icon } from '@ui-kitten/components'
 import WireParams from '../../WireParams'
-import { basic, basic300, basic400, control, primary } from '../../../styles/colors'
+import { basic400, control, primary } from '../../../styles/colors'
 import { SubitemTypeIcons } from '../../../constants/icons'
 import { SubitemTypeLabels } from '../../../constants/labels'
 

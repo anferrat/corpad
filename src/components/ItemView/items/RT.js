@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import { Divider } from '@ui-kitten/components'
+
 import ItemHeader from '../components/ItemHeader'
 import IconLine from '../components/IconLine'
 import TextLine from '../../TextLine'

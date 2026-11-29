@@ -16,8 +16,8 @@ export class ParseKmzToKml {
 
         const kmlFiles = files.filter(({ isFile, filename, path }) => {
             if (isFile) {
-                const file = new ExternalFile(path, filename)
-                const fileType = file.getFileType()
+                const fileInner = new ExternalFile(path, filename)
+                const fileType = fileInner.getFileType()
                 return fileType === ExternalFileTypes.KEYHOLE_MARKUP_LANGUAGE
             }
             else

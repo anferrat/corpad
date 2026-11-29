@@ -2,7 +2,7 @@ import React from 'react'
 import { StyleSheet, Image } from 'react-native'
 import { primary400 } from '../../../../styles/colors'
 import Pressable from '../../../../components/Pressable'
-import { androidRipple } from '../../../../styles/styles'
+
 import { imageLength, separatorWidth } from './constants/dimensions'
 
 

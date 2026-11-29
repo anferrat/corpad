@@ -53,7 +53,9 @@ export class UpdateItem {
     }
 
     async execute(item) {
-        const { defaultName, imageUris } = item
+        const {
+  defaultName
+} = item
         const updatedItem = this._getItem(item)
         await this._updateItem(updatedItem)
         return this.itemPresenter.execute(updatedItem, defaultName, [])

@@ -48,12 +48,12 @@ const ExportedFileListItem = ({ deleteFile, removeFileFromList, saveToDownloads,
                 useNativeDriver: false
             }).start(() => removeFileFromList(path))
         }
-    }, [path, name])
+    }, [path, name, hideModal])
 
     const handleSaveToDownloads = React.useCallback(async () => {
         await saveToDownloads(path)
         hideModal()
-    }, [path])
+    }, [path, hideModal])
 
     const handleShareFile = React.useCallback(async () => {
         await shareFileHandler(path, type)
@@ -63,13 +63,13 @@ const ExportedFileListItem = ({ deleteFile, removeFileFromList, saveToDownloads,
     const handleOpenIn = React.useCallback(async () => {
         await openInHandler(path, type)
         hideModal()
-    }, [path, type])
+    }, [path, type, hideModal])
 
     const handlePreview = React.useCallback(() => {
         if (type === 'text/csv')
             navigateToSpreadsheet(path, name)
         hideModal()
-    }, [path, type, name, navigateToSpreadsheet])
+    }, [path, type, name, navigateToSpreadsheet, hideModal])
 
     return (
         <Animated.View style={{

@@ -36,7 +36,7 @@ export class GetNearbyItems { //Need to rework this
         const idList = await this._getIdList(itemType, latitude, longitude)
         const items = await this._getItems(itemType, idList)
         return items
-            .filter(({ latitude, longitude }) => latitude !== null && longitude !== null)
+            .filter(({ latitude: latitudeInner, longitude: longitudeInner }) => latitudeInner !== null && longitudeInner !== null)
             .map(item => ({
                 ...item,
                 distance: this.geolocationCalculator.haversine(latitude, longitude, item.latitude, item.longitude)

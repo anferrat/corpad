@@ -1,5 +1,4 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
 import SubitemHeader from '../components/SubitemHeader'
 import SidesDisplay from '../components/SidesDisplay'
 import { CurrentUnitLabels, IsolationTypeLabels } from '../../../constants/labels'
@@ -32,8 +31,3 @@ const IK = ({ name, type, shorted, sideA, sideB, current, isolationType, subitem
 }
 
 export default IK
-
-const styles = StyleSheet.create({
-    container: {
-    },
-})

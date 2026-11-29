@@ -45,30 +45,30 @@ const useExportItemProperties = ({ navigateToExportOverview, navigateToExportPot
             componentMounted.current = false
             dispatch(resetExport())
         }
-    }, [itemType])
+    }, [itemType, dispatch])
 
     const onSelectItemType = useCallback((selectedItemType) => {
         if (selectedItemType !== itemType)
             dispatch(setExportItemType(selectedItemType))
-    }, [itemType])
+    }, [itemType, dispatch])
 
     const onSelectSorting = useCallback((selectedIndex) => {
         dispatch(setExportSorting(selectedIndex))
-    }, [])
+    }, [dispatch])
 
     const toggleItemProperty = useCallback((property) => {
         dispatch(toggleExportItemProperty(property))
-    }, [])
+    }, [dispatch])
 
     const setIncludeAssets = useCallback((isChecked) => {
         dispatch(toggleIncludeAssets(isChecked))
-    }, [])
+    }, [dispatch])
 
     const onSelectExportFormat = useCallback((format) =>
-        dispatch(setExportFormat(format)), [])
+        dispatch(setExportFormat(format)), [dispatch])
 
     const onCheckIncludeMapLayers = useCallback((isChecked) =>
-        dispatch(setIncludeMapLayers(isChecked)), [])
+        dispatch(setIncludeMapLayers(isChecked)), [dispatch])
 
     const onNextPress = useCallback(() => {
         if (itemType === 'TEST_POINT')

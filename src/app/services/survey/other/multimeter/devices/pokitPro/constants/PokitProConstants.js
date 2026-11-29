@@ -1,4 +1,4 @@
-import { MultimeterCaptureRate, MultimeterCurrentRanges, MultimeterModes, MultimeterToggleStatuses, MultimeterVoltageRanges } from "../../../../../../../../constants/global"
+import { MultimeterCaptureRate, MultimeterCurrentRanges, MultimeterModes, MultimeterVoltageRanges } from "../../../../../../../../constants/global"
 import { Error, errors } from "../../../../../../../utils/Error"
 
 export class PokitProMaxRangeValues {

@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+
 import Router from '../../../../../components/Router/Router'
 import Route from '../../../../../components/Router/Route'
 import { MapFilterScreens } from '../../constants/constants'

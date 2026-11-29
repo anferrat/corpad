@@ -11,10 +11,7 @@ import IconButton from '../../../components/IconButton'
 import MapperStatusHint from './components/MapperStatusHint'
 import { translateImport } from '../../../localization'
 
-const fileIcon = {
-    name: 'file-text-outline',
-    pack: null
-}
+
 
 const AddMapComponent = (props) => {
     const [selectedIndex, setSelectedIndex] = useState(null)
@@ -34,16 +31,16 @@ const AddMapComponent = (props) => {
     const fieldValuesEmpty = fieldValues.length === 0
     const propertyListEmpty = propertyList.length === 0
     const fieldIndexNull = props.fieldIndex === null
-    const addAttribute = React.useCallback((selectedIndex, selectedMap) => {
+    const addAttribute = React.useCallback((selectedIndexInner, selectedMapInner) => {
         if (propertyList.length === 0)
             errorHandler(511)
         else
-            if (selectedIndex === null || selectedMap.length === 0) {
+            if (selectedIndexInner === null || selectedMapInner.length === 0) {
                 errorHandler(510)
-                setValid([selectedIndex !== null, selectedMap.length !== 0])
+                setValid([selectedIndexInner !== null, selectedMapInner.length !== 0])
             }
             else {
-                props.addAttribute(propertyList[selectedIndex]?.index, selectedMap.map(i => fieldValues[i].index), selectedMap.map(i => fieldValues[i].item))
+                props.addAttribute(propertyList[selectedIndexInner]?.index, selectedMapInner.map(i => fieldValues[i].index), selectedMapInner.map(i => fieldValues[i].item))
                 setSelectedMap([])
                 setSelectedIndex(null)
             }

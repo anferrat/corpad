@@ -7,7 +7,7 @@ export class SideEncoder extends Encoder {
     }
 
     _createSideArray(side, subitems) {
-        return side.map(id => subitems.findIndex((subitem) => subitem.id === id)).filter(side => ~side)
+        return side.map(id => subitems.findIndex((subitem) => subitem.id === id)).filter(sideInner => ~sideInner)
     }
 
     _encodeSide(sideArray) {

@@ -6,12 +6,7 @@ import Input from '../../../../../components/Input'
 import { ReferenceCellCodeLabels, PotentialUnitLabels } from '../../../../../constants/labels'
 import { correctPotentialUnit } from '../../../../../helpers/functions'
 
-const displayTitle = (title) => <Text
-    appearance='hint'
-    numberOfLines={1}
-    ellipsizeMode='tail'
-    style={styles.title}>{title}
-</Text>
+
 
 
 const PotentialField = (props) => {

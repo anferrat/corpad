@@ -12,9 +12,9 @@ import { ConvertLinkToItem } from "../../../services/survey/other/external_link/
 import { FindItemInSurvey } from "../../../services/survey/other/external_link/FindItemInSurvey"
 import { GetPipelineMatchingList } from "../../../services/survey/other/external_link/GetPipelineMatchingList"
 import { Controller } from "../../../utils/Controller"
-import { geolocationCalculator, subitemFactory, warningHandler } from "../../_instances/general_services"
-import { listPresenter, potentialPresenter } from "../../_instances/presenters"
-import { defaultNameRepo, externalLinkRepo, fileSystemRepo, ndefRepo, pipelineRepo, potentialRepo, potentialTypeRepo, qrCodeRepo, rectifierRepo, referenceCellRepo, settingRepo, subitemRepo, surveyRepo, testPointRepo } from "../../_instances/repositories"
+import { geolocationCalculator as sharedGeolocationCalculator, subitemFactory as sharedSubitemFactory, warningHandler as sharedWarningHandler } from "../../_instances/general_services"
+import { listPresenter as sharedListPresenter, potentialPresenter as sharedPotentialPresenter } from "../../_instances/presenters"
+import { defaultNameRepo as sharedDefaultNameRepo, externalLinkRepo as sharedExternalLinkRepo, fileSystemRepo, ndefRepo as sharedNdefRepo, pipelineRepo as sharedPipelineRepo, potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, qrCodeRepo as sharedQrCodeRepo, rectifierRepo as sharedRectifierRepo, referenceCellRepo as sharedReferenceCellRepo, settingRepo as sharedSettingRepo, subitemRepo as sharedSubitemRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
 import { AddNfcWritingListener } from "../../../services/survey/other/external_link/AddNfcWritingListener"
 import { ExternalLinkValidation } from "../../../validation/ExternalLinkValidation"
 import { LogExternalLinkRecord } from "../../../services/survey/other/external_link/LogExternalLinkRecord"
@@ -131,26 +131,26 @@ class ExternalLinkController extends Controller {
 }
 
 const externalLinkController = new ExternalLinkController(
-    defaultNameRepo,
-    subitemFactory,
+    sharedDefaultNameRepo,
+    sharedSubitemFactory,
     new LinkDecoder(),
-    potentialPresenter,
-    testPointRepo,
-    rectifierRepo,
-    geolocationCalculator,
-    surveyRepo,
-    settingRepo,
-    subitemRepo,
-    potentialRepo,
-    potentialTypeRepo,
-    referenceCellRepo,
-    pipelineRepo,
-    warningHandler,
-    listPresenter,
+    sharedPotentialPresenter,
+    sharedTestPointRepo,
+    sharedRectifierRepo,
+    sharedGeolocationCalculator,
+    sharedSurveyRepo,
+    sharedSettingRepo,
+    sharedSubitemRepo,
+    sharedPotentialRepo,
+    sharedPotentialTypeRepo,
+    sharedReferenceCellRepo,
+    sharedPipelineRepo,
+    sharedWarningHandler,
+    sharedListPresenter,
     new LinkEncoder(),
-    ndefRepo,
-    externalLinkRepo,
-    qrCodeRepo,
+    sharedNdefRepo,
+    sharedExternalLinkRepo,
+    sharedQrCodeRepo,
     fileSystemRepo
 )
 

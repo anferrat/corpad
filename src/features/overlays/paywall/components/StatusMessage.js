@@ -1,6 +1,6 @@
 import { Text } from '@ui-kitten/components'
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { getFormattedDate } from '../../../../helpers/functions'
 import { translateOverlay } from '../../../../localization'
 

@@ -6,9 +6,9 @@ import { SharePhoto } from "../../../services/survey/other/photos/SharePhoto"
 import { UpdateItemPhotos } from "../../../services/survey/other/photos/UpdateItemPhotos"
 import { GetAllAssets } from "../../../services/survey_file/assets/GetAllAssets"
 import { Controller } from "../../../utils/Controller"
-import { createAssetFileService, deleteAssetFileService } from "../../_instances/assets"
-import { documentPicker, fileNameGenerator, imagePicker, permissions, shareService } from "../../_instances/general_services"
-import { assetRepo, fileSystemRepo } from "../../_instances/repositories"
+import { createAssetFileService as sharedCreateAssetFileService, deleteAssetFileService as sharedDeleteAssetFileService } from "../../_instances/assets"
+import { documentPicker as sharedDocumentPicker, fileNameGenerator as sharedFileNameGenerator, imagePicker as sharedImagePicker, permissions as sharedPermissions, shareService as sharedShareService } from "../../_instances/general_services"
+import { assetRepo as sharedAssetRepo, fileSystemRepo as sharedFileSystemRepo } from "../../_instances/repositories"
 
 class MediaController extends Controller {
     constructor(fileSystemRepo, assetRepo, imagePicker, documentPicker, shareService, createAssetFileService, deleteAssetFileService, permissions, fileNameGenerator) {
@@ -74,15 +74,15 @@ class MediaController extends Controller {
 }
 
 const mediaController = new MediaController(
-    fileSystemRepo,
-    assetRepo,
-    imagePicker,
-    documentPicker,
-    shareService,
-    createAssetFileService,
-    deleteAssetFileService,
-    permissions,
-    fileNameGenerator
+    sharedFileSystemRepo,
+    sharedAssetRepo,
+    sharedImagePicker,
+    sharedDocumentPicker,
+    sharedShareService,
+    sharedCreateAssetFileService,
+    sharedDeleteAssetFileService,
+    sharedPermissions,
+    sharedFileNameGenerator
 )
 
 export const addPhotoToAssets = ({ uri, name, itemId, itemType }, onError, onSuccess) => mediaController.addPhotoToAssets({ uri, name, itemId, itemType }, onError, onSuccess)

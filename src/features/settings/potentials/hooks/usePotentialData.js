@@ -26,16 +26,16 @@ const usePotentialData = () => {
 
     useEffect(() => {
         componentMounted.current = true
-        getPotentialSettingData(er => errorHandler(er, navigation.goBack), ({ autoCreate, unit, potentialTypes }) => {
-            setUnit(unit)
-            setAutoCreate(autoCreate)
-            setPotentialTypes(potentialTypes)
+        getPotentialSettingData(er => errorHandler(er, navigation.goBack), ({ autoCreate: autoCreateInner, unit: unitInner, potentialTypes: potentialTypesInner }) => {
+            setUnit(unitInner)
+            setAutoCreate(autoCreateInner)
+            setPotentialTypes(potentialTypesInner)
             setLoading(false)
         })
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [navigation.goBack])
 
     const updateUnit = useCallback(async (newUnit) => {
         setUnit(newUnit)
@@ -44,11 +44,11 @@ const usePotentialData = () => {
             setUnit(unit)
     }, [unit])
 
-    const toggleAutoCreate = useCallback(async (autoCreate) => {
-        setAutoCreate(autoCreate)
-        const { status } = await updateAutoCreate({ autoCreate }, er => errorHandler(er))
+    const toggleAutoCreate = useCallback(async (autoCreateInner2) => {
+        setAutoCreate(autoCreateInner2)
+        const { status } = await updateAutoCreate({ autoCreate: autoCreateInner2 }, er => errorHandler(er))
         if (status !== 200 && componentMounted.current)
-            setAutoCreate(!autoCreate)
+            setAutoCreate(!autoCreateInner2)
     }, [])
 
     const addPotential = useCallback(async () => {
@@ -69,7 +69,7 @@ const usePotentialData = () => {
             setPotentialName({ value, valid })
             errorHandler(506)
         }
-    }, [potentialName.value])
+    }, [potentialName.value, hideModal])
 
     const onChangeName = useCallback((text) => {
         setPotentialName({
@@ -81,7 +81,7 @@ const usePotentialData = () => {
     const dismissModal = useCallback(() => {
         hideModal()
         setPotentialName(initPotentialName)
-    }, [])
+    }, [hideModal])
 
     const deletePotential = useCallback(async (id) => {
         const confirm = await warningHandler(21, translateSettings('delete'), translateSettings('cancel'))

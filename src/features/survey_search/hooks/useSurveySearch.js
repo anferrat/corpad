@@ -30,12 +30,12 @@ const useSurveySearch = () => {
             search(keyword)
     }, [isFocused])
 
-    const debounceSearch = useCallback(debounce((keyword) => {
-       search(keyword)
+    const debounceSearch = useCallback(debounce((keywordInner) => {
+       search(keywordInner)
     }, 400), [])
 
-    const search = useCallback(async (keyword) => {
-        const { response, status } = await searchItem({ keyword }, er => errorHandler(er))
+    const search = useCallback(async (keywordInner2) => {
+        const { response, status } = await searchItem({ keyword: keywordInner2 }, er => errorHandler(er))
         if (status === 200)
             setFound(response)
         setLoading(false)

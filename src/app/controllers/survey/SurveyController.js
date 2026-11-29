@@ -1,5 +1,5 @@
 import { Controller } from "../../utils/Controller"
-import { resetCurrentSurveyService, saveCurrentSurveyService } from "../_instances/survey_manager"
+import { resetCurrentSurveyService as sharedResetCurrentSurveyService, saveCurrentSurveyService as sharedSaveCurrentSurveyService } from "../_instances/survey_manager"
 
 class SurveyController extends Controller {
     constructor(saveCurrentSurveyService, resetCurrentSurveyService) {
@@ -33,8 +33,8 @@ class SurveyController extends Controller {
 }
 
 const surveyController = new SurveyController(
-    saveCurrentSurveyService,
-    resetCurrentSurveyService
+    sharedSaveCurrentSurveyService,
+    sharedResetCurrentSurveyService
 )
 
 export const saveAndResetSurvey = ({ onUpload }, onError, onSuccess) => surveyController.saveAndReset({ onUpload }, onError, onSuccess)

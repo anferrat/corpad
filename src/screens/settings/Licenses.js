@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import LoadingView from '../../components/LoadingView'
 import Licenses from '../../features/settings/about/Licenses'
 
-export default SettingsScreen = ({ navigation, route }) => {
+const SettingsScreen = ({ navigation, route }) => {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
@@ -19,3 +19,5 @@ export default SettingsScreen = ({ navigation, route }) => {
         </View>
     )
 }
+
+export default SettingsScreen

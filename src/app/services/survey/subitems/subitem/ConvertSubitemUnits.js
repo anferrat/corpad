@@ -12,8 +12,8 @@ export class ConvertSubitemUnits {
         switch (subitem.type) {
             case SubitemTypes.SOIL_RESISTIVITY: {
                 const { id, uid, parentId, name, spacingUnit, resistivityUnit, comment } = subitem
-                const layers = subitem.layers.map(({ id, uid, parentId, resistanceToZero, resistivityToZero, resistanceToNext, resistivityToNext, spacing }) =>
-                    new SoilResistivityLayer(id, uid, parentId,
+                const layers = subitem.layers.map(({ id: idInner, uid: uidInner, parentId: parentIdInner, resistanceToZero, resistivityToZero, resistanceToNext, resistivityToNext, spacing }) =>
+                    new SoilResistivityLayer(idInner, uidInner, parentIdInner,
                         //add unit convertion
                         this.unitConverter.convertLength(spacing, toDefault ? spacingUnit : SoilResistivity.defaultSpacingUnit, toDefault ? SoilResistivity.defaultSpacingUnit : spacingUnit),
                         resistanceToZero,

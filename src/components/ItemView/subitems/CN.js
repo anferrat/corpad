@@ -1,5 +1,4 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
 import SubitemHeader from '../components/SubitemHeader'
 import TextLine from '../../TextLine'
 import { AreaUnitLabels, CouponTypeLabels, CurrentDensityUnitLabels, CurrentUnitLabels } from '../../../constants/labels'
@@ -31,8 +30,3 @@ const CN = ({ name, type, subitemIdMap, couponType, wireColor, wireGauge, potent
 }
 
 export default CN
-
-const styles = StyleSheet.create({
-    container: {
-    },
-})

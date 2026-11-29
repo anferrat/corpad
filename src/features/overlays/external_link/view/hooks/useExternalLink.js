@@ -57,7 +57,7 @@ export const useExternalLink = ({ link, shouldLog, navigateToFindItem, navigateT
         return () => {
             componentMounted.current = false
         }
-    }, [link])
+    }, [link, goBack])
 
     const goToFindInSurvey = () => {
         if (data.item && data.isSurveyLoaded)

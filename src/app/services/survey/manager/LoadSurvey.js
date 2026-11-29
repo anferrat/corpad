@@ -57,8 +57,8 @@ export class LoadSurvey {
                     await this.jsonAdvancedImportService.execute(surveyFile)
                     return { hash, cloudId, isCloud, isNew, fileName, name: surveyFile.survey.name, uid: surveyFile.survey.uid }
                 }
-                catch (er) {
-                    throw new Error(errors.GENERAL, 'Unable to load survey file', er, 411)
+                catch (erInner) {
+                    throw new Error(errors.GENERAL, 'Unable to load survey file', erInner, 411)
                 }
             }
             //4.Return 101 status if recovery wasnt confirmed

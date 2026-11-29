@@ -1,6 +1,68 @@
 import * as React from "react"
 import Svg, { Circle, Path, G, Ellipse } from "react-native-svg"
 
+const svgStyles = {
+    style1: {
+  enableBackground: "new 0 0 24 24"
+},
+    style2: {
+  stroke: "#000",
+  strokeWidth: 0.5,
+  strokeOpacity: 0.31
+},
+    style3: {
+  fill: "#fff"
+},
+    style4: {
+  enableBackground: "new 0 0 38.4 48"
+},
+    style5: {
+  fill: "none",
+  stroke: "#000",
+  strokeOpacity: 0.5
+},
+    style6: {
+  fill: "#7186c7"
+},
+    style7: {
+  fill: "#7186c7",
+  stroke: "#000",
+  strokeMiterlimit: 10,
+  strokeOpacity: 0.31
+},
+    style8: {
+  enableBackground: "new 0 0 48 60"
+},
+    style9: {
+  enableBackground: "new 0 0 56 56.4"
+},
+    style10: {
+  fill: "#FFFFFF"
+},
+    style11: {
+  enableBackground: "new 0 0 270.8 53"
+},
+    style12: {
+  enableBackground: "new 0 0 198.2 48"
+},
+    style13: {
+  fill: "none"
+},
+    style14: {
+  enableBackground: "new 0 0 12 24"
+},
+    style15: {
+  enableBackground: "new 0 0 48 48"
+},
+    style16: {
+  fillOpacity: 0
+},
+    style17: {
+  enableBackground: "new 0 0 227.4 53"
+},
+}
+
+
 const Pin = (props) =>
   <Svg viewBox="0 0 24 24" {...props}>
     <Circle cx={12} cy={12} r={7} />
@@ -120,9 +182,7 @@ const MN = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
@@ -134,9 +194,7 @@ const MNFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}>
     <Path d="m22.1 8.3-6.4-6.4c-.4-.4-.9-.6-1.4-.6-.5 0-1 .2-1.4.6l-11 11c-.8.8-.8 2 0 2.8l6.4 6.4c.4.4.9.6 1.4.6.5 0 1-.2 1.4-.6l11-11c.7-.8.7-2 0-2.8zM9.3 16.8c-.2.2-.4.3-.7.3s-.5-.1-.7-.3l-3.5-3.5 1.4-1.4 3.5 3.5c.4.4.4 1 0 1.4zm1.1-3.9c-.2.2-.4.3-.7.3-.3 0-.5-.1-.7-.3l-2.1-2.1 1.4-1.4 2.1 2.1c.4.4.4 1 0 1.4zm3.9-1.1c-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3L9.3 8.3l1.4-1.4 3.5 3.5c.5.4.5 1 .1 1.4zm1.1-3.9c-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3l-2.1-2.1 1.4-1.4 2.1 2.1c.4.4.4 1 0 1.4z" />
@@ -147,9 +205,7 @@ const MapMN = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}>
     <Circle
@@ -160,16 +216,10 @@ const MapMN = (props) => (
       cx={12}
       cy={12}
       r={11.5}
-      style={{
-        stroke: "#000",
-        strokeWidth: 0.5,
-        strokeOpacity: 0.31,
-      }} />
+      style={svgStyles.style2} />
     <Path
       d="m19.6 9.2-4.8-4.8c-.3-.2-.7-.4-1.1-.4-.4 0-.8.2-1.1.4l-8.2 8.2c-.6.6-.6 1.5 0 2.1l4.8 4.8c.3.3.7.4 1.1.4.4 0 .8-.2 1.1-.4l8.2-8.2c.5-.6.5-1.5 0-2.1zM10 15.6c-.2.2-.3.2-.5.2s-.4-.1-.5-.2L6.4 13l1.1-1.1 2.6 2.6c.2.3.2.8-.1 1.1zm.8-2.9c-.2.1-.3.2-.5.2s-.4-.1-.5-.2l-1.6-1.6 1-1.1 1.6 1.6c.3.3.3.8 0 1.1zm2.9-.8c-.2.2-.3.2-.5.2s-.4-.1-.5-.2L10 9.2l1.1-1.1 2.6 2.6c.3.4.3.9 0 1.2zm.8-2.9c-.2.1-.3.2-.5.2s-.4-.1-.5-.2l-1.6-1.6L13 6.3l1.6 1.6c.2.3.2.8-.1 1.1z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -178,30 +228,19 @@ const MapMNActive = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 38.4 48",
-    }}
+    style={svgStyles.style4}
     viewBox="0 0 38.4 48"
     {...props}
   >
     <Path d="M38.4 19c0 13.1-16.8 27.7-17.6 28.4-.9.8-2.2.8-3.1 0C17 46.8 0 32.1 0 19 .1 8.5 8.6 0 19.2 0s19.1 8.5 19.2 19z" />
     <Path
       d="m30.5 15-7.2-7.2c-.4-.4-1-.7-1.6-.7-.6 0-1.2.2-1.6.7L7.9 20.2c-.9.9-.9 2.3 0 3.2l7.2 7.2c.4.4 1 .7 1.6.7.6 0 1.2-.2 1.6-.7l12.3-12.3c.8-1 .8-2.4-.1-3.3zm-14.3 9.6c-.2.2-.5.3-.8.3s-.6-.1-.8-.3l-4-4 1.6-1.6 4 4c.5.4.5 1.1 0 1.6zm1.2-4.4c-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3l-2.4-2.4 1.6-1.6 2.4 2.4c.5.4.5 1.2 0 1.6zm4.4-1.2c-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3l-4-4 1.6-1.6 4 4c.4.4.4 1.2 0 1.6zm1.2-4.4c-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3L19 12.2l1.6-1.6L23 13c.4.5.4 1.2 0 1.6z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
 
-const Location = (props) => (
-  <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-    <Path d="M21.6 11h-1.7c-.5-3.6-3.3-6.5-6.9-6.9V2.5c0-.5-.5-1-1-1s-1 .5-1 1v1.6c-3.6.4-6.5 3.3-6.9 6.9H2.5c-.5 0-1 .5-1 1s.5 1 1 1h1.6c.5 3.6 3.3 6.5 6.9 6.9v1.5c0 .5.5 1 1 1s1-.5 1-1v-1.5c3.6-.5 6.5-3.3 6.9-6.9h1.7c.5 0 1-.5 1-1s-.5-1-1-1zm-5 2h1.3c-.4 2.5-2.4 4.5-4.9 4.9v-1.4c0-.6-.5-1-1-1s-1 .4-1 1v1.4c-2.5-.4-4.5-2.4-4.9-4.9h1.4c.5 0 1-.5 1-1s-.5-1-1-1H6.1c.4-2.5 2.4-4.5 4.9-4.9v1.4c0 .5.5 1 1 1s1-.5 1-1V6.1c2.5.4 4.5 2.4 4.9 4.9h-1.3c-.6 0-1 .5-1 1s.4 1 1 1z" />
-    <Path d="M12 12z" fill="#fff" />
-    <Circle cx={12} cy={12} r={1} />
-    <Path fill="none" d="M0 0h24v24H0z" />
-  </Svg>
-)
+
 
 const ColorCircle = (props) => (
   <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props} >
@@ -213,9 +252,7 @@ const ColorCircleDouble = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -247,9 +284,7 @@ const OT = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}>
     <Path d="M18 16c-1.3 0-2.4.8-2.8 2H5v-4.8h15c.6 0 1-.5 1-1V5c0-.5-.4-1-1-1H8.8C8.4 2.8 7.3 2 6 2 4.3 2 3 3.3 3 5s1.3 3 3 3c1.3 0 2.4-.8 2.8-2H19v5.2H4c-.5 0-1 .5-1 1V19c0 .5.5 1 1 1h11.2c.4 1.2 1.6 2 2.8 2 1.7 0 3-1.3 3-3s-1.3-3-3-3zM6 6c-.5 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.4 1-1 1zm12 14c-.5 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.5 1-1 1z" />
@@ -291,11 +326,7 @@ const MapTS = (props) => (
       cx={24}
       cy={24}
       r={23.5}
-      style={{
-        fill: "none",
-        stroke: "#000",
-        strokeOpacity: 0.5,
-      }}
+      style={svgStyles.style5}
     />
     <Path
       className="st2"
@@ -319,16 +350,10 @@ const MapRT = (props) => (
       cx={24}
       cy={24}
       r={23.5}
-      style={{
-        fill: "none",
-        stroke: "#000",
-        strokeOpacity: 0.5
-      }} />
+      style={svgStyles.style5} />
     <Path
       d="M34 10.3H14c-1.4 0-2.5 1.1-2.5 2.5v22.5c0 1.4 1.1 2.5 2.5 2.5h20c1.4 0 2.5-1.1 2.5-2.5V12.8c0-1.4-1.1-2.5-2.5-2.5zM21.3 17l3.5-4.5c.4-.6 1.2-.6 1.8-.2.6.4.7 1.2.2 1.8l-1.9 2.5h.9c.5 0 .9.3 1.1.7s.1.9-.1 1.3L23.2 23c-.3.3-.6.5-1 .5-.3 0-.5-.1-.8-.3-.6-.4-.7-1.2-.2-1.8l1.9-2.5h-1c-.5 0-.9-.3-1.1-.7s0-.8.3-1.2zm1.2 16.4c0 .3-.3.6-.6.6h-1.3v1.1c0 .4-.3.6-.6.6h-1.3c-.4 0-.6-.3-.6-.6V34h-1.3c-.4 0-.6-.3-.6-.6v-1.3c0-.4.3-.6.6-.6h1.3v-1.3c0-.4.3-.6.6-.6H20c.4 0 .6.3.6.6v1.3h1.3c.4 0 .6.3.6.6v1.3zm10.4 0c0 .3-.2.6-.6.6h-5c-.4 0-.6-.3-.6-.6v-1.3c0-.4.3-.6.6-.6h5c.4 0 .6.3.6.6v1.3zm.5-5.6H14.6c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3h18.8c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -345,12 +370,12 @@ const MapJB = (props) => (
       fill={props.fill} />
     <Path
       d="M32.3 8.6H15.8c-2.4 0-4.3 2.1-4.3 4.7v21.2c0 2.6 1.9 4.7 4.3 4.7h16.4c2.4 0 4.3-2.1 4.3-4.7V13.4c0-2.7-1.9-4.8-4.2-4.8zm.9 17.5c0 .5-.4 1-1 1s-1-.4-1-1v-4.2c0-.5.4-1 1-1s1 .4 1 1v4.2z"
-      style={{ fill: "#fff" }} />
+      style={svgStyles.style3} />
     <Circle
       cx={24}
       cy={24}
       r={23.5}
-      style={{ fill: "none", stroke: "#000", strokeOpacity: 0.5 }} />
+      style={svgStyles.style5} />
   </Svg>
 )
 
@@ -368,11 +393,7 @@ const MapHD = (props) => (
       cx={24}
       cy={24}
       r={23.5}
-      style={{
-        fill: "none",
-        stroke: "#000",
-        strokeOpacity: 0.5,
-      }} />
+      style={svgStyles.style5} />
     <Path
       className="st2"
       fill='#fff'
@@ -395,11 +416,7 @@ const MapFN = (props) => (
       cx={24}
       cy={24}
       r={23.5}
-      style={{
-        fill: "none",
-        stroke: "#000",
-        strokeOpacity: 0.5,
-      }}
+      style={svgStyles.style5}
     />
     <Path
       d="M33.3 11.4H14.7c-2.2 0-4 1.8-4 4v19.8c0 .5.3.9.7 1.2.2.1.4.2.6.2.2 0 .5-.1.7-.2l5.9-3.6c.2-.1.5-.2.7-.2h13.8c2.2 0 4-1.8 4-4V15.4c.1-2.2-1.7-4-3.8-4zM18.7 23.3c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3zm5.3 0c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zm5.3 0c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3z"
@@ -424,11 +441,7 @@ const MapPointer = (props) => (
       cx={24}
       cy={24}
       r={23.5}
-      style={{
-        fill: "none",
-        stroke: "#000",
-        strokeOpacity: 0.5,
-      }}
+      style={svgStyles.style5}
     />
     <Circle
       cx={24}
@@ -443,9 +456,7 @@ const MapCalculator = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
@@ -453,26 +464,17 @@ const MapCalculator = (props) => (
       cx={12}
       cy={12}
       r={12}
-      style={{
-        fill: "#7186c7",
-      }}
+      style={svgStyles.style6}
     />
     <Circle
       cx={12}
       cy={12}
       r={11.5}
-      style={{
-        fill: "#7186c7",
-        stroke: "#000",
-        strokeMiterlimit: 10,
-        strokeOpacity: 0.31,
-      }}
+      style={svgStyles.style7}
     />
     <Path
       d="M15.8 4.5H8.3C7 4.5 6 5.5 6 6.8v10.5c0 1.3 1 2.3 2.3 2.3h7.5c1.3 0 2.3-1 2.3-2.3V6.8C18 5.5 17 4.5 15.8 4.5zM9.4 6.8h5.3c.6 0 1.1.5 1.1 1.1S15.2 9 14.6 9H9.4c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1zm-.2 10.8c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1c.1.6-.5 1.1-1.1 1.1zm0-3.3c-.6 0-1.1-.5-1.1-1.1S8.6 12 9.2 12s1.1.5 1.1 1.1-.5 1.2-1.1 1.2zm2.8 3.3c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm0-3.3c-.6 0-1.1-.5-1.1-1.1S11.4 12 12 12s1.1.5 1.1 1.1-.5 1.2-1.1 1.2zm2.9 3.3c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm0-3.3c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -484,9 +486,7 @@ const MapTSActive = (props) => (
     x={0}
     y={0}
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
@@ -503,18 +503,14 @@ const MapRTActive = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
     <Path d="M48 23.8c0 16.4-21 34.7-22 35.5-1.1 1-2.8 1-3.9 0C21.2 58.5 0 40.2 0 23.8.1 10.6 10.8 0 24 0s23.9 10.6 24 23.8z" />
     <Path
       d="M34.3 8.8H13.7c-1.4 0-2.6 1.2-2.6 2.6v23.2c0 1.4 1.2 2.6 2.6 2.6h20.6c1.4 0 2.6-1.2 2.6-2.6V11.4c0-1.4-1.2-2.6-2.6-2.6zm-13.1 7 3.6-4.6c.4-.6 1.3-.7 1.8-.2.6.4.7 1.3.2 1.8l-2 2.6h1c.5 0 .9.3 1.2.7.2.4.2 1-.1 1.4L23.2 22c-.3.3-.6.5-1 .5-.3 0-.6-.1-.8-.3-.6-.4-.7-1.3-.2-1.8l2-2.6h-1c-.5 0-.9-.3-1.2-.7-.2-.4-.1-.9.2-1.3zm1.3 16.9c0 .3-.3.6-.6.6h-1.3v1.2c0 .4-.3.6-.6.6h-1.3c-.4 0-.6-.3-.6-.6v-1.2h-1.3c-.4 0-.6-.3-.6-.6v-1.3c0-.4.3-.6.6-.6h1.3v-1.3c0-.4.3-.6.6-.6H20c.4 0 .6.3.6.6v1.3h1.3c.4 0 .6.3.6.6v1.3zm10.7 0c0 .3-.3.6-.6.6h-5.2c-.4 0-.6-.3-.6-.6v-1.3c0-.4.3-.6.6-.6h5.2c.4 0 .6.3.6.6v1.3zm.5-5.8H14.3c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3h19.3c.7 0 1.3.6 1.3 1.3s-.5 1.3-1.2 1.3z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -523,18 +519,14 @@ const MapJBActive = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
     <Path d="M48 23.8c0 16.4-21 34.7-22 35.5-1.1 1-2.8 1-3.9 0C21.2 58.5 0 40.2 0 23.8.1 10.6 10.8 0 24 0s23.9 10.6 24 23.8z" />
     <Path
       d="M32.3 8.6H15.8c-2.4 0-4.3 2.1-4.3 4.7v21.2c0 2.6 1.9 4.7 4.3 4.7h16.4c2.4 0 4.3-2.1 4.3-4.7V13.3c0-2.7-1.9-4.7-4.2-4.7zm.9 17.4c0 .5-.4 1-1 1s-1-.4-1-1v-4.2c0-.5.4-1 1-1s1 .4 1 1V26z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -546,9 +538,7 @@ const MapHDActive = (props) => (
     x={0}
     y={0}
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
@@ -566,18 +556,14 @@ const MapFNActive = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
     <Path d="M48 23.8c0 16.4-21 34.7-22 35.5-1.1 1-2.8 1-3.9 0C21.2 58.5 0 40.2 0 23.8.1 10.6 10.8 0 24 0s23.9 10.6 24 23.8z" />
     <Path
       d="M33.3 11.4H14.7c-2.2 0-4 1.8-4 4v19.8c0 .5.3.9.7 1.2.2.1.4.2.6.2.2 0 .5-.1.7-.2l5.9-3.6c.2-.1.5-.2.7-.2h13.8c2.2 0 4-1.8 4-4V15.4c.1-2.2-1.7-4-3.8-4zM18.7 23.3c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3zm5.3 0c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zm5.3 0c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3c.7 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3z"
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -586,9 +572,7 @@ const MapPointerActive = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 60"
-    style={{
-      enableBackground: "new 0 0 48 60",
-    }}
+    style={svgStyles.style8}
     xmlSpace="preserve"
     {...props}
   >
@@ -597,9 +581,7 @@ const MapPointerActive = (props) => (
       cx={24}
       cy={21.4}
       r={10.4}
-      style={{
-        fill: "#fff",
-      }}
+      style={svgStyles.style3}
     />
   </Svg>
 )
@@ -624,9 +606,7 @@ const TSSFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -638,9 +618,7 @@ const RTFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -652,9 +630,7 @@ const PLFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -666,9 +642,7 @@ const CT = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -684,29 +658,21 @@ const Corpad = (props) => (
     id="Layer_1"
     x={0}
     y={0}
-    style={{
-      enableBackground: "new 0 0 56 56.4",
-    }}
+    style={svgStyles.style9}
     viewBox="0 0 56 56.4"
     {...props}
   >
     <Path
       d="M46.7 56.4H9.2c-5.2 0-9.3-4.2-9.3-9.3V9.5C-.1 4.3 4.1.2 9.2.2h37.5C51.9.2 56 4.4 56 9.5V47c0 5.2-4.2 9.4-9.3 9.4z"
-      style={{
-        fill: "#7186c7",
-      }}
+      style={svgStyles.style6}
     />
     <Path
       d="M44 16.7 30 8.8c-1.2-.7-2.8-.7-4 0l-14 7.9c-1.3.7-2 2.1-2 3.5v.3c0 10.9 5.9 21 15.4 26.4l.6.3c.6.3 1.3.5 2 .5s1.4-.2 2-.5l.6-.3C40.1 41.5 46 31.4 46 20.5v-.3c0-1.5-.7-2.8-2-3.5zM32.5 34.9c-1.2 1.5-2.8 2.3-4.6 2.2-1.7 0-3.3-.9-4.5-2.3-2.5-3.1-2.4-7.9.1-11l3.9-4.7c.2-.2.4-.3.6-.3s.4.1.6.3l3.9 4.8c2.5 3.1 2.5 8 0 11z"
-      style={{
-        fill: "#FFFFFF",
-      }}
+      style={svgStyles.style10}
     />
     <Path
       d="M32.8 29.4c0 .4.2 3.5-2.3 5.5-.9.7-1.9 1-2.6 1.2"
-      style={{
-        fill: "#FFFFFF",
-      }}
+      style={svgStyles.style10}
     />
   </Svg>
 )
@@ -718,9 +684,7 @@ const CorpadPremium = (props) => (
     id="Layer_1"
     x={0}
     y={0}
-    style={{
-      enableBackground: "new 0 0 270.8 53",
-    }}
+    style={svgStyles.style11}
     viewBox="0 0 270.8 53"
     {...props}
   >
@@ -739,9 +703,7 @@ const TSFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -753,9 +715,7 @@ const Voltage = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -768,9 +728,7 @@ const Cloud = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -785,9 +743,7 @@ const LogoText = (props) => (
     x={0}
     y={0}
     viewBox="0 0 198.2 48"
-    style={{
-      enableBackground: "new 0 0 198.2 48",
-    }}
+    style={svgStyles.style12}
     xmlSpace="preserve"
     {...props}
   >
@@ -806,9 +762,7 @@ const REFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -820,9 +774,7 @@ const ANFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -841,9 +793,7 @@ const BDFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -855,18 +805,14 @@ const CNFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
     <Path d="M3 18.1c1.7 0 3 1.3 3 3 0 .6.4 1 1 1s1-.4 1-1c0-2.8-2.2-5-5-5-.6 0-1 .4-1 1s.4 1 1 1z" />
     <Path d="M3 14c3.9 0 7 3.1 7 7 0 .6.4 1 1 1s1-.4 1-1c0-5-4-9-9-9-.6 0-1 .4-1 1s.4 1 1 1zM18.5 1.5h-3c-1.7 0-3 1.3-3 3v11c0 1.7 1.3 3 3 3h3c1.7 0 3-1.3 3-3v-11c0-1.7-1.3-3-3-3zM17 10c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm0-3c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
     <Path
-      style={{
-        fill: "none",
-      }}
+      style={svgStyles.style13}
       d="M0 0h24v24H0z"
     />
   </Svg>
@@ -876,9 +822,7 @@ const FCFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -890,9 +834,7 @@ const HDFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -904,9 +846,7 @@ const Potential = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -918,17 +858,13 @@ const JBFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
     <Path d="M18 1H6.1C4.4 1 3 2.5 3 4.4v15.2C3 21.5 4.4 23 6.1 23h11.8c1.7 0 3.1-1.5 3.1-3.4V4.4C21 2.5 19.6 1 18 1zm0 13.3c0 .6-.4 1-1 1s-1-.4-1-1v-3c0-.6.4-1 1-1s1 .4 1 1v3z" />
     <Path
-      style={{
-        fill: "none",
-      }}
+      style={svgStyles.style13}
       d="M0 0h24v24H0z"
     />
   </Svg>
@@ -938,9 +874,7 @@ const RSFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -952,9 +886,7 @@ const SHFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -977,9 +909,7 @@ const ArrowDown = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 12 24"
-    style={{
-      enableBackground: "new 0 0 12 24",
-    }}
+    style={svgStyles.style14}
     xmlSpace="preserve"
     {...props}
   >
@@ -991,9 +921,7 @@ const ArrowUp = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 12 24"
-    style={{
-      enableBackground: "new 0 0 12 24",
-    }}
+    style={svgStyles.style14}
     xmlSpace="preserve"
     {...props}
   >
@@ -1005,9 +933,7 @@ const CloudOutline = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -1019,9 +945,7 @@ const CloudCrossed = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -1277,16 +1201,12 @@ const KmlFile = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 48"
-    style={{
-      enableBackground: "new 0 0 48 48",
-    }}
+    style={svgStyles.style15}
     xmlSpace="preserve"
     {...props}
   >
     <Path
-      style={{
-        fillOpacity: 0,
-      }}
+      style={svgStyles.style16}
       fill="none"
       d="M0 0h48v48H0z"
     />
@@ -1299,9 +1219,7 @@ const CsvFile = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 48 48"
-    style={{
-      enableBackground: "new 0 0 48 48",
-    }}
+    style={svgStyles.style15}
     xmlSpace="preserve"
     {...props}
   >
@@ -1314,9 +1232,7 @@ const Coating = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -1328,16 +1244,12 @@ const FourPin = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
     <Path
-      style={{
-        fillOpacity: 0,
-      }}
+      style={svgStyles.style16}
       fill="none"
       d="M0 0h24v24H0z"
     />
@@ -1349,16 +1261,12 @@ const TwoPin = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
     <Path
-      style={{
-        fillOpacity: 0,
-      }}
+      style={svgStyles.style16}
       fill="none"
       d="M0 0h24v24H0z"
     />
@@ -1370,9 +1278,7 @@ const Calculator = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}
   >
@@ -1391,9 +1297,7 @@ const CalculatorFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}>
     <Path d="M17 2H7C5.3 2 4 3.3 4 5v14c0 1.7 1.3 3 3 3h10c1.7 0 3-1.3 3-3V5c0-1.7-1.3-3-3-3zM8.5 5h7c.8 0 1.5.7 1.5 1.5S16.3 8 15.5 8h-7C7.7 8 7 7.3 7 6.5S7.7 5 8.5 5zm-.2 14.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm0-4.5c-.8 0-1.5-.7-1.5-1.5S7.4 12 8.3 12s1.5.7 1.5 1.5S9.1 15 8.3 15zm3.7 4.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm0-4.5c-.8 0-1.5-.7-1.5-1.5S11.2 12 12 12s1.5.7 1.5 1.5S12.8 15 12 15zm3.8 4.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm0-4.5c-.8 0-1.5-.7-1.5-1.5S15 12 15.8 12s1.5.7 1.5 1.5-.7 1.5-1.5 1.5z" />
@@ -1404,9 +1308,7 @@ const ExportIcon = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     xmlSpace="preserve"
     {...props}>
     <Path d="m15.5 17.9-2.8 2.8c-.4.4-1 .4-1.4 0l-2.8-2.8c-.4-.4-.4-1 0-1.4.4-.4 1-.4 1.4 0l1.1 1.1v-5.3c0-.5.5-1 1-1s1 .5 1 1v5.4l1.1-1.1c.4-.4 1-.4 1.4 0 .4.2.4.9 0 1.3z" />
@@ -1418,9 +1320,7 @@ const ShareIos = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}>
     <Path d="M9.9 5.9 11 4.8l-.1 8.9c0 .6.4 1 1 1s1-.4 1-1l.1-8.9 1.1 1.1c.4.4 1 .4 1.4 0 .4-.4.4-1 0-1.4l-2.8-2.8c-.4-.4-1-.4-1.4 0L8.5 4.4c-.4.4-.4 1 0 1.4.3.5 1 .5 1.4.1z" />
@@ -1432,9 +1332,7 @@ const SR = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
@@ -1453,9 +1351,7 @@ const SRLayer = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
@@ -1474,18 +1370,14 @@ const AB = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
     <Path d="M15.2 11.5h-2v-2c0-.6-.4-1-1-1s-1 .4-1 1v2h-2c-.6 0-1 .4-1 1s.4 1 1 1h2v2c0 .6.4 1 1 1s1-.4 1-1v-2h2c.6 0 1-.4 1-1s-.4-1-1-1z" />
     <Path
       d="M0 0h24v24H0z"
-      style={{
-        fill: "none",
-      }}
+      style={svgStyles.style13}
     />
     <Path d="M5.2 19c-.2 0-.5-.1-.6-.2-2.1-1.6-3.3-4.1-3.4-6.8 0-2.6 1.3-5.1 3.4-6.8.4-.4 1-.4 1.4 0 .4.4.4 1 0 1.4-.1.1-.1.2-.2.2C4.2 8.1 3.2 10 3.2 12c.1 2.1 1 4 2.6 5.2.4.4.5 1 .1 1.4-.2.3-.4.4-.7.4zM16.5 17c-.3 0-.6-.1-.8-.4-.3-.4-.3-1 .1-1.4 1-.8 1.6-2 1.6-3.2 0-1.3-.6-2.5-1.6-3.2-.5-.3-.6-.9-.3-1.4.4-.4 1-.6 1.5-.3.1 0 .1.1.2.1 1.5 1.2 2.3 2.9 2.4 4.8 0 1.9-.9 3.6-2.4 4.8-.2.1-.4.2-.7.2z" />
     <Path d="M7.7 17c-.2 0-.5-.1-.6-.2-1.5-1.2-2.3-2.9-2.4-4.8 0-1.9.9-3.6 2.4-4.8.4-.4 1-.4 1.4 0 .4.4.4 1 0 1.4-.1.1-.1.2-.2.2-1 .8-1.6 2-1.6 3.2 0 1.3.6 2.5 1.6 3.2.4.4.5 1 .1 1.4-.2.3-.4.4-.7.4zM19 19c-.3 0-.6-.1-.8-.4-.3-.4-.3-1 .1-1.4C20 16 21 14.1 21 12c-.1-2.1-1-4-2.6-5.2-.5-.3-.6-.9-.3-1.4.3-.4.9-.6 1.4-.3.1 0 .1.1.2.1C21.8 6.9 23 9.4 23 12c0 2.6-1.3 5.1-3.4 6.8-.1.1-.3.2-.6.2z" />
@@ -1499,9 +1391,7 @@ const ProLabel = (props) => (
     id="Layer_1"
     x={0}
     y={0}
-    style={{
-      enableBackground: "new 0 0 227.4 53",
-    }}
+    style={svgStyles.style17}
     viewBox="0 0 227.4 53"
     {...props}
   >
@@ -1524,18 +1414,14 @@ const NFC = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
     <Path
       fill="none"
       d="M0 0h24v24H0z"
-      style={{
-        fillOpacity: 0,
-      }}
+      style={svgStyles.style16}
     />
     <Circle cx={12} cy={15.6} r={1} />
     <Path d="M12 11.1c-1.3 0-2.5.5-3.5 1.4-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0 1.2-1.1 3-1.1 4.2 0 .4.4 1 .4 1.4 0 .4-.4.4-1 0-1.4-1-.9-2.2-1.4-3.5-1.4z" />
@@ -1548,9 +1434,7 @@ const NFCFilled = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >
@@ -1562,9 +1446,7 @@ const QRCode = (props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
-    style={{
-      enableBackground: "new 0 0 24 24",
-    }}
+    style={svgStyles.style1}
     viewBox="0 0 24 24"
     {...props}
   >

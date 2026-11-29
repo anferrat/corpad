@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import FilePicker from './FilePicker'
 import SelectFileView from './components/SelectFileView'

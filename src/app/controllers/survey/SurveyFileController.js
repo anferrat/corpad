@@ -7,16 +7,16 @@ import { GetSurveyFileList } from "../../services/survey_file/local/GetSurveyFil
 import { Controller } from "../../utils/Controller"
 import { SurveyFileValidation } from "../../validation/SurveyFileValidation"
 import { PickExternalSurveyFile } from "../../services/survey_file/local/PickExternalSurveyFile"
-import { fileSystemRepo, googleDriveFileSystemRepo, networkRepo, surveyFileRepo } from "../_instances/repositories"
-import { assetFileDownloadControl, convertFileToSurveyService, createSurveyFromTemplateService, createSurveyService, deleteAssetsService, downloadFiles, exportCloudSurveyFile, exportSurveyFile, loadCloudSurveyFileService, loadExternalSurveyFileService, loadLocalSurveyFileService, uploadAssets } from "../_instances/survey_file"
-import { surveyFileListPresenter } from "../_instances/presenters"
-import { documentPicker, permissions, shareService } from "../_instances/general_services"
-import { surveyFileConverterOutput } from "../_instances/converters"
+import { fileSystemRepo as sharedFileSystemRepo, googleDriveFileSystemRepo, networkRepo as sharedNetworkRepo, surveyFileRepo as sharedSurveyFileRepo } from "../_instances/repositories"
+import { assetFileDownloadControl as sharedAssetFileDownloadControl, convertFileToSurveyService as sharedConvertFileToSurveyService, createSurveyFromTemplateService as sharedCreateSurveyFromTemplateService, createSurveyService as sharedCreateSurveyService, deleteAssetsService as sharedDeleteAssetsService, downloadFiles as sharedDownloadFiles, exportCloudSurveyFile as sharedExportCloudSurveyFile, exportSurveyFile as sharedExportSurveyFile, loadCloudSurveyFileService as sharedLoadCloudSurveyFileService, loadExternalSurveyFileService, loadLocalSurveyFileService as sharedLoadLocalSurveyFileService, uploadAssets as sharedUploadAssets } from "../_instances/survey_file"
+import { surveyFileListPresenter as sharedSurveyFileListPresenter } from "../_instances/presenters"
+import { documentPicker as sharedDocumentPicker, permissions as sharedPermissions, shareService as sharedShareService } from "../_instances/general_services"
+import { surveyFileConverterOutput as sharedSurveyFileConverterOutput } from "../_instances/converters"
 import { ShareSurveyFile } from "../../services/survey_file/local/ShareSurveyFile"
 import { SaveSurveyFileToDownloads } from "../../services/survey_file/local/SaveSurveyFileToDownloads"
 import { CopyCloudSurveyFileToLocal } from "../../services/survey_file/cloud/CopyCloudSurveyFileToLocal"
 import { GetSurveyFileMetadata } from "../../converters/survey_file/GetSurveyFileMetadata"
-import { surveyOperationLock } from "../_instances/survey_operation"
+import { surveyOperationLock as sharedSurveyOperationLock } from "../_instances/survey_operation"
 
 
 class SurveyFileController extends Controller {
@@ -149,29 +149,29 @@ class SurveyFileController extends Controller {
 }
 
 const surveyFileController = new SurveyFileController(
-    fileSystemRepo,
+    sharedFileSystemRepo,
     googleDriveFileSystemRepo,
-    networkRepo,
-    loadLocalSurveyFileService,
-    loadCloudSurveyFileService,
+    sharedNetworkRepo,
+    sharedLoadLocalSurveyFileService,
+    sharedLoadCloudSurveyFileService,
     loadExternalSurveyFileService,
-    createSurveyService,
-    createSurveyFromTemplateService,
-    surveyFileListPresenter,
-    shareService,
-    permissions,
-    documentPicker,
-    convertFileToSurveyService,
-    surveyFileConverterOutput,
-    uploadAssets,
-    downloadFiles,
-    exportSurveyFile,
-    exportCloudSurveyFile,
-    deleteAssetsService,
-    assetFileDownloadControl,
+    sharedCreateSurveyService,
+    sharedCreateSurveyFromTemplateService,
+    sharedSurveyFileListPresenter,
+    sharedShareService,
+    sharedPermissions,
+    sharedDocumentPicker,
+    sharedConvertFileToSurveyService,
+    sharedSurveyFileConverterOutput,
+    sharedUploadAssets,
+    sharedDownloadFiles,
+    sharedExportSurveyFile,
+    sharedExportCloudSurveyFile,
+    sharedDeleteAssetsService,
+    sharedAssetFileDownloadControl,
     new GetSurveyFileMetadata(),
-    surveyFileRepo,
-    surveyOperationLock
+    sharedSurveyFileRepo,
+    sharedSurveyOperationLock
 )
 
 export const getSurveyFileList = ({ isCloud }, onError, onSuccess) => surveyFileController.getList({ isCloud }, onError, onSuccess)

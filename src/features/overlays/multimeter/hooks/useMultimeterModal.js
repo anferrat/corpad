@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { multimeterModalReadingListener, multimeterModalStartup, multimeterModalStopCapture, updateMeasurementCharacteristic } from "../../../../app/controllers/MultimeterController"
 import { errorHandler } from "../../../../helpers/error_handler"
 import { useIsFocused } from "@react-navigation/native"
@@ -9,7 +9,7 @@ import Toast from "react-native-toast-message"
 import useModal from "../../../../hooks/useModal"
 import { setActiveMultimeterExecuting } from "../../../../store/actions/settings"
 import { getMultimeterModeLimit } from "../../../../helpers/functions"
-import { getDefaultYMax, getInitialHistoryState, getYUnitByMode, initialHistoryState, updateReading } from "../helpers/functions"
+import { getDefaultYMax, getInitialHistoryState, getYUnitByMode, updateReading } from "../helpers/functions"
 import { validateXLimit, validateYLimit } from "../helpers/validation"
 import { translateMultimeterOverlay } from '../../../../localization'
 
@@ -90,9 +90,9 @@ export const useMultimeterModal = ({ goBack }) => {
                 history: getInitialHistoryState(xMax)
             }))
             listener = multimeterModalReadingListener(
-                reading => {
-                    lastReading = reading
-                    setReading(state => updateReading(state, reading, xMax))
+                readingInner => {
+                    lastReading = readingInner
+                    setReading(state => updateReading(state, readingInner, xMax))
                 },
                 (range) => setSelectedRange(range),
                 () => lastReading ? saveReading(lastReading) : null,
@@ -118,16 +118,16 @@ export const useMultimeterModal = ({ goBack }) => {
         if (isAvailable && loading && connected && !executing && !connecting) {
             multimeterModalStartup(toggleStatus,
                 er => er === 101 ? goBack() : errorHandler(er, goBack),
-                ({ mode, range, modes, ranges, captureRate, peripheralId, multimeterType }) => {
+                ({ mode, range, modes: modesInner, ranges: rangesInner, captureRate: captureRateInner, peripheralId: peripheralIdInner, multimeterType: multimeterTypeInner }) => {
                     setSelectedMode(mode)
                     setSelectedRange(range)
                     setYMax(getDefaultYMax(mode))
                     setDefaultParams({
-                        peripheralId,
-                        captureRate,
-                        multimeterType,
-                        modes,
-                        ranges
+                        peripheralId: peripheralIdInner,
+                        captureRate: captureRateInner,
+                        multimeterType: multimeterTypeInner,
+                        modes: modesInner,
+                        ranges: rangesInner
                     })
                     setLoading(false)
                     setOnHold(false)
@@ -143,11 +143,11 @@ export const useMultimeterModal = ({ goBack }) => {
                 dispatch(setActiveMultimeterExecuting(false))
             })
         }
-    }, [multimeterType, peripheralId])
+    }, [multimeterType, peripheralId, dispatch])
 
-    const saveReading = useCallback(async (reading) => {
+    const saveReading = useCallback(async (readingInner2) => {
         await createHistoryReading(
-            reading,
+            readingInner2,
             er => errorHandler(er),
             () => Toast.show({
                 type: 'successToast',
@@ -164,17 +164,17 @@ export const useMultimeterModal = ({ goBack }) => {
     const displayMode = Number(isGraphActive)
 
     const onEndEditingXMax = useCallback(({ nativeEvent: { text } }) => {
-        const { valid, value } = validateXLimit(text)
-        if (valid)
+        const { valid: validInner, value } = validateXLimit(text)
+        if (validInner)
             setXMax(value * 1000)
-        setValid(state => ({ ...state, xMax: valid }))
+        setValid(state => ({ ...state, xMax: validInner }))
     }, [])
 
     const onEndEditingYMax = useCallback(({ nativeEvent: { text } }) => {
-        const { valid, value } = validateYLimit(text)
-        if (valid)
+        const { valid: validInner2, value } = validateYLimit(text)
+        if (validInner2)
             setYMax(value)
-        setValid(state => ({ ...state, yMax: valid }))
+        setValid(state => ({ ...state, yMax: validInner2 }))
     }, [])
 
     const graphYUnit = getYUnitByMode(selectedMode)

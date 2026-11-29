@@ -1,4 +1,4 @@
-import { Divider, Text } from '@ui-kitten/components'
+import { Text } from '@ui-kitten/components'
 import React from 'react'
 import { View, StyleSheet, FlatList } from 'react-native'
 import Header from '../../../../components/Header'

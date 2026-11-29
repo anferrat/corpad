@@ -37,8 +37,8 @@ export class CreateSurvey {
             }
         }
         else {
-            const { name, fileName, isCloud, syncTime, uid } = isLoaded
-            return { name, fileName, isCloud, syncTime, uid }
+            const { name: nameInner, fileName, isCloud: isCloudInner, syncTime, uid } = isLoaded
+            return { name: nameInner, fileName, isCloud: isCloudInner, syncTime, uid }
         }
     }
 

@@ -35,7 +35,7 @@ const useCreateSurvey = (withImport, navigateToImport) => {
             if (status === 200)
                 if (componentMounted.current) {
                     const { earlier, today } = response
-                    setSurveyList([...earlier.map(({ name, path }) => ({ item: name, path })), ...today.map(({ name, path }) => ({ item: name, path }))])
+                    setSurveyList([...earlier.map(({ name: nameInner, path }) => ({ item: nameInner, path })), ...today.map(({ name: nameInner2, path }) => ({ item: nameInner2, path }))])
                     setSurveyListLoading(false)
                 }
         }
@@ -79,14 +79,14 @@ const useCreateSurvey = (withImport, navigateToImport) => {
             try {
                 if (componentMounted.current)
                     setCreating(true)
-                const name = value === null ? 'New survey' : value
-                dispatch(updateLoader(translateCreateSurvey('creatingSurvey'), translateCreateSurvey('nameLabel', {name})))
+                const nameInner3 = value === null ? 'New survey' : value
+                dispatch(updateLoader(translateCreateSurvey('creatingSurvey'), translateCreateSurvey('nameLabel', {name: nameInner3})))
                 const path = surveyList[selectedSurveyIndex] ? surveyList[selectedSurveyIndex].path : null
                 await createSurvey(
-                    { isBlank, isCloud, path, name, includeAssets: includeAssets && isPro },
+                    { isBlank, isCloud, path, name: nameInner3, includeAssets: includeAssets && isPro },
                     (er) => errorHandler(er),
-                    ({ name, fileName, isCloud, syncTime, uid }) => {
-                        dispatch(setSurveySettings(name, fileName, syncTime, isCloud, true, uid))
+                    ({ name: nameInner4, fileName, isCloud: isCloudInner, syncTime, uid }) => {
+                        dispatch(setSurveySettings(nameInner4, fileName, syncTime, isCloudInner, true, uid))
                         if (withImport)
                             navigateToImport()
                     })

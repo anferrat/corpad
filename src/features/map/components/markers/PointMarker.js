@@ -12,8 +12,8 @@ const PointMarker = ({ uid, id, name, onPress, updateMarkerHandler, onDragStart,
     const marker = { uid, id, name, latitude, longitude, status, markerType, itemType, location, comment, timeModified, timeCreated, testPointType }
     const onPressHandler = () => onPress(marker)
 
-    const onDragEnd = ({ nativeEvent: { coordinate: { latitude, longitude } } }) => {
-        updateMarkerHandler(marker, latitude, longitude)
+    const onDragEnd = ({ nativeEvent: { coordinate: { latitude: latitudeInner, longitude: longitudeInner } } }) => {
+        updateMarkerHandler(marker, latitudeInner, longitudeInner)
     }
 
     if (latitude !== null && longitude !== null && name !== null)

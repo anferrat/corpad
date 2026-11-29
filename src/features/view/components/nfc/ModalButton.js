@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { Button } from '@ui-kitten/components'
 import { NFC_STATUS_CODES } from '../../helpers/constants'
 import { translateView } from '../../../../localization'

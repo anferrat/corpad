@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native'
-import { useRef, useReducer, useEffect, useCallback } from 'react'
+import { useRef, useReducer, useEffect } from 'react'
 import { reducer, initialState } from '../store/reducers/subitemList'
 import { getSubitemListData } from '../../../app/controllers/survey/subitems/SubitemController'
 import { errorHandler } from '../../../helpers/error_handler'
@@ -58,7 +58,7 @@ const useSubitemListData = ({ itemId, itemType }) => {
             EventRegister.removeEventListener(onSubitemDelete)
             EventRegister.removeEventListener(onPotentialsUpdate)
         }
-    }, [loading])
+    }, [loading, navigation.goBack])
 
     return {
         idMap,

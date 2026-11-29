@@ -71,7 +71,7 @@ export class SurveyFileConverterInputV2 {
     }
 
     _convertSurvey(survey) {
-        const [uid, name, technician, autoPotentialList] = survey
+        const [uid, name, technician] = survey
         return new Survey(uid, name, technician)
     }
 
@@ -85,7 +85,7 @@ export class SurveyFileConverterInputV2 {
     _convertAnodeBedAnodes(anodes) {
         return anodes.map(anode => {
             //old current to be implemented
-            const [id, uid, parentId, current, wireColor, wireGauge, oldCurrent] = anode
+            const [id, uid, parentId, current, wireColor, wireGauge] = anode
             return new AnodeBedAnode(id, uid, parentId, current, wireColor, wireGauge)
         })
     }
@@ -94,55 +94,55 @@ export class SurveyFileConverterInputV2 {
         return subitems.map(subitem => {
             switch (subitem[3]) {
                 case SubitemTypes.ANODE: {
-                    const [id, uid, name, type, parentId, anodeMaterial, wireGauge, wireColor] = subitem
+                    const [id, uid, name,, parentId, anodeMaterial, wireGauge, wireColor] = subitem
                     return new Anode(id, parentId, uid, name, anodeMaterial, wireGauge, wireColor)
                 }
                 case SubitemTypes.BOND: {
-                    const [id, uid, name, type, parentId, current, fromAtoB, sideA, sideB, prevCurrent] = subitem
+                    const [id, uid, name,, parentId, current, fromAtoB, sideA, sideB, prevCurrent] = subitem
                     return new Bond(id, parentId, uid, name, fromAtoB, current, sideA, sideB, prevCurrent)
                 }
                 case SubitemTypes.CIRCUIT: {
-                    const [id, uid, name, type, parentId, ratioCurrent, ratioVoltage, current, voltage, targetMax, targetMin, voltageDrop] = subitem
+                    const [id, uid, name,, parentId, ratioCurrent, ratioVoltage, current, voltage, targetMax, targetMin, voltageDrop] = subitem
                     return new Circuit(id, parentId, uid, name, ratioCurrent, ratioVoltage, targetMin, targetMax, current, voltage, voltageDrop)
                 }
                 case SubitemTypes.COUPON: {
-                    const [id, uid, name, type, parentId, pipelineCardId, wireColor, wireGauge, couponType, current, density, area, prevCurrent] = subitem
+                    const [id, uid, name,, parentId, pipelineCardId, wireColor, wireGauge, couponType, current, density, area, prevCurrent] = subitem
                     return new Coupon(id, parentId, uid, name, pipelineCardId, wireGauge, wireColor, couponType, current, density, area, prevCurrent)
                 }
                 case SubitemTypes.ISOLATION: {
-                    const [id, uid, name, type, parentId, fromAtoB, isolationType, shorted, current, sideA, sideB] = subitem
+                    const [id, uid, name,, parentId, fromAtoB, isolationType, shorted, current, sideA, sideB] = subitem
                     return new Isolation(id, parentId, uid, name, fromAtoB, isolationType, shorted, current, sideA, sideB)
                 }
                 case SubitemTypes.PIPELINE: {
-                    const [id, uid, name, type, parentId, wireGauge, wireColor, pipelineId] = subitem
+                    const [id, uid, name,, parentId, wireGauge, wireColor, pipelineId] = subitem
                     return new PipelineLead(id, parentId, uid, name, pipelineId, wireGauge, wireColor)
                 }
                 case SubitemTypes.REFERENCE_CELL: {
-                    const [id, uid, name, type, parentId, wireGauge, wireColor, rcType] = subitem
+                    const [id, uid, name,, parentId, wireGauge, wireColor, rcType] = subitem
                     return new StatReferenceCell(id, parentId, uid, name, rcType, wireGauge, wireColor)
                 }
                 case SubitemTypes.RISER: {
-                    const [id, uid, name, type, parentId, pipelineId, nps] = subitem
+                    const [id, uid, name,, parentId, pipelineId, nps] = subitem
                     return new Riser(id, parentId, uid, name, pipelineId, nps)
                 }
                 case SubitemTypes.SHUNT: {
-                    const [id, uid, name, type, parentId, factor, ratioVoltage, ratioCurrent, factorSelected, current, voltageDrop, fromAtoB, sideA, sideB, prevVoltageDrop] = subitem
+                    const [id, uid, name,, parentId, factor, ratioVoltage, ratioCurrent, factorSelected, current, voltageDrop, fromAtoB, sideA, sideB, prevVoltageDrop] = subitem
                     return new Shunt(id, parentId, uid, name, factor, ratioVoltage, ratioCurrent, factorSelected, current, voltageDrop, fromAtoB, sideA, sideB, prevVoltageDrop)
                 }
                 case SubitemTypes.STRUCTURE: {
-                    const [id, uid, name, type, parentId, description] = subitem
+                    const [id, uid, name,, parentId, description] = subitem
                     return new Structure(id, parentId, uid, name, description)
                 }
                 case SubitemTypes.TEST_LEAD: {
-                    const [id, uid, name, type, parentId, wireGauge, wireColor] = subitem
+                    const [id, uid, name,, parentId, wireGauge, wireColor] = subitem
                     return new TestLead(id, parentId, uid, name, wireGauge, wireColor)
                 }
                 case SubitemTypes.SOIL_RESISTIVITY: {
-                    const [id, uid, name, type, parentId, spacingUnit, resistivityUnit, comment, layers] = subitem
+                    const [id, uid, name,, parentId, spacingUnit, resistivityUnit, comment, layers] = subitem
                     return new SoilResistivity(id, parentId, uid, name, spacingUnit, resistivityUnit, comment, this._convertSoilResistivityLayers(layers))
                 }
                 case SubitemTypes.ANODE_BED: {
-                    const [id, uid, name, type, parentId, enclosureType, bedType, materialType, anodes] = subitem
+                    const [id, uid, name,, parentId, enclosureType, bedType, materialType, anodes] = subitem
                     return new AnodeBed(id, parentId, uid, name, enclosureType, bedType, materialType, this._convertAnodeBedAnodes(anodes))
                 }
 

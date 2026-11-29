@@ -4,10 +4,10 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { SurveyFileList } from '../features/survey_list'
 
 
-export default SurveyList = ({ route, navigation }) => {
+const SurveyList = ({ route, navigation }) => {
     const { isCloud } = route.params
     const navigateToCreateSurvey = (withImport) => navigation.navigate('CreateSurvey', { withImport })
-    const navigateToSurveyFileList = ({ isCloud }) => navigation.navigate(!isCloud ? 'DeviceSurveyList' : 'CloudSurveyList')
+    const navigateToSurveyFileList = ({ isCloud: isCloudInner }) => navigation.navigate(!isCloudInner ? 'DeviceSurveyList' : 'CloudSurveyList')
     return (
         <SafeAreaView style={globalStyle.screen} edges={['left', 'right']}>
             <SurveyFileList
@@ -17,3 +17,5 @@ export default SurveyList = ({ route, navigation }) => {
         </SafeAreaView>
     )
 }
+
+export default SurveyList

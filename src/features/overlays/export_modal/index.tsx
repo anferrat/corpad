@@ -7,7 +7,7 @@ import useExportModal from './hooks/useExportModal'
 import { translateOverlay } from '../../../localization'
 
 export const ExportModal = ({ navigationRef }) => {
-    const { hideModal, navigateToExportedFiles, openInHandler, shareHandler, fileName, visible, loading } = useExportModal({ navigationRef })
+    const { hideModal, navigateToExportedFiles, openInHandler, shareHandler, fileName, visible } = useExportModal({ navigationRef })
     const isAndroid = Platform.OS === 'android'
     if (visible)
         return (

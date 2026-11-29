@@ -42,13 +42,13 @@ const useItemData = ({ itemId, itemType, isNew, navigateToView, navigateToSubite
 
         if (loading)
             loadData()
-    }, [loading])
+    }, [loading, dispatch, navigation.goBack])
 
     useEffect(() => {
-        const onSaveHandler = EventRegister.addEventListener('onItemSave', async (item) => {
-            const images = await updateItemPhotos({ imageUris: item.imageUris, itemId, itemType }, er => errorHandler(er))
+        const onSaveHandler = EventRegister.addEventListener('onItemSave', async (itemInner) => {
+            const images = await updateItemPhotos({ imageUris: itemInner.imageUris, itemId, itemType }, er => errorHandler(er))
             const { status } = await updateItem(
-                { itemType, ...item },
+                { itemType, ...itemInner },
                 er => errorHandler(er),
                 (result) => {
                     EventRegister.emit('ITEM_UPDATED', result)
@@ -89,7 +89,13 @@ const useItemData = ({ itemId, itemType, isNew, navigateToView, navigateToSubite
     const updateLatAndLon = useCallback((latitude, longitude) => dispatch(updateCurrentCoordinates(latitude, longitude)), [dispatch])
 
     const createSubitem = useCallback(async (type) => {
-        const { response, status, errorMessage } = await createSubitemRequest({ subitemType: type, itemId }, er => errorHandler(er))
+        const {
+  response,
+  status
+} = await createSubitemRequest({
+  subitemType: type,
+  itemId
+}, er => errorHandler(er))
 
         if (status === 200)
             navigateToSubitem(response.id, true, type)

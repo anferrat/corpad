@@ -16,17 +16,17 @@ const useImportFile = () => {
         setLoading(true)
         const { response, status } = await selectFileForImport()
         if (status === 200) {
-            const { pipelines, fields, data, referenceCells, fileName, path, potentialTypes, defaultNames, autoCreatePotentials } = response
-            dispatch(setImportData(fields, data, fileName, defaultNames, path, potentialTypes, referenceCells, pipelines, autoCreatePotentials))
+            const { pipelines, fields, data, referenceCells, fileName: fileNameInner, path: pathInner, potentialTypes, defaultNames, autoCreatePotentials } = response
+            dispatch(setImportData(fields, data, fileNameInner, defaultNames, pathInner, potentialTypes, referenceCells, pipelines, autoCreatePotentials))
         }
         else if (status !== 101)
             errorHandler(status)
         setLoading(false)
-    }, [])
+    }, [dispatch])
 
     const resetFile = useCallback(() => {
         dispatch(resetImportItem())
-    }, [])
+    }, [dispatch])
 
     useEffect(() => () => resetFile(), [])
 

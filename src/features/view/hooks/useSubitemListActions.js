@@ -76,7 +76,7 @@ const useSubitemListActions = (dispatch) => {
             const current = currentCalculation2(value, subitem.ratioCurrent, subitem.ratioVoltage)
             await updateSubitem({ ...subitem, current: current, voltageDrop: value }, er => errorHandler(er), result => EventRegister.emit('SUBITEM_UPDATED', result))
         }
-    }, [])
+    }, [dispatch])
 
     return {
         validatePotential,

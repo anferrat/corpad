@@ -272,14 +272,18 @@ export class GoogleDriveFileSystemRepository {
 
 
     async download(cloudId, destinationPath) {
-        const { jobId, promise } = this.fileTransferManager.download(cloudId, destinationPath)
+        const {
+  promise
+} = this.fileTransferManager.download(cloudId, destinationPath)
         const { statusCode } = await promise
         if (statusCode !== 200)
             throw new Error(errors.GOOGLE_DRIVE, 'Unable to download a file', statusCode)
     }
 
     async upload(filepath, filename, parents, mimeType) {
-        const { jobId, promise } = await this.fileTransferManager.upload(filepath, filename, parents, mimeType)
+        const {
+  promise
+} = await this.fileTransferManager.upload(filepath, filename, parents, mimeType)
         const { statusCode } = await promise
         if (statusCode !== 200)
             throw new Error(errors.GOOGLE_DRIVE, 'Unable to upload file', statusCode)

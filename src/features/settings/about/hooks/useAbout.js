@@ -7,7 +7,7 @@ import { errorHandler } from "../../../../helpers/error_handler"
 const useAbout = () => {
     const { status, expirationTime, managementUrl } = useSelector(state => state.settings.subscription)
     const dispatch = useDispatch()
-    const onShowPaywall = useCallback(() => dispatch(showPaywall()), [])
+    const onShowPaywall = useCallback(() => dispatch(showPaywall()), [dispatch])
 
     const onManageLinkOpen = () => managementUrl !== null ? openLink({ url: managementUrl }, er => errorHandler(er)) : null
 

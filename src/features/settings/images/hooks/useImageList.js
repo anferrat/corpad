@@ -31,9 +31,9 @@ const useImageList = ({ goBack, navigateToItem }) => {
         const loadImages = async () => {
             await getSurveyAssetList(
                 er => errorHandler(er, goBack),
-                ({ uriList, assets, size }) => {
+                ({ uriList: uriListInner, assets, size }) => {
                     if (componentMounted.current) {
-                        setUriList(uriList)
+                        setUriList(uriListInner)
                         setMedia(assets)
                         setTotalSize(size)
                         setIsLoading(false)
@@ -46,7 +46,7 @@ const useImageList = ({ goBack, navigateToItem }) => {
 
         return () => {
         }
-    }, [isFocused])
+    }, [isFocused, goBack])
 
     useEffect(() => {
         componentMounted.current = true

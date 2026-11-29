@@ -5,7 +5,7 @@ import { errorHandler } from "../../../helpers/error_handler"
 import { useNavigation } from "@react-navigation/native"
 import fieldValidation from '../../../helpers/validation'
 import { StrokeColorLabels, StrokeWidthLabels } from "../../../constants/labels"
-import { EventRegister } from "react-native-event-listeners"
+
 import { useDispatch } from "react-redux"
 import { addMapLayer, updateMapLayer } from "../../../store/actions/mapLayers"
 import { resetActiveMapLayerMarker } from "../../../store/actions/map"
@@ -52,26 +52,26 @@ const useEditMapLayer = ({ isNew, layerId }) => {
     const onChangeComment = useCallback((value) => setData(state => ({ ...state, comment: value })), [])
 
     const onEndEditingName = useCallback(() => {
-        const { value, valid } = fieldValidation(data.name, 'name')
+        const { value, valid: validInner } = fieldValidation(data.name, 'name')
         setData(state => ({
             ...state,
             name: value
         }))
         setValid(state => ({
             ...state,
-            name: valid
+            name: validInner
         }))
     }, [data.name])
 
     const onEndEditingComment = useCallback(() => {
-        const { value, valid } = fieldValidation(data.comment, 'comment')
+        const { value, valid: validInner2 } = fieldValidation(data.comment, 'comment')
         setData(state => ({
             ...state,
             comment: value
         }))
         setValid(state => ({
             ...state,
-            comment: valid
+            comment: validInner2
         }))
     }, [data.comment])
 
@@ -122,8 +122,8 @@ const useEditMapLayer = ({ isNew, layerId }) => {
         setLoading(true)
         await readGeoFile(
             er => er !== 101 ? errorHandler(er) : null,
-            ({ filename, data, size }) => setGeoFile({
-                filename, data, size
+            ({ filename, data: dataInner, size }) => setGeoFile({
+                filename, data: dataInner, size
             }))
         setLoading(false)
     }, [])

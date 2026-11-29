@@ -33,7 +33,7 @@ export class AddLinkDataToSurvey {
         await Promise.all(Object.entries(pipelineMapData)
             .filter(([_, value]) => value === -1)
             .map(async ([key]) => {
-                const pipeline = pipelines.find(({ id }) => id == key)
+                const pipeline = pipelines.find(({ id }) => id === key)
                 if (pipeline) {
                     const { uid, name, timeCreated, timeModified, comment, nps, material, coating, licenseNumber, product, tpCount } = pipeline
                     const newPipeline = new Pipeline(null, uid, name, timeCreated, timeModified, comment, nps, material, coating, licenseNumber, product, tpCount)

@@ -6,7 +6,7 @@ export const useMarkerTypeFilter = () => {
     const dispatch = useDispatch()
     const filter = useSelector(state => state.map.filters.markerTypeFilter)
 
-    const onApply = useCallback((filter) => dispatch(applyMapFilter('markerTypeFilter', filter)), [])
+    const onApply = useCallback((filterInner) => dispatch(applyMapFilter('markerTypeFilter', filterInner)), [dispatch])
 
     return {
         filter,

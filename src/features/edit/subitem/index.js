@@ -1,5 +1,5 @@
 import React from 'react'
-import { ScrollView, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import SubitemView from './SubitemView'
 import SaveButton from './SaveButton'
 import { globalStyle } from '../../../styles/styles'

@@ -2,7 +2,7 @@ import { MarkOnboardingOverlayVisited } from "../../../services/survey/other/onb
 import { MarkOnboardingVisited } from "../../../services/survey/other/onboarding/MarkOnboardingVisited"
 import { Controller } from "../../../utils/Controller"
 import { ONBOARDING_VERSION } from "../../../config/Onboarding"
-import { settingRepo } from "../../_instances/repositories"
+import { settingRepo as sharedSettingRepo } from "../../_instances/repositories"
 
 class OnboardingController extends Controller {
     constructor(settingRepo, multimeterFactory, ) {
@@ -31,7 +31,7 @@ class OnboardingController extends Controller {
     }
 }
 
-const onboardingController = new OnboardingController(settingRepo)
+const onboardingController = new OnboardingController(sharedSettingRepo)
 
 export const markOnboardingCompleted = (onError, onSuccess) => onboardingController.markOnboardingCompleted(onError, onSuccess)
 

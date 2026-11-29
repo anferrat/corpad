@@ -12,7 +12,7 @@ const getPointIndex = (valueString) => {
 }
 
 const convertValue = (value) => {
-    if (value === null || value === undefined || Number(value) === NaN)
+    if (value === null || value === undefined || isNaN(value))
         return 0
     else return value
 

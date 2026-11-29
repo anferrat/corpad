@@ -5,11 +5,11 @@ import { GetSubitemList } from "../../../services/survey/subitems/subitem/GetSub
 import { UpdateSubitem } from "../../../services/survey/subitems/subitem/UpdateSubitem"
 import { Controller } from "../../../utils/Controller"
 import { SubitemValidation } from "../../../validation/SubitemValidation"
-import { convertPotentialUnits, convertSubitemUnits } from "../../_instances/converters"
-import { subitemFactory } from "../../_instances/general_services"
-import { multimeterPropertyCaptureParameters } from "../../_instances/multimeter"
-import { basicPresenter, listPresenter, potentialPresenter, subitemPresenter } from "../../_instances/presenters"
-import { defaultNameRepo, pipelineRepo, potentialRepo, potentialTypeRepo, rectifierRepo, referenceCellRepo, settingRepo, subitemRepo, testPointRepo } from "../../_instances/repositories"
+import { convertPotentialUnits as sharedConvertPotentialUnits, convertSubitemUnits as sharedConvertSubitemUnits } from "../../_instances/converters"
+import { subitemFactory as sharedSubitemFactory } from "../../_instances/general_services"
+import { multimeterPropertyCaptureParameters as sharedMultimeterPropertyCaptureParameters } from "../../_instances/multimeter"
+import { basicPresenter as sharedBasicPresenter, listPresenter as sharedListPresenter, potentialPresenter as sharedPotentialPresenter, subitemPresenter as sharedSubitemPresenter } from "../../_instances/presenters"
+import { defaultNameRepo as sharedDefaultNameRepo, pipelineRepo as sharedPipelineRepo, potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, rectifierRepo as sharedRectifierRepo, referenceCellRepo as sharedReferenceCellRepo, settingRepo as sharedSettingRepo, subitemRepo as sharedSubitemRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
 
 class SubitemController extends Controller {
     constructor(subitemRepo, testPointRepo, pipelineRepo, rectifierRepo, defaultNameRepo, settingRepo, referenceCellRepo, potentialTypeRepo, potentialRepo, convertSubitemUnits, subitemPresenter, listPresenter, basicPresenter, potentialPresenter, subitemFactory, multimeterPropertyCaptureParameters, convertPotentialUnits) {
@@ -68,23 +68,23 @@ class SubitemController extends Controller {
 }
 
 const subitemController = new SubitemController(
-    subitemRepo,
-    testPointRepo,
-    pipelineRepo,
-    rectifierRepo,
-    defaultNameRepo,
-    settingRepo,
-    referenceCellRepo,
-    potentialTypeRepo,
-    potentialRepo,
-    convertSubitemUnits,
-    subitemPresenter,
-    listPresenter,
-    basicPresenter,
-    potentialPresenter,
-    subitemFactory,
-    multimeterPropertyCaptureParameters,
-    convertPotentialUnits
+    sharedSubitemRepo,
+    sharedTestPointRepo,
+    sharedPipelineRepo,
+    sharedRectifierRepo,
+    sharedDefaultNameRepo,
+    sharedSettingRepo,
+    sharedReferenceCellRepo,
+    sharedPotentialTypeRepo,
+    sharedPotentialRepo,
+    sharedConvertSubitemUnits,
+    sharedSubitemPresenter,
+    sharedListPresenter,
+    sharedBasicPresenter,
+    sharedPotentialPresenter,
+    sharedSubitemFactory,
+    sharedMultimeterPropertyCaptureParameters,
+    sharedConvertPotentialUnits
 )
 
 

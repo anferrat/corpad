@@ -20,7 +20,7 @@ const useCalculatorOptions = () => {
             }
             setIsUpdating(false)
         }
-    }, [isUpdating])
+    }, [isUpdating, dispatch])
 
     return {
         isChecked: isCalculatorVisible,

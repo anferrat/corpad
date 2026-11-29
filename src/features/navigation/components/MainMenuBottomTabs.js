@@ -28,11 +28,11 @@ const MainMenuBottomTabs = (props) => {
         }
     }
 
-    const deviceIcon = (props) => <Icon {...props} name='smartphone' />
+    const deviceIcon = (propsInner) => <Icon {...propsInner} name='smartphone' />
 
-    const cloudIcon = (props) => <Icon {...props} name='cloud' pack='cp' />
+    const cloudIcon = (propsInner2) => <Icon {...propsInner2} name='cloud' pack='cp' />
 
-    const moreIcon = (props) => <Icon {...props} name='more-horizontal-outline' />
+    const moreIcon = (propsInner3) => <Icon {...propsInner3} name='more-horizontal-outline' />
 
 
     return (

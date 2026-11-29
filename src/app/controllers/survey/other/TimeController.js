@@ -1,6 +1,6 @@
 
 import { Controller } from "../../../utils/Controller"
-import { timeService } from "../../_instances/general_services"
+import { timeService as sharedTimeService } from "../../_instances/general_services"
 
 class TimeController extends Controller {
     constructor(timeService) {
@@ -27,7 +27,7 @@ class TimeController extends Controller {
     }
 }
 
-const timeController = new TimeController(timeService)
+const timeController = new TimeController(sharedTimeService)
 
 export const addTimeSyncListener = (callback, source) => timeController.addTimeSyncListener(callback, source)
 

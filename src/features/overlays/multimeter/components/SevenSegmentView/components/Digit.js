@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { View } from 'react-native'
 import SevenSegmentDigit from '../base'
 
 const Digit = ({ w, value, color, offColor }) => {
@@ -18,9 +18,3 @@ const Digit = ({ w, value, color, offColor }) => {
 
 
 export default Digit
-
-const styles = StyleSheet.create({
-    container: {
-
-    },
-})

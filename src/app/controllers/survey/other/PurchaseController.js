@@ -2,7 +2,7 @@ import { Controller } from "../../../utils/Controller"
 import { GetOfferings } from "../../../services/purchases/GetOfferings"
 import { PurchaseSubscription } from "../../../services/purchases/PurchaseSubscription"
 import { UpdateSubscriptionStatus } from "../../../services/purchases/UpdateSubscriptionStatus"
-import { networkRepo, purchaseRepo } from "../../_instances/repositories"
+import { networkRepo as sharedNetworkRepo, purchaseRepo as sharedPurchaseRepo } from "../../_instances/repositories"
 import { RestorePurchases } from "../../../services/purchases/RestorePurchases"
 
 class PurchaseController extends Controller {
@@ -44,8 +44,8 @@ class PurchaseController extends Controller {
 }
 
 const purchaseController = new PurchaseController(
-    purchaseRepo,
-    networkRepo
+    sharedPurchaseRepo,
+    sharedNetworkRepo
 )
 
 export const getOfferings = (onError, onSuccess) => purchaseController.getOfferings(onError, onSuccess)

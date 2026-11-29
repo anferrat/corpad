@@ -3,7 +3,7 @@ import { globalStyle } from '../styles/styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import DataLoaderList from '../features/list/body/DataLoaderList'
 
-export default TestPointsScreen = ({ route, navigation }) => {
+const TestPointsScreen = ({ route, navigation }) => {
     const { itemType } = route.params
     const navigateToView = (id) => navigation.navigate('ViewItem', { itemId: id, itemType: itemType })
     return (
@@ -14,3 +14,5 @@ export default TestPointsScreen = ({ route, navigation }) => {
         </SafeAreaView>
     )
 }
+
+export default TestPointsScreen

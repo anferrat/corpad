@@ -193,16 +193,16 @@ export const validateAll = (data, calculatorType) => {
                 }
             }
         case 'coating':
-            const pointValid = (data, point) => Object.keys(data[point])
+            const pointValid = (dataInner, point) => Object.keys(dataInner[point])
                 .every(property => {
-                    return (typeof data[point][property] === "object" && data[point][property] !== null) ? Object.keys(data[point][property])
-                        .every(status => fieldValidation(data[point][property][status], property, true).valid) : fieldValidation(data[point][property], property, true).valid
+                    return (typeof dataInner[point][property] === "object" && dataInner[point][property] !== null) ? Object.keys(dataInner[point][property])
+                        .every(status => fieldValidation(dataInner[point][property][status], property, true).valid) : fieldValidation(dataInner[point][property], property, true).valid
                 })
-            const validatePoint = (data, point) =>
-                Object.fromEntries(Object.keys(data[point]).map(property =>
+            const validatePoint = (dataInner2, point) =>
+                Object.fromEntries(Object.keys(dataInner2[point]).map(property =>
                     [property,
-                        (typeof data[point][property] === "object" && data[point][property] !== null) ? Object.fromEntries(Object.keys(data[point][property]).map(status =>
-                            [status, fieldValidation(data[point][property][status], property, true).valid])) : fieldValidation(data[point][property], property, true).valid]))
+                        (typeof dataInner2[point][property] === "object" && dataInner2[point][property] !== null) ? Object.fromEntries(Object.keys(dataInner2[point][property]).map(status =>
+                            [status, fieldValidation(dataInner2[point][property][status], property, true).valid])) : fieldValidation(dataInner2[point][property], property, true).valid]))
             return {
                 isValid: pointValid(data, 'start') && pointValid(data, 'end') && fieldValidation(data.spacing, 'spacing', true).valid && data.npsIndex !== null,
                 valid: {

@@ -4,8 +4,8 @@ import { DeleteHistoryReading } from "../services/survey/other/multimeter/histor
 import { ExportAllHistoryReadings } from "../services/survey/other/multimeter/history_readings/ExportAllHistoryReadings"
 import { GetAllHistoryReadings } from "../services/survey/other/multimeter/history_readings/GetAllHistoryReadings"
 import { Controller } from "../utils/Controller"
-import { commaSeparatedFileParser, fileNameGenerator } from "./_instances/general_services"
-import { fileSystemRepo, multimeterReadingRepo } from "./_instances/repositories"
+import { commaSeparatedFileParser, fileNameGenerator as sharedFileNameGenerator } from "./_instances/general_services"
+import { fileSystemRepo as sharedFileSystemRepo, multimeterReadingRepo as sharedMultimeterReadingRepo } from "./_instances/repositories"
 
 
 class MultimeterReadingController extends Controller {
@@ -53,10 +53,10 @@ class MultimeterReadingController extends Controller {
 }
 
 const multimeterReadingController = new MultimeterReadingController(
-    multimeterReadingRepo,
-    fileSystemRepo,
+    sharedMultimeterReadingRepo,
+    sharedFileSystemRepo,
     commaSeparatedFileParser,
-    fileNameGenerator
+    sharedFileNameGenerator
 )
 
 export const createHistoryReading = (reading, onError, onSuccess) => multimeterReadingController.create(reading, onError, onSuccess)

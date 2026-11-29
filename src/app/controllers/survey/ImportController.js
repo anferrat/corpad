@@ -3,9 +3,9 @@ import { ImportSpreadsheetData } from "../../services/survey/manager/import/csv/
 import { SelectFileForImport } from "../../services/survey/manager/import/csv/SelectFileForImport"
 import { Controller } from "../../utils/Controller"
 import { ImportValidation } from "../../validation/import_from_spreadsheet/ImportValidation"
-import { documentPicker, spreadsheetDataParser, subitemFactory, unitConverter } from "../_instances/general_services"
-import { importDataPresenter } from "../_instances/presenters"
-import { defaultNameRepo, pipelineRepo, potentialRepo, potentialTypeRepo, rectifierRepo, referenceCellRepo, settingRepo, subitemRepo, testPointRepo } from "../_instances/repositories"
+import { documentPicker as sharedDocumentPicker, spreadsheetDataParser as sharedSpreadsheetDataParser, subitemFactory as sharedSubitemFactory, unitConverter as sharedUnitConverter } from "../_instances/general_services"
+import { importDataPresenter as sharedImportDataPresenter } from "../_instances/presenters"
+import { defaultNameRepo as sharedDefaultNameRepo, pipelineRepo, potentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, rectifierRepo, referenceCellRepo as sharedReferenceCellRepo, settingRepo as sharedSettingRepo, subitemRepo, testPointRepo } from "../_instances/repositories"
 
 class ImportController extends Controller {
     constructor(importDataConverter, importDataValidator, testPointRepository, rectifierRepository, pipelineRepository, potentialRepository, subitemRepository, subitemFactory, unitConverter, defaultNameRepo, potentialTypeRepo, referenceCellRepo, settingRepo, importDataPresenter, documentPicker, spreadsheetDataParser) {
@@ -41,15 +41,15 @@ const importController = new ImportController(
     pipelineRepo,
     potentialRepo,
     subitemRepo,
-    subitemFactory,
-    unitConverter,
-    defaultNameRepo,
-    potentialTypeRepo,
-    referenceCellRepo,
-    settingRepo,
-    importDataPresenter,
-    documentPicker,
-    spreadsheetDataParser
+    sharedSubitemFactory,
+    sharedUnitConverter,
+    sharedDefaultNameRepo,
+    sharedPotentialTypeRepo,
+    sharedReferenceCellRepo,
+    sharedSettingRepo,
+    sharedImportDataPresenter,
+    sharedDocumentPicker,
+    sharedSpreadsheetDataParser
 )
 
 

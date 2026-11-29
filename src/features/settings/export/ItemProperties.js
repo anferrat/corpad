@@ -96,10 +96,10 @@ const ItemProperties = ({ navigateToExportOverview, navigateToExportPotentials, 
                                 onChange={onSelectSorting}
                                 selectedIndex={sorting}
                                 style={styles.radioGroup}>
-                                {sortingValues.map((sorting) => (
+                                {sortingValues.map((sortingInner) => (
                                     <Radio
-                                        key={sorting}>
-                                        {SortingOptionLabels[sorting]}
+                                        key={sortingInner}>
+                                        {SortingOptionLabels[sortingInner]}
                                     </Radio>
                                 ))}
                             </RadioGroup>

@@ -11,10 +11,10 @@ const CalculatorLayer = ({ animateToCoordinates }) => {
     const { markers } = useCalculatorMarkers(animateToCoordinates)
     const { calculatorId, latitude, longitude } = useSelector(state => state.map.activeCalculatorMarker)
     const dispatch = useDispatch()
-    const onPress = useCallback((calculatorId, calculatorType, latitude, longitude, name) => {
+    const onPress = useCallback((calculatorIdInner, calculatorType, latitudeInner, longitudeInner, name) => {
         hapticLight()
-        dispatch(setActiveCalculatorMarker(calculatorId, calculatorType, latitude, longitude, name))
-    }, [])
+        dispatch(setActiveCalculatorMarker(calculatorIdInner, calculatorType, latitudeInner, longitudeInner, name))
+    }, [dispatch])
 
     return (
         <>

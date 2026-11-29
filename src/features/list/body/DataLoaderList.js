@@ -56,7 +56,7 @@ const ItemList = ({ itemType, navigateToView }) => {
             EventRegister.removeEventListener(onUpdateHandler)
             EventRegister.removeEventListener(onDeleteHandler)
         }
-    }, [t.settings.appliedFilters, t.settings.displayedReading])
+    }, [t.settings.appliedFilters, t.settings.displayedReading, dispatch])
 
     useEffect(() => { //loading data from database to state
         let cancelled = false
@@ -108,13 +108,13 @@ const ItemList = ({ itemType, navigateToView }) => {
         return () => {
             cancelled = true
         }
-    }, [t.settings.refreshing])
+    }, [t.settings.refreshing, dispatch])
 
     useEffect(() => {
         return () => {
             dispatch(resetListState(itemType))
         }
-    }, [])
+    }, [dispatch])
 
     const refreshHandler = React.useCallback(() => { //refresh
         dispatch(setRefresh(itemType))

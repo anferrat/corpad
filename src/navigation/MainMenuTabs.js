@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 const { Navigator, Screen } = createBottomTabNavigator()
 
 
-export default TabNavigator = () => {
+const TabNavigator = () => {
     const { isCloudSurvey, openBasicMenu, isSigned, isInternetOn } = useSurveyListBottomTabs()
     const insets = useSafeAreaInsets()
     const canOpenCloudSurveyList = isCloudSurvey && isSigned && isInternetOn
@@ -37,3 +37,5 @@ export default TabNavigator = () => {
         </Navigator >
     )
 }
+
+export default TabNavigator

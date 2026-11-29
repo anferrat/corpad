@@ -1,5 +1,5 @@
 import React from 'react'
-import { ActivityIndicator, View, StyleSheet, Dimensions } from 'react-native'
+import { ActivityIndicator, View, StyleSheet } from 'react-native'
 import { Modal } from '@ui-kitten/components'
 import ModalHeader from './ModalHeader'
 import ModalIcon from './ModalIcon'

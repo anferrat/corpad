@@ -11,7 +11,7 @@ export const useRectifierReadings = ({ closeSheet }) => {
         if (value !== selectedReading)
             dispatch(setDisplayedReading(ItemTypes.RECTIFIER, value))
         closeSheet()
-    }, [selectedReading])
+    }, [selectedReading, dispatch])
 
     return {
         selectedReading,

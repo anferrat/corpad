@@ -54,7 +54,7 @@ const useSurveyInfo = () => {
         componentMounted.current = true
         getSurveyInfo(
             (er) => errorHandler(er, navigation.goBack),
-            ({ surveyName, lastUpdated, mainReference, pipelineCount, potentialCount, rectifierCount, tpCount, testPointStatusCount, rectifierStatusCount, surveyRadius, assetCount }) => {
+            ({ surveyName: surveyNameInner, lastUpdated, mainReference, pipelineCount, potentialCount, rectifierCount, tpCount, testPointStatusCount, rectifierStatusCount, surveyRadius, assetCount }) => {
                 if (componentMounted.current)
                     setData({
                         loading: false,
@@ -86,20 +86,20 @@ const useSurveyInfo = () => {
                         }
                     })
                 setSurveyName({
-                    name: surveyName,
-                    text: surveyName
+                    name: surveyNameInner,
+                    text: surveyNameInner
                 })
             })
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [navigation.goBack])
 
     const updateSurveyName = useCallback(async () => {
         const validation = fieldValidation(surveyName.text, 'surveyName')
         if (validation.valid) {
-            const { status, response } = await updateSurveynameRequest({ name: validation.value }, er => errorHandler(er))
-            if (status === 200) {
+            const { status: statusInner, response } = await updateSurveynameRequest({ name: validation.value }, er => errorHandler(er))
+            if (statusInner === 200) {
                 setSurveyName({
                     name: response,
                     text: response
@@ -114,7 +114,7 @@ const useSurveyInfo = () => {
             }))
             errorHandler(506)
         }
-    }, [surveyName.text])
+    }, [surveyName.text, dispatch])
 
     const onChangeNameInput = useCallback((text) => {
         setSurveyName(state => ({

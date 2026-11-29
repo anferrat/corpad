@@ -46,9 +46,9 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
             }
         }
 
-        const itemUpdateHandler = EventRegister.addEventListener('ITEM_UPDATED', async (item) => {
-            if (item.id === itemId)
-                dispatch(loadViewState(item))
+        const itemUpdateHandler = EventRegister.addEventListener('ITEM_UPDATED', async (itemInner) => {
+            if (itemInner.id === itemId)
+                dispatch(loadViewState(itemInner))
         })
 
         const assetAddedHandler = EventRegister.addEventListener('ASSET_ADDED', async (asset) => {
@@ -66,13 +66,13 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
                 dispatch(submitViewProperty(data.timeModified, 'timeModified'))
         })
 
-        const subitemUpdateHandler = EventRegister.addEventListener('SUBITEM_UPDATED', ({ timeModified }) => {
-            dispatch(submitViewProperty(timeModified, 'timeModified'))
+        const subitemUpdateHandler = EventRegister.addEventListener('SUBITEM_UPDATED', ({ timeModified: timeModifiedInner }) => {
+            dispatch(submitViewProperty(timeModifiedInner, 'timeModified'))
 
         })
 
-        const potentialUpdateHandler = EventRegister.addEventListener('POTENTIAL_UPDATED', ({ timeModified }) => {
-            dispatch(submitViewProperty(timeModified, 'timeModified'))
+        const potentialUpdateHandler = EventRegister.addEventListener('POTENTIAL_UPDATED', ({ timeModified: timeModifiedInner2 }) => {
+            dispatch(submitViewProperty(timeModifiedInner2, 'timeModified'))
         })
 
         loadData()
@@ -88,7 +88,7 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
                 EventRegister.emit('GLOBAL_ITEM_UPDATED', { itemId, itemType })
             dispatch(resetState())
         }
-    }, [])
+    }, [dispatch, navigation.goBack])
 
     const submit = async (value, property) => {
         const validation = fieldValidation(value, property)

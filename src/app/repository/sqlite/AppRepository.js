@@ -78,7 +78,7 @@ export class AppRepository extends SQLiteRepository {
                     return schemaVersion
                 else return null //impossible case
             }
-            catch (er) {
+            catch (erInner) {
                 return null
             }
         }

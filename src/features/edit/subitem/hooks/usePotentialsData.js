@@ -10,7 +10,12 @@ import { onSubitemSave } from '../../../../helpers/events'
 
 const usePotentialsData = ({ itemId, subitemId }) => {
     const potentialsData = useSelector(state => state.potentials)
-    const { potentials, referenceCells, potentialTypes, unit, loading } = potentialsData
+    const {
+  potentials,
+  referenceCells,
+  potentialTypes,
+  loading
+} = potentialsData
     const dispatch = useDispatch()
 
     //array of rc and types that are used for potentials add button
@@ -27,8 +32,8 @@ const usePotentialsData = ({ itemId, subitemId }) => {
             const { status, response } = await getPotentialList({ itemId, subitemId },
                 (err) => errorHandler(err))
             if (status === 200) {
-                const { referenceCells, potentialTypes, unit, potentials } = response
-                dispatch(loadPotentialsState(referenceCells, potentialTypes, unit, potentials))
+                const { referenceCells: referenceCellsInner, potentialTypes: potentialTypesInner, unit, potentials: potentialsInner } = response
+                dispatch(loadPotentialsState(referenceCellsInner, potentialTypesInner, unit, potentialsInner))
             }
         }
         loadData()
@@ -36,13 +41,13 @@ const usePotentialsData = ({ itemId, subitemId }) => {
         return () => {
             dispatch(resetPotentialsState())
         }
-    }, [])
+    }, [dispatch])
 
     useEffect(() => {
-        const onSaveHandler = EventRegister.addEventListener(onSubitemSave, async ({ potentials }) => {
+        const onSaveHandler = EventRegister.addEventListener(onSubitemSave, async ({ potentials: potentialsInner2 }) => {
             if (!loading)
                 await updatePotentialList(
-                    { potentials, subitemId },
+                    { potentials: potentialsInner2, subitemId },
                     er => errorHandler(er),
                     (result) => EventRegister.emit('POTENTIALS_UPDATED', { potentials: result, subitemId }))
         })

@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import { Button, ButtonGroup, Text } from '@ui-kitten/components'
+import { Button, Text } from '@ui-kitten/components'
 import { translateMultimeterOverlay } from '../../../../localization'
 
 

@@ -49,14 +49,14 @@ export const ReferenceCells = () => {
                         style={styles.label}>
                          {translateSettings('portableReferenceCells')}
                     </Text>
-                    {referenceCells.map(({ id, uid, name, rcType, isMainReference }) =>
+                    {referenceCells.map(({ id, uid, name: nameInner, rcType: rcTypeInner, isMainReference }) =>
                         <RefCellItem
                             id={id}
                             deleteReference={deleteReference}
                             key={uid}
-                            name={name}
+                            name={nameInner}
                             updateMain={updateMain}
-                            rcType={rcType}
+                            rcType={rcTypeInner}
                             selected={isMainReference} />)}
                     <View
                         style={styles.hint}>

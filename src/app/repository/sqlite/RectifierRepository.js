@@ -3,7 +3,7 @@ import { Rectifier } from "../../entities/survey/items/Rectifier"
 import { Marker } from "../../entities/survey/items/Marker"
 import { Error, errors } from "../../utils/Error"
 import { ItemResponseProcessor } from "./utils/ItemResponseProcessor"
-import { ItemTypes, SubitemTypes } from "../../../constants/global"
+import { ItemTypes } from "../../../constants/global"
 import { SubitemResponseProcessor } from "./utils/SubitemResponseProcessor"
 import { FilterQueryGenerator } from "./utils/FilterQueryGenerator"
 
@@ -45,8 +45,8 @@ export class RectifierRepository extends SQLiteRepository {
             const result = await super.runSingleQueryTransaction(`SELECT * from ${this.tableName} WHERE uid=?`, [uid])
             const rectifier = result.rows.item(0)
             if (rectifier) {
-                const { id, uid, name, status, timeCreated, timeModified, comment, location, latitude, longitude, model, serialNumber, powerSource, acVoltage, acCurrent, tapSetting, tapValue, tapCoarse, tapFine, maxVoltage, maxCurrent } = rectifier
-                return new Rectifier(id, uid, name, status, timeCreated, timeModified, comment, location, latitude, longitude, model, serialNumber, powerSource, acVoltage, acCurrent, tapSetting, tapValue, tapCoarse, tapFine, maxVoltage, maxCurrent)
+                const { id, uid: uidInner, name, status, timeCreated, timeModified, comment, location, latitude, longitude, model, serialNumber, powerSource, acVoltage, acCurrent, tapSetting, tapValue, tapCoarse, tapFine, maxVoltage, maxCurrent } = rectifier
+                return new Rectifier(id, uidInner, name, status, timeCreated, timeModified, comment, location, latitude, longitude, model, serialNumber, powerSource, acVoltage, acCurrent, tapSetting, tapValue, tapCoarse, tapFine, maxVoltage, maxCurrent)
             }
             else
                 throw 'Rectifier uid not found'

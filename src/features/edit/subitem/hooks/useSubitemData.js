@@ -45,12 +45,15 @@ const useSubitemData = ({ itemId, subitemId, subitemType, isNew }) => {
             if (deleteOnExit.current)
                 deleteSubitem({ subitemId, subitemType, itemId })
         }
-    }, [])
+    }, [dispatch, navigation.goBack])
 
     useEffect(() => {
         const onSaveHandler = EventRegister.addEventListener(onSubitemSave, async ({ subitem }) => {
             if (!loading) {
-                const { status, response, errorMessage } = await updateSubitem(subitem, (er) => errorHandler(er))
+                const {
+  status,
+  response
+} = await updateSubitem(subitem, er => errorHandler(er))
                 if (status === 200) {
                     deleteOnExit.current = false
                     allowRemoval()
@@ -65,7 +68,7 @@ const useSubitemData = ({ itemId, subitemId, subitemType, isNew }) => {
         return () => {
             EventRegister.removeEventListener(onSaveHandler)
         }
-    }, [loading, allowRemoval])
+    }, [loading, allowRemoval, dispatch, navigation])
 
     //When pipeline selected for PL and RS and pipelineName as default set, updates defaultName property based on pipelineId
     useEffect(() => {
@@ -73,7 +76,7 @@ const useSubitemData = ({ itemId, subitemId, subitemType, isNew }) => {
             const pipeIndex = pipelineList.findIndex(p => p.id === pipelineId)
             dispatch(updateSubitemProperty(~pipeIndex ? pipelineList[pipeIndex].name : defaultName, 'defaultName'))
         }
-    }, [pipelineId, loading])
+    }, [pipelineId, loading, dispatch])
 
     return subitemData
 }

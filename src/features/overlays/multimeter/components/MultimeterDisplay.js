@@ -1,7 +1,7 @@
 import React from 'react'
 import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from 'react-native'
 import SevenSegmentView from './SevenSegmentView'
-import { basic1000, basic200, control, primary } from '../../../../styles/colors'
+import { basic1000, control, primary } from '../../../../styles/colors'
 import { MultimeterReadingTypes } from '../../../../constants/global'
 import { CurrentUnitLabels, PotentialUnitLabels } from '../../../../constants/labels'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'

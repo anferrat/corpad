@@ -1,6 +1,6 @@
 import React from 'react'
 import { StyleSheet, Image, View, Pressable } from 'react-native'
-import { basic1000, basic300, basic400, basic700, control, danger, primary, primary400 } from '../../../../../styles/colors'
+import { basic700, control, primary, primary400 } from '../../../../../styles/colors'
 import { Icon } from '@ui-kitten/components'
 import { androidRipple } from '../../../../../styles/styles'
 import { dimensions } from './size'

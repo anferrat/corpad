@@ -2,8 +2,8 @@ import { Controller } from "../../../utils/Controller"
 import { GetSurveyInfo } from "../../../services/survey/other/survey_info/GetSurveyInfo"
 import { SurveyValidation } from "../../../validation/SurveyValidation"
 import { UpdateSurveyName } from "../../../services/survey/other/survey_info/UpdateSurveyName"
-import { assetRepo, pipelineRepo, potentialRepo, rectifierRepo, referenceCellRepo, surveyRepo, testPointRepo } from "../../_instances/repositories"
-import { geolocationCalculator } from "../../_instances/general_services"
+import { assetRepo as sharedAssetRepo, pipelineRepo as sharedPipelineRepo, potentialRepo as sharedPotentialRepo, rectifierRepo as sharedRectifierRepo, referenceCellRepo as sharedReferenceCellRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
+import { geolocationCalculator as sharedGeolocationCalculator } from "../../_instances/general_services"
 
 class SurveyInfoController extends Controller {
     constructor(testPointRepo, rectifierRepo, pipelineRepo, potentialRepo, referenceCellRepo, geolocationCalculator, surveyRepo, assetRepo) {
@@ -29,14 +29,14 @@ class SurveyInfoController extends Controller {
 }
 
 const surveyInfoController = new SurveyInfoController(
-    testPointRepo,
-    rectifierRepo,
-    pipelineRepo,
-    potentialRepo,
-    referenceCellRepo,
-    geolocationCalculator,
-    surveyRepo,
-    assetRepo
+    sharedTestPointRepo,
+    sharedRectifierRepo,
+    sharedPipelineRepo,
+    sharedPotentialRepo,
+    sharedReferenceCellRepo,
+    sharedGeolocationCalculator,
+    sharedSurveyRepo,
+    sharedAssetRepo
 )
 
 export const getSurveyInfo = (onError, onSuccess) => surveyInfoController.getInfo(onError, onSuccess)

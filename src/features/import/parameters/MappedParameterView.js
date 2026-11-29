@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { View, StyleSheet, ScrollView } from 'react-native'
 import { useDispatch } from 'react-redux'
-import { Radio, Button, Text } from '@ui-kitten/components'
+import { Radio, Text } from '@ui-kitten/components'
 import { globalStyle } from '../../../styles/styles'
 import Select from '../../../components/Select'
-import { saveIcon } from '../../../components/Icons'
+
 import { setImportProperty } from '../../../store/actions/importData'
 import { fieldProperties } from '../../../constants/fieldProperties'
 import AddMapComponent from './AddMapComponent'

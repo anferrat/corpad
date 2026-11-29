@@ -95,11 +95,13 @@ export default function SevenSegmentDisplay({
 
   const [g, f, e, d, c, b, a] =
     value in segmentMap ? segmentMap[value] : bitReadAll(Number(value));
+  const rootStyle: ViewStyle = { width: width + height * 2, margin: 4 };
+  const segmentContainerStyle: ViewStyle = { position: "relative", width: "100%", height: width };
 
   return (
-    <View style={[{ width: width + height * 2, margin : 4 }, style]}>
+    <View style={[rootStyle, style]}>
       <HSegment width={width} height={height} color={a ? onColor : offColor} />
-      <View style={{ position: "relative", width: "100%", height: width }}>
+      <View style={segmentContainerStyle}>
         <VSegment
           width={height}
           height={width}
@@ -114,7 +116,7 @@ export default function SevenSegmentDisplay({
         />
       </View>
       <HSegment width={width} height={height} color={g ? onColor : offColor} />
-      <View style={{ position: "relative", width: "100%", height: width }}>
+      <View style={segmentContainerStyle}>
         <VSegment
           width={height}
           height={width}

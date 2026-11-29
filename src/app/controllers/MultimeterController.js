@@ -1,7 +1,7 @@
 import { Controller } from "../utils/Controller"
 import { MultimeterValidation } from "../validation/MultimeterValidation"
-import { bluetoothRepo, potentialRepo, potentialTypeRepo, settingRepo } from "./_instances/repositories"
-import { appStateListener, permissions, timeService, unitConverter, warningHandler } from "./_instances/general_services"
+import { bluetoothRepo as sharedBluetoothRepo, potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, settingRepo as sharedSettingRepo } from "./_instances/repositories"
+import { appStateListener as sharedAppStateListener, permissions as sharedPermissions, timeService as sharedTimeService, unitConverter as sharedUnitConverter, warningHandler as sharedWarningHandler } from "./_instances/general_services"
 import { MultimeterScan } from "../services/survey/other/multimeter/connect/MultimeterScan"
 import { MultimeterStopScan } from "../services/survey/other/multimeter/connect/MultimeterStopScan"
 import { MultimeterStopScanListener } from "../services/survey/other/multimeter/connect/MultimeterStopScanListener"
@@ -16,7 +16,7 @@ import { GetOnOffPotentialPair } from "../services/survey/other/multimeter/colle
 import { CheckBleState } from "../services/survey/other/multimeter/status/CheckBleState"
 import { PropertyFieldCapture } from "../services/survey/other/multimeter/collect_readings/PropertyFieldCapture"
 import { PropertyFieldCaptureSetup } from "../services/survey/other/multimeter/collect_readings/PropertyFieldCaptureSetup"
-import { connectMultimeterService, multimeterFactory, multimeterPropertyCaptureParameters } from "./_instances/multimeter"
+import { connectMultimeterService as sharedConnectMultimeterService, multimeterFactory as sharedMultimeterFactory, multimeterPropertyCaptureParameters as sharedMultimeterPropertyCaptureParameters } from "./_instances/multimeter"
 import { CheckConnectedDevices } from "../services/survey/other/multimeter/connect/CheckConnectedDevices"
 import { UpdateMeasurementCharacteristic } from "../services/survey/other/multimeter/modal/UpdateMeasurementCharachteristic"
 import { MultimeterModalStartup } from "../services/survey/other/multimeter/modal/MultimeterModalStartup"
@@ -216,18 +216,18 @@ class MultimeterController extends Controller {
 }
 
 const multimeterController = new MultimeterController(
-    multimeterFactory,
-    bluetoothRepo,
-    settingRepo,
-    potentialRepo,
-    potentialTypeRepo,
-    permissions,
-    unitConverter,
-    appStateListener,
-    timeService,
-    multimeterPropertyCaptureParameters,
-    connectMultimeterService,
-    warningHandler
+    sharedMultimeterFactory,
+    sharedBluetoothRepo,
+    sharedSettingRepo,
+    sharedPotentialRepo,
+    sharedPotentialTypeRepo,
+    sharedPermissions,
+    sharedUnitConverter,
+    sharedAppStateListener,
+    sharedTimeService,
+    sharedMultimeterPropertyCaptureParameters,
+    sharedConnectMultimeterService,
+    sharedWarningHandler
 )
 
 export const checkConnectedDevices = (onError, onSuccess) => multimeterController.checkConnectedDevices(onError, onSuccess)

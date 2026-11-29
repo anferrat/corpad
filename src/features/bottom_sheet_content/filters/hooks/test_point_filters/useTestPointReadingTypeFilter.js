@@ -7,7 +7,7 @@ export const useTestPointReadingTypeFilter = () => {
     const dispatch = useDispatch()
     const filter = useSelector(state => state.testPointList.settings.appliedFilters.readingTypeFilter)
 
-    const onApply = useCallback((filter) => dispatch(applyFilter(ItemTypes.TEST_POINT, 'readingTypeFilter', filter)), [])
+    const onApply = useCallback((filterInner) => dispatch(applyFilter(ItemTypes.TEST_POINT, 'readingTypeFilter', filterInner)), [dispatch])
 
     return {
         filter,

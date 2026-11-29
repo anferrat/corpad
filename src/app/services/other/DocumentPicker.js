@@ -1,6 +1,6 @@
 import { errorCodes, isErrorWithCode, keepLocalCopy, pick, types } from '@react-native-documents/picker'
 import { Error, errors } from '../../utils/Error'
-import { FileMimeTypes, FileTypeIdentifiers, SurveyLoadingStatuses } from '../../../constants/global'
+import { FileMimeTypes, FileTypeIdentifiers } from '../../../constants/global'
 import { Platform } from 'react-native'
 import { ExternalFile } from '../../entities/survey/other/ExternalFile'
 

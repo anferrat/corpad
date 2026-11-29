@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import { View, ViewStyle } from "react-native";
 import styles from "./styles";
 
 export enum INVERSE_DIRECTION {
@@ -22,16 +22,18 @@ export declare interface ArrowsProps {
   direction: "left" | "right" | "top" | "bottom";
 }
 
+const getArrowStyle = (size: number, color: string, direction: ArrowsProps["direction"]): ViewStyle => ({
+  borderWidth: size * 0.5,
+  [BORDER_COLOR_PROP[INVERSE_DIRECTION[direction]]]: color,
+  [INVERSE_DIRECTION[direction]]: "100%"
+});
+
 export default function({ size, color, direction }: ArrowsProps) {
   return (
     <View
       style={[
         styles.arrow,
-        {
-          borderWidth: size * 0.5,
-          [BORDER_COLOR_PROP[INVERSE_DIRECTION[direction]]]: color,
-          [INVERSE_DIRECTION[direction]]: "100%"
-        }
+        getArrowStyle(size, color, direction)
       ]}
     />
   );

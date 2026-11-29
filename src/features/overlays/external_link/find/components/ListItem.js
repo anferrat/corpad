@@ -1,7 +1,7 @@
 import React from 'react'
 import { Text, Icon } from '@ui-kitten/components'
 import { StyleSheet, View } from 'react-native'
-import { basic, primary } from '../../../../../styles/colors'
+import { primary } from '../../../../../styles/colors'
 import { androidRipple } from '../../../../../styles/styles'
 import { ItemTypeLabels, LengthUnitLabels, TestPointTypeLabels } from '../../../../../constants/labels'
 import { StatusColors } from '../../../../../styles/colors'

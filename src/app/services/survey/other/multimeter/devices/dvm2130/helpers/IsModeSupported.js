@@ -1,4 +1,4 @@
-import { MultimeterModes, MultimeterToggleStatuses, MultimeterVoltageRanges } from "../../../../../../../../constants/global";
+import { MultimeterModes, MultimeterVoltageRanges } from "../../../../../../../../constants/global"
 
 export class IsModeSupported {
     constructor() {

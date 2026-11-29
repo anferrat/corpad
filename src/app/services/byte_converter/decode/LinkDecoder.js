@@ -1,6 +1,6 @@
 import { Buffer } from "buffer";
 import base64url from "base64url";
-import { Error, errors } from "../../../utils/Error";
+
 import { Codes } from "../constants/Codes";
 import { ParamDecoder } from "./decoders/ParamDecoder";
 import { ItemDecoder } from "./decoders/ItemDecoder";

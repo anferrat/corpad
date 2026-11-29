@@ -66,7 +66,7 @@ const useFindItemInSurvey = ({ uid, name, latitude, longitude, itemType, navigat
         }
         dispatch(hideLoader())
 
-    }, [itemType, latitude, longitude])
+    }, [itemType, latitude, longitude, dispatch])
 
     const navigateToView = useCallback((id) => {
         navigateToItem(id)

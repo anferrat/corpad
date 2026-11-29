@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet, Linking, Platform } from 'react-native'
+import { View, StyleSheet, Platform } from 'react-native'
 import { Icon, Text, Divider, ListItem } from '@ui-kitten/components'
 import { version } from '../../../../package.json'
 import { primary } from '../../../styles/colors'
@@ -11,10 +11,10 @@ import { openLink } from '../../../app/controllers/AppController'
 import { translateSettings } from '../../../localization'
 
 const About = (props) => {
-    const linkedin = (props) => <Icon {...props} name='linkedin' />
-    const twitter = (props) => <Icon {...props} name='twitter' />
-    const email = (props) => <Icon {...props} name='email' />
-    const docs = (props) => <Icon {...props} name='bulb' />
+    const linkedin = (propsInner) => <Icon {...propsInner} name='linkedin' />
+    const twitter = (propsInner2) => <Icon {...propsInner2} name='twitter' />
+    const email = (propsInner3) => <Icon {...propsInner3} name='email' />
+
     const linkHandler = async (link) => {
         openLink({ url: link },
             er =>
@@ -35,7 +35,7 @@ const About = (props) => {
                      <ListItem title={translateSettings('licenses')} onPress={props.navigateToLicenses} />
                      <ListItem title={translateSettings('documentation')} onPress={linkHandler.bind(this, 'https://docs.corpad.ca')} />
                 </View>
-                
+
                  <ListItem title={translateSettings('support')} description='andrei@corpad.ca' accessoryRight={email} onPress={linkHandler.bind(this, 'mailto:andrei@corpad.ca')} />
                  <ListItem title={translateSettings('createdBy')} description='Andrei Lomtev' accessoryRight={linkedin} onPress={linkHandler.bind(this, 'https://www.linkedin.com/in/andrei-lomtev/')} />
                  <ListItem title={translateSettings('followOnX')} description='@CorpadCorrosion' accessoryRight={twitter} onPress={linkHandler.bind(this, 'https://twitter.com/CorpadCorrosion')} />

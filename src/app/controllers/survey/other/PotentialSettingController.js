@@ -1,16 +1,16 @@
 import { Controller } from "../../../utils/Controller"
-import { BasicPresenter } from "../../../presenters/BasciPresenter"
+
 import { PotentialTypeValidation } from "../../../validation/PotentialTypeValidation"
-import { PotentialTypeRepository } from "../../../repository/sqlite/PotentialTypeRepository"
-import { PotentialTypePresenter } from "../../../presenters/PotentialTypePresenter"
+
+
 import { CreatePotentialType } from "../../../services/survey/other/potential_types/CreatePotentialType"
 import { UpdatePotentialUnit } from "../../../services/survey/other/potential_types/UpdatePotentialUnit"
 import { UpdateAutoCreatePotentials } from "../../../services/survey/other/potential_types/UpdateAutoCreatePotentials"
 import { GetPotentialSettingData } from "../../../services/survey/other/potential_types/GetPotentialSettingData"
-import { SettingRepository } from "../../../repository/sqlite/SettingRepository"
+
 import { DeletePotentialType } from "../../../services/survey/other/potential_types/DeletePotentialType"
-import { potentialTypeRepo, settingRepo } from "../../_instances/repositories"
-import { basicPresenter, potentialTypePresenter } from "../../_instances/presenters"
+import { potentialTypeRepo as sharedPotentialTypeRepo, settingRepo as sharedSettingRepo } from "../../_instances/repositories"
+import { basicPresenter as sharedBasicPresenter, potentialTypePresenter as sharedPotentialTypePresenter } from "../../_instances/presenters"
 
 class PotentialSettingController extends Controller {
     constructor(potentialTypeRepo, settingRepo, basicPresenter, potentialTypePresenter) {
@@ -60,10 +60,10 @@ class PotentialSettingController extends Controller {
 }
 
 const potentialSettingController = new PotentialSettingController(
-    potentialTypeRepo,
-    settingRepo,
-    basicPresenter,
-    potentialTypePresenter)
+    sharedPotentialTypeRepo,
+    sharedSettingRepo,
+    sharedBasicPresenter,
+    sharedPotentialTypePresenter)
 
 export const getPotentialSettingData = (onError, onSuccess) => potentialSettingController.getData(onError, onSuccess)
 

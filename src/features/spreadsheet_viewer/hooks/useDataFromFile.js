@@ -39,6 +39,6 @@ export const useDataFromFile = (uri) => {
             }
         }
         loadData()
-    }, [])
+    }, [navigation.goBack])
     return values
 }

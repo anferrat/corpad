@@ -4,7 +4,7 @@ import { globalStyle } from '../../styles/styles'
 import { ImportParameters } from '../../features/import/parameters'
 
 
-export default ImportParametersScreen = ({ route, navigation }) => {
+const ImportParametersScreen = ({ route, navigation }) => {
     const { property, subitemIndex, potentialIndex } = route.params
     return (
         <View style={globalStyle.screen}>
@@ -16,3 +16,5 @@ export default ImportParametersScreen = ({ route, navigation }) => {
         </View>
     )
 }
+
+export default ImportParametersScreen

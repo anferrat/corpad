@@ -15,6 +15,6 @@ const evaConfig = {
     watch: false,
 };
 
-const config = {};
+
 
 module.exports = mergeConfig(getDefaultConfig(__dirname), MetroConfig.create(evaConfig));

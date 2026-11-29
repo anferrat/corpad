@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { globalStyle } from '../styles/styles'
 import { SpreadsheetViewer } from '../features/spreadsheet_viewer'
 
-export default SpreadsheetScreen = ({ route }) => {
+const SpreadsheetScreen = ({ route }) => {
     const { uri } = route.params
     return (
         <SafeAreaView style={globalStyle.screen} edges={['left', 'right', 'bottom']}>
@@ -12,3 +12,5 @@ export default SpreadsheetScreen = ({ route }) => {
         </SafeAreaView>
     )
 }
+
+export default SpreadsheetScreen

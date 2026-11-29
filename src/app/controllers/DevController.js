@@ -1,6 +1,6 @@
 import { GenerateItem } from "../services/survey/other/GenerateItemDev"
 import { Controller } from "../utils/Controller"
-import { appRepo, pipelineRepo, potentialRepo, potentialTypeRepo, referenceCellRepo, subitemRepo, testPointRepo } from "./_instances/repositories"
+import { appRepo as sharedAppRepo, pipelineRepo as sharedPipelineRepo, potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, referenceCellRepo as sharedReferenceCellRepo, subitemRepo as sharedSubitemRepo, testPointRepo as sharedTestPointRepo } from "./_instances/repositories"
 
 
 class DevController extends Controller {
@@ -26,13 +26,13 @@ class DevController extends Controller {
 }
 
 const devController = new DevController(
-    testPointRepo,
-    subitemRepo,
-    potentialRepo,
-    pipelineRepo,
-    potentialTypeRepo,
-    referenceCellRepo,
-    appRepo
+    sharedTestPointRepo,
+    sharedSubitemRepo,
+    sharedPotentialRepo,
+    sharedPipelineRepo,
+    sharedPotentialTypeRepo,
+    sharedReferenceCellRepo,
+    sharedAppRepo
 )
 
 

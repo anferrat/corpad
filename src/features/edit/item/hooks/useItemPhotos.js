@@ -20,7 +20,7 @@ const useItemPhotos = ({ itemId, itemType, imageUris }) => {
         closeImageView()
         if (photoListRef.current.scrollToIndex)
             photoListRef.current.scrollToIndex({ index: 0, animated: true })
-    }, [])
+    }, [dispatch])
 
     const closeImageView = useCallback(() => {
         setImageViewVisible(false)

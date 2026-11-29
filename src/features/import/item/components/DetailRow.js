@@ -18,7 +18,7 @@ const DetailRow = ({ index, warnings, success }) => {
                 onPress={expandAction}>
                 <View>
                     <View style={styles.title}>
-                        <Icon name={'hash-outline'} style={{ width: 18, height: 18, marginRight: 6, marginTop: 2 }} fill={primary} />
+                        <Icon name={'hash-outline'} style={styles.hashIcon} fill={primary} />
                         <Text category='p1'>{translateImport('item.row', { count: index + 1 })}</Text>
                     </View>
                     <View style={styles.subtitle}>
@@ -61,6 +61,12 @@ const styles = StyleSheet.create({
         width: 14,
         height: 14,
         marginLeft: 6
+    },
+    hashIcon: {
+        width: 18,
+        height: 18,
+        marginRight: 6,
+        marginTop: 2
     },
     subtitle: {
         flexDirection: 'row',

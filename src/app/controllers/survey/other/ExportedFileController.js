@@ -3,9 +3,9 @@ import { DeleteExportedFile } from "../../../services/survey/other/exported_file
 import { GetExportedFileList } from "../../../services/survey/other/exported_files/GetExportedFileList"
 import { LoadSpreadsheetFile } from "../../../services/survey/other/exported_files/LoadSpreadsheetFile"
 import { Controller } from "../../../utils/Controller"
-import { openInExternalAppService, permissions, shareService, spreadsheetDataParser } from "../../_instances/general_services"
-import { listPresenter } from "../../_instances/presenters"
-import { fileSystemRepo } from "../../_instances/repositories"
+import { openInExternalAppService as sharedOpenInExternalAppService, permissions as sharedPermissions, shareService as sharedShareService, spreadsheetDataParser as sharedSpreadsheetDataParser } from "../../_instances/general_services"
+import { listPresenter as sharedListPresenter } from "../../_instances/presenters"
+import { fileSystemRepo as sharedFileSystemRepo } from "../../_instances/repositories"
 
 class ExportedFileController extends Controller {
     constructor(fileSystemRepo, listPresenter, permissions, shareService, openInExternalAppService, spreadsheetDataParser) {
@@ -67,12 +67,12 @@ class ExportedFileController extends Controller {
 }
 
 const exportedFileController = new ExportedFileController(
-    fileSystemRepo,
-    listPresenter,
-    permissions,
-    shareService,
-    openInExternalAppService,
-    spreadsheetDataParser
+    sharedFileSystemRepo,
+    sharedListPresenter,
+    sharedPermissions,
+    sharedShareService,
+    sharedOpenInExternalAppService,
+    sharedSpreadsheetDataParser
 )
 
 export const getExportedFileList = (onError, onSuccess) => exportedFileController.getList(onError, onSuccess)

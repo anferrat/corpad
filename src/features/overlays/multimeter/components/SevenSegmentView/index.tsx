@@ -80,6 +80,7 @@ const renderDigit = (w: number, color: string, offColor: string, char: string, k
 const SevenSegmentView = ({ value, digits, flag, decimalMax, unit, width, height, color, offColor }: SevenSegmentViewProps): React.JSX.Element => {
     const { w } = getSegmentSize(digits, width, height)
     const array = addSpaces(addSign(valueToArray(value, flag, digits, decimalMax)), digits).split('')
+    const unitStyle = { ...styles.unit, width: w, color, marginLeft: w / 2, fontSize: w / 2, fontWeight: 'bold' as const }
     return (
         <View
             style={styles.container}>
@@ -96,7 +97,7 @@ const SevenSegmentView = ({ value, digits, flag, decimalMax, unit, width, height
             }
             )}
             <Text
-                style={{ ...styles.unit, width: w, color: color, marginLeft: w / 2, fontSize: w/2, fontWeight: 'bold' }}>{unit}</Text>
+                style={unitStyle}>{unit}</Text>
         </View>
     )
 }

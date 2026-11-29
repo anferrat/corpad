@@ -6,10 +6,10 @@ import { translateTopBar } from '../../../localization'
 export const openExternalSurvey = async (dispatch) => {
 
     const { status, response } = await pickExternalSurveyFile({
-        onStatusChanged: (status, data) => {
-            if (status === 'selecting')
+        onStatusChanged: (statusInner, data) => {
+            if (statusInner === 'selecting')
                 dispatch(updateLoader(translateTopBar('selectingFile')))
-            else if (status === 'loading') {
+            else if (statusInner === 'loading') {
                 dispatch(updateLoader(translateTopBar('loadingFile'), data.name))
             }
         }

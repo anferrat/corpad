@@ -1,5 +1,4 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
 import SubitemHeader from '../components/SubitemHeader'
 import { AnodeMaterialLabels } from '../../../constants/labels'
 import PotentialView from '../components/PotentialView'
@@ -25,8 +24,3 @@ const AN = ({ name, type, anodeMaterial, wireColor, wireGauge, potentials, poten
 }
 
 export default AN
-
-const styles = StyleSheet.create({
-    container: {
-    },
-})

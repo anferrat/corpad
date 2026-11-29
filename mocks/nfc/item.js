@@ -1,6 +1,3 @@
-import { Pipeline } from "../../src/app/entities/survey/items/Pipeline"
-import { ReferenceCell } from "../../src/app/entities/survey/other/ReferenceCell"
-import { PotentialType } from "../../src/app/entities/survey/other/PotentialType"
 import { Potential } from "../../src/app/entities/survey/subitems/Potential"
 import { TestPoint } from "../../src/app/entities/survey/items/TestPoint"
 import { PipelineLead } from "../../src/app/entities/survey/subitems/PipelineLead"
@@ -12,24 +9,6 @@ import { Circuit } from "../../src/app/entities/survey/subitems/Circuit"
 import { AnodeBed } from "../../src/app/entities/survey/subitems/AnodeBed"
 import { AnodeBedAnode } from "../../src/app/entities/survey/subitems/AnodeBedAnode"
 
-
-const pipelines = [
-    new Pipeline(1, 'sdsdsds', 'Hui ego znaet', Date.now(), Date.now(), 'Nothis really', 3, null, true, null, null, 0),
-    new Pipeline(2, 'lowkey', 'Niche blyat', Date.now(), Date.now(), null, null, null, true, null, null, 0)
-]
-
-const referenceCells = [
-    new ReferenceCell(1, 'sadsad', ReferenceCellTypes.COPPER_SULFATE, 'RC1', true)
-]
-
-const potentialTypes = [
-    new PotentialType(1, 'asasasa', 'ON', PermanentPotentialTypes.ON, false),
-    new PotentialType(2, 'skdskdsd', 'OFF', PermanentPotentialTypes.OFF, false),
-    new PotentialType(3, 'aassa', 'Depol', PermanentPotentialTypes.DEPOL, false),
-    new PotentialType(4, 'sdsdsds', 'Disc', PermanentPotentialTypes.DISCONNECTED, false),
-    new PotentialType(5, 'sdasa', 'Connec', PermanentPotentialTypes.CONNECTED, false),
-    new PotentialType(6, 'sdasa', 'AC', PermanentPotentialTypes.AC, false)
-]
 
 const pipelineLead = new PipelineLead(2, 3, 'sdsdsdsd', 'My Pipe', null, 5, 3)
 pipelineLead.setPotentials([

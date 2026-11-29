@@ -47,7 +47,7 @@ const useApp = () => {
   useEffect(() => {
     if (initialUrlLink.urlType && initialUrlLink.link)
       handleExternalDataLink(initialUrlLink.link, initialUrlLink.urlType)
-  }, [initialUrlLink])
+  }, [initialUrlLink, handleExternalDataLink])
 
   useEffect(() => {
 
@@ -71,9 +71,9 @@ const useApp = () => {
         er !== 101 ? errorHandler(er) : null
         dispatch(hideLoader())
       },
-      ({ name, fileName, syncTime, isCloud, isLoaded, uid, urlType, link }) => {
+      ({ name, fileName, syncTime, isCloud: isCloudInner, isLoaded: isLoadedInner, uid, urlType, link }) => {
         if (urlType === UrlTypes.FILE) {
-          dispatch(setSurveySettings(name, fileName, syncTime, isCloud, isLoaded, uid))
+          dispatch(setSurveySettings(name, fileName, syncTime, isCloudInner, isLoadedInner, uid))
           dispatch(hideLoader())
         }
         else
@@ -87,9 +87,9 @@ const useApp = () => {
       componentMounted.current = true
       const { status, response } = await initializeApp()
       if (status === 200) {
-        const { isLoaded, syncTime, name, uid, fileName, isCloud, isSigned, userName, onboarding, multimeter, subscriptionStatus, subscriptionExpirationTime, urlType, link, managementUrl, bleInitialized, isCalculatorDisplayed } = response
+        const { isLoaded: isLoadedInner2, syncTime, name, uid, fileName, isCloud: isCloudInner2, isSigned, userName, onboarding, multimeter, subscriptionStatus, subscriptionExpirationTime, urlType, link, managementUrl, bleInitialized, isCalculatorDisplayed } = response
         startTransition(() => {
-          dispatch(setSettingsOnAppLoad(isLoaded, syncTime, name, uid, fileName, isCloud, isSigned, userName, onboarding, multimeter, subscriptionStatus, subscriptionExpirationTime, managementUrl, bleInitialized, isCalculatorDisplayed))
+          dispatch(setSettingsOnAppLoad(isLoadedInner2, syncTime, name, uid, fileName, isCloudInner2, isSigned, userName, onboarding, multimeter, subscriptionStatus, subscriptionExpirationTime, managementUrl, bleInitialized, isCalculatorDisplayed))
           if (componentMounted.current) {
             setLoading(false)
             setTimeout(() => setInitialUrlLink({
@@ -110,7 +110,7 @@ const useApp = () => {
       if (networkStatus)
         networkStatus()
     }
-  }, [])
+  }, [dispatch, handleExternalDataLink, navigation])
 
   return {
     loading: loading || isTransitionLoading,

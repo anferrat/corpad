@@ -34,19 +34,19 @@ const useBottomSheetContent = () => {
             subscribeBackground.remove()
             // subscribeBlur.remove()
         }
-    }, [])
+    }, [closeSheet])
 
 
     const navigateToImport = useCallback(() => {
         closeSheet()
         navigation.navigate('ImportFile')
-    }, [navigation])
+    }, [navigation, closeSheet])
 
-    const navigateToEdit = useCallback((id, itemType) => {
+    const navigateToEdit = useCallback((id, itemTypeInner) => {
         closeSheet()
-        navigation.navigate(itemType === 'TEST_POINT' ? 'TestPoints' : (itemType === 'RECTIFIER' ? 'Rectifiers' : 'Pipelines'))
-        navigation.navigate('EditItem', { itemId: id, isNew: true, itemType: itemType })
-    }, [navigation])
+        navigation.navigate(itemTypeInner === 'TEST_POINT' ? 'TestPoints' : (itemTypeInner === 'RECTIFIER' ? 'Rectifiers' : 'Pipelines'))
+        navigation.navigate('EditItem', { itemId: id, isNew: true, itemType: itemTypeInner })
+    }, [navigation, closeSheet])
 
     const navigateToSettings = useCallback(() => {
         navigation.navigate('Settings')

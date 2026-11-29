@@ -6,9 +6,9 @@ import { UpdatePotential } from "../../../services/survey/subitems/potentials/Up
 import { UpdatePotentialList } from "../../../services/survey/subitems/potentials/UpdatePotentialList"
 import { Controller } from "../../../utils/Controller"
 import { PotentialValidation } from "../../../validation/PotentialValidation"
-import { convertPotentialUnits } from "../../_instances/converters"
-import { potentialPresenter } from "../../_instances/presenters"
-import { potentialRepo, potentialTypeRepo, referenceCellRepo, settingRepo } from "../../_instances/repositories"
+import { convertPotentialUnits as sharedConvertPotentialUnits } from "../../_instances/converters"
+import { potentialPresenter as sharedPotentialPresenter } from "../../_instances/presenters"
+import { potentialRepo as sharedPotentialRepo, potentialTypeRepo as sharedPotentialTypeRepo, referenceCellRepo as sharedReferenceCellRepo, settingRepo as sharedSettingRepo } from "../../_instances/repositories"
 
 class PotentialController extends Controller {
     constructor(potentialRepo, settingRepo, potentialPresenter, potentialTypeRepo, referenceCellRepo, convertPotentialUnits) {
@@ -66,12 +66,12 @@ class PotentialController extends Controller {
 }
 
 const potentialController = new PotentialController(
-    potentialRepo,
-    settingRepo,
-    potentialPresenter,
-    potentialTypeRepo,
-    referenceCellRepo,
-    convertPotentialUnits
+    sharedPotentialRepo,
+    sharedSettingRepo,
+    sharedPotentialPresenter,
+    sharedPotentialTypeRepo,
+    sharedReferenceCellRepo,
+    sharedConvertPotentialUnits
 )
 
 export const createPotential = (params, onError, onSuccess) => potentialController.create(params, onError, onSuccess)

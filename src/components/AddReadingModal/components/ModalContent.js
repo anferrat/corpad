@@ -8,21 +8,7 @@ import { SubitemTypeIconsFilled } from '../../../constants/icons'
 import { translateAddReading } from '../../../localization'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const SubitemTypeOptions = [
-    SubitemTypes.PIPELINE,
-    SubitemTypes.RISER,
-    SubitemTypes.STRUCTURE,
-    SubitemTypes.TEST_LEAD,
-    SubitemTypes.ANODE,
-    SubitemTypes.COUPON,
-    SubitemTypes.REFERENCE_CELL,
-    SubitemTypes.BOND,
-    SubitemTypes.SHUNT,
-    SubitemTypes.ISOLATION,
-    SubitemTypes.ANODE_BED,
-    SubitemTypes.CIRCUIT,
-    SubitemTypes.SOIL_RESISTIVITY,
-]
+[SubitemTypes.PIPELINE, SubitemTypes.RISER, SubitemTypes.STRUCTURE, SubitemTypes.TEST_LEAD, SubitemTypes.ANODE, SubitemTypes.COUPON, SubitemTypes.REFERENCE_CELL, SubitemTypes.BOND, SubitemTypes.SHUNT, SubitemTypes.ISOLATION, SubitemTypes.ANODE_BED, SubitemTypes.CIRCUIT, SubitemTypes.SOIL_RESISTIVITY]
 
 const ModalContent = ({ onSelect, hideModal, subitemTypes }) => {
     const { bottom } = useSafeAreaInsets()
@@ -32,7 +18,7 @@ const ModalContent = ({ onSelect, hideModal, subitemTypes }) => {
         hideModal()
     }, [hideModal, onSelect])
 
-    const renderItem = React.useCallback((subitemTypes) => subitemTypes.map(subitemType => (
+    const renderItem = React.useCallback((subitemTypesInner) => subitemTypesInner.map(subitemType => (
         <ListItem
             key={subitemType}
             title={SubitemTypeLabels[subitemType]}

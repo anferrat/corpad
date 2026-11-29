@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import { Icon, Text } from '@ui-kitten/components'
+import { Icon } from '@ui-kitten/components'
 import { control, primary } from '../../../../styles/colors'
 import { ItemTypeIconsFilled } from '../../../../constants/icons'
 

@@ -29,9 +29,9 @@ const CT = ({ data, update, validate }) => {
 
     const validateShuntProperty = React.useCallback((property) => {
         validate(property)
-        const current = currentCalculation2(voltageDrop, ratioCurrent, ratioVoltage)
-        if (current !== null)
-            update(current, 'current')
+        const currentInner = currentCalculation2(voltageDrop, ratioCurrent, ratioVoltage)
+        if (currentInner !== null)
+            update(currentInner, 'current')
     }, [update, ratioCurrent, ratioVoltage, voltageDrop, validate])
 
     return (

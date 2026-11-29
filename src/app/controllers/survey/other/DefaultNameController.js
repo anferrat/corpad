@@ -1,12 +1,12 @@
-import { DefaultNamePresenter } from "../../../presenters/DefaultNamePresenter"
-import { DefaultNameRepository } from "../../../repository/sqlite/DefaultNameRepository"
-import { SettingRepository } from "../../../repository/sqlite/SettingRepository"
+
+
+
 import { GetDefaulNameList } from "../../../services/survey/other/default_names/GetDefaultNameList"
 import { UpdateDefaultNames } from "../../../services/survey/other/default_names/UpdateDefaultNames"
 import { Controller } from "../../../utils/Controller"
 import { DefaultNameValidation } from "../../../validation/DefaultNameValidation"
-import { defaultNamePresenter } from "../../_instances/presenters"
-import { defaultNameRepo, settingRepo } from "../../_instances/repositories"
+import { defaultNamePresenter as sharedDefaultNamePresenter } from "../../_instances/presenters"
+import { defaultNameRepo as sharedDefaultNameRepo, settingRepo as sharedSettingRepo } from "../../_instances/repositories"
 
 class DefaultNameController extends Controller {
     constructor(defaultNameRepo, settingRepo, defaultNamePresenter) {
@@ -33,9 +33,9 @@ class DefaultNameController extends Controller {
 }
 
 const defaultNameController = new DefaultNameController(
-    defaultNameRepo,
-    settingRepo,
-    defaultNamePresenter
+    sharedDefaultNameRepo,
+    sharedSettingRepo,
+    sharedDefaultNamePresenter
 )
 
 export const getDefaultNameList = (onError, onSuccess) => defaultNameController.getList(onError, onSuccess)

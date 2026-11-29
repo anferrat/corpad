@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native'
 import { primary } from '../../../styles/colors'
 
 const IconLine = ({ label, pack, icon }) => {
-    const isEmpty = !Boolean(label)
+    const isEmpty = !label
     if (isEmpty)
         return null
     else

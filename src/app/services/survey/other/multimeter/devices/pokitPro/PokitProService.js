@@ -109,13 +109,13 @@ export class PokitProService extends MultimeterAbstract {
             })
         }
 
-        const onRangeUpdate = (range) => {
+        const onRangeUpdate = (rangeInner) => {
             if (!updaingRange) {
                 updaingRange = true
-                this.setSettings(peripheralId, mode, range, isSingleRead, rate, cycleTime)
+                this.setSettings(peripheralId, mode, rangeInner, isSingleRead, rate, cycleTime)
                     .then(() => {
-                        currentRange = range
-                        onUpdate(MultimeterListenerEvents.NEW_RANGE, range)
+                        currentRange = rangeInner
+                        onUpdate(MultimeterListenerEvents.NEW_RANGE, rangeInner)
                     })
                     .catch(er => {
                         onError(this.constants.errors.SETTING_UPDATE_FAILED)
@@ -125,7 +125,7 @@ export class PokitProService extends MultimeterAbstract {
             }
         }
 
-        metaDataListener = this.pokitProAddDSOMetadataListenerService.addListener(peripheralId, meta => metaData = meta)
+        metaDataListener = this.pokitProAddDSOMetadataListenerService.addListener(peripheralId, meta => { metaData = meta })
 
         readingListener = this.pokitProAddReadingListenerService.addListener((type, reading) => {
             this.pokitProAutoRangeService.execute(type, reading, currentRange, onRangeUpdate, onOverLimit, toggleStatus, mode)

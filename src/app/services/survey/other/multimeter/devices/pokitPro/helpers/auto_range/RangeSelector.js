@@ -26,6 +26,7 @@ export class RangeSelector {
                             result.newRange = this.ranges[rangeIndex + 1]
                             break
                         }
+                    break
                 case MultimeterReadingFlags.UNDER_RANGE:
                     if (~rangeIndex)
                         if (rangeIndex === 0)

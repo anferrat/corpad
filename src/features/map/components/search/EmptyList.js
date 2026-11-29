@@ -1,7 +1,7 @@
 import React from 'react'
-import { View, StyleSheet, ActivityIndicator } from 'react-native'
-import { Icon, Text } from '@ui-kitten/components'
-import { basic, primary } from '../../../../styles/colors'
+import { View, StyleSheet } from 'react-native'
+import { Text } from '@ui-kitten/components'
+
 import { translateMap } from '../../../../localization'
 
 const EmptyList = ({ searching }) => {

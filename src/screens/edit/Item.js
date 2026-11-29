@@ -9,7 +9,7 @@ const EditItemScreen = ({ route, navigation }) => {
     const { itemId, isNew, itemType } = route.params
     const submit = () => isNew ? navigation.navigate('ViewItem', { itemId: itemId, itemType: itemType }) : navigation.goBack()
     const goBack = () => navigation.goBack()
-    const navigateToSubitem = (subitemId, isNew, subitemType) => navigation.navigate('EditSubitem', { subitemId: subitemId, itemId: itemId, subitemType: subitemType, isNew: isNew })
+    const navigateToSubitem = (subitemId, isNewInner, subitemType) => navigation.navigate('EditSubitem', { subitemId: subitemId, itemId: itemId, subitemType: subitemType, isNew: isNewInner })
     return (
         <SafeAreaView style={globalStyle.screen} edges={['left', 'right', 'bottom']}>
             <OnboradingOverlayEditTestPoint

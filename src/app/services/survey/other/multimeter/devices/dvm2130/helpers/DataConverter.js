@@ -68,7 +68,7 @@ export class DataConverter {
         }
     }
 
-    _getFlag(flagNumber) {
+    _getFlag(flagNumber, range) {
         return flagNumber === 32 ? MultimeterReadingFlags.OVER_RANGE : (flagNumber === 32 && range === MultimeterVoltageRanges.DVM2130._250V ? MultimeterReadingFlags.OVER_LIMIT : null)
     }
 

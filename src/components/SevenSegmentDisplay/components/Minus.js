@@ -1,28 +1,13 @@
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { View } from 'react-native'
 import { basic1000, control } from '../../../styles/colors'
 
 
 const Minus = ({ isOn, width, height, onColor }) => {
+    const style = { width, height, backgroundColor: isOn ? (onColor ?? basic1000) : control, marginRight: width / 12, alignSelf: 'center' }
     return (
-        <View style={{ width: width, height: height, backgroundColor: isOn ? (onColor ?? basic1000) : control, marginRight: width / 12, alignSelf: 'center', }} />
+        <View style={style} />
     )
 }
 
 export default Minus
-
-const styles = StyleSheet.create({
-    on: {
-        alignSelf: 'center',
-        width: 28,
-        height: 12,
-        marginRight: 12,
-        backgroundColor: basic1000,
-    },
-    off: {
-        marginVertical: 3,
-        backgroundColor: control,
-        width: 28,
-        height: 12
-    },
-})

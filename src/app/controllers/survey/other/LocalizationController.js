@@ -1,7 +1,7 @@
 import { Controller } from '../../../utils/Controller'
 import { GetLocale } from '../../../services/other/localization/GetLocale'
 import { UpdateLocale } from '../../../services/other/localization/UpdateLocale'
-import { settingRepo } from '../../_instances/repositories'
+import { settingRepo as sharedSettingRepo } from '../../_instances/repositories'
 
 class LocalizationController extends Controller {
     constructor(settingRepo) {
@@ -19,7 +19,7 @@ class LocalizationController extends Controller {
     }
 }
 
-const localizationController = new LocalizationController(settingRepo)
+const localizationController = new LocalizationController(sharedSettingRepo)
 
 export const getLocale = (onError, onSuccess) => localizationController.getLocale(onError, onSuccess)
 

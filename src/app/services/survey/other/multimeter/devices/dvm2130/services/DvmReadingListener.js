@@ -1,5 +1,5 @@
-import { MultimeterCaptureRate, MultimeterListenerEvents, MultimeterModes, MultimeterReadingFlags, MultimeterReadingTypes, MultimeterTypes, MultimeterVoltageRanges, PotentialUnits } from "../../../../../../../../constants/global"
-import { ReadingSet } from "../../../../../../../entities/survey/multimeter/ReadingSet"
+
+
 import { ReadingSetListener } from "../helpers/ReadingSetListener"
 import { SingleReadingListener } from "../helpers/SingleReadingListener"
 

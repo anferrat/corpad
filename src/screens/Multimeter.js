@@ -4,7 +4,7 @@ import MultimeterModal from '../features/overlays/multimeter'
 import { StyleSheet, View } from 'react-native'
 import { control } from '../styles/colors'
 
-export default MultimeterScreen = ({ route, navigation }) => {
+const MultimeterScreen = ({ route, navigation }) => {
 
     const goBack = () => navigation.goBack()
     return (
@@ -20,3 +20,5 @@ const styles = StyleSheet.create({
         backgroundColor: control
     }
 })
+
+export default MultimeterScreen

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { Radio, RadioGroup, Text } from '@ui-kitten/components'
 import { translateView } from '../../../localization'
 

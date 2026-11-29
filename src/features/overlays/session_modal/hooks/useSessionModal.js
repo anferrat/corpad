@@ -13,21 +13,21 @@ const useSessionModal = () => {
     const dispatch = useDispatch()
 
     const onSignIn = useCallback(async () => {
-        let userName = null
-        let isSigned = false
-        dispatch(updateSession(isSigned, true, userName))
+        let userNameInner = null
+        let isSignedInner = false
+        dispatch(updateSession(isSignedInner, true, userNameInner))
         await signInToGoogleDrive(
             er => {
                 er !== 101 ? errorHandler(er) : null
                 dispatch(updateSession(false, false))
             },
             (response) => {
-                userName = response.userName
-                isSigned = true
+                userNameInner = response.userName
+                isSignedInner = true
             })
-        dispatch(updateSession(isSigned, false, userName))
+        dispatch(updateSession(isSignedInner, false, userNameInner))
         dispatch(setSessionModalVisible(false))
-    }, [])
+    }, [dispatch])
 
     const onSignOut = useCallback(async () => {
         dispatch(updateSession(true, true))
@@ -40,9 +40,9 @@ const useSessionModal = () => {
                 dispatch(updateSession(false, false, null))
             })
         dispatch(setSessionModalVisible(false))
-    }, [])
+    }, [dispatch])
 
-    const hideModal = useCallback(() => dispatch(setSessionModalVisible(false)), [])
+    const hideModal = useCallback(() => dispatch(setSessionModalVisible(false)), [dispatch])
 
     return {
         isInternetOn,

@@ -4,7 +4,7 @@ import { Text, Icon } from '@ui-kitten/components'
 import { basic } from '../../../styles/colors'
 import { translateView } from '../../../localization'
 
-export default SingleSideDisplay = ({ subitems }) => {
+const SingleSideDisplay = ({ subitems }) => {
 
     const isEmpty = subitems.length === 0
 
@@ -57,3 +57,5 @@ const styles = StyleSheet.create({
         marginRight: 6
     }
 })
+
+export default SingleSideDisplay

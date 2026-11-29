@@ -27,7 +27,7 @@ export class GetSubitemList {
             return this.testPointRepo.getSubitemsById(id)
         else if (itemType === ItemTypes.RECTIFIER)
             return this.rectifierRepo.getSubitemsById(id)
-        else if (itemType = ItemTypes.PIPELINE)
+        else if (itemType === ItemTypes.PIPELINE)
             return []
         else throw new Error(errors.GENERAL, `Item type ${itemType} is not supported.`)
     }
@@ -42,7 +42,7 @@ export class GetSubitemList {
             ]
         else if (itemType === ItemTypes.RECTIFIER)
             return [this.rectifierRepo.getSubitemsById(id), [], [], [], this.settingRepo.get()]
-        else if (itemType = ItemTypes.PIPELINE)
+        else if (itemType === ItemTypes.PIPELINE)
             return [[], [], [], [], this.settingRepo.get()]
         else throw new Error(errors.GENERAL, `Item type ${itemType} is not supported.`)
     }

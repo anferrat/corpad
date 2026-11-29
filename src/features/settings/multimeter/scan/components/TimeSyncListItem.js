@@ -1,6 +1,6 @@
 import React from 'react'
-import { View, StyleSheet, ActivityIndicator } from 'react-native'
-import { Text, ListItem, Icon, Button } from '@ui-kitten/components'
+import { StyleSheet, ActivityIndicator } from 'react-native'
+import { ListItem, Icon, Button } from '@ui-kitten/components'
 import { useTimeSync } from '../hooks/useTimeSync'
 import { primary, success, warning } from '../../../../../styles/colors'
 import { TimeSyncSourceLabels } from '../../../../../constants/labels'
@@ -15,7 +15,7 @@ const syncIcon = (props) => <Icon {...props} name='sync' fill={primary} />
 const loadingIcon = (props) => <ActivityIndicator {...props} size='small' color={primary} />
 
 const TimeSyncListItem = () => {
-    const { isVisible, isTimeSynced, delta, timestamp, isLoading, source, onSyncPress } = useTimeSync()
+    const { isVisible, isTimeSynced, delta, isLoading, source, onSyncPress } = useTimeSync()
 
     const renderSyncButton = (props) => {
         return <Button

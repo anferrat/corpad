@@ -45,8 +45,8 @@ const useSurveyManager = ({ hideSheet }) => {
             dispatch(setSurveySaving(true))
             const { response, status } = await saveSurvey({}, surveyManagerErrorHandler)
             if (status === 200) {
-                const { fileName, isCloud, syncTime, uid } = response
-                dispatch(updateCurrentSurveySettings(syncTime, fileName, isCloud, uid))
+                const { fileName: fileNameInner, isCloud, syncTime, uid } = response
+                dispatch(updateCurrentSurveySettings(syncTime, fileNameInner, isCloud, uid))
             }
         }
         finally {
