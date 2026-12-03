@@ -29,7 +29,7 @@ const MultiSelect = (props) => {
     useEffect(() => {
         if (selectedItems !== props.selectedItems)
             onSelect(selectedItems)
-    }, [selectedItems])
+    }, [selectedItems, onSelect, props.selectedItems])
 
     useEffect(() => {
         setSelectedItems(props.selectedItems)
@@ -77,19 +77,19 @@ export default React.memo(MultiSelect)
 
 
 const SelectItemWrapper = React.memo(({ onDeselectAction, onSelectAction, title, selected, accessoryList, accessory, index }) => {
-    const CheckedBox = (props) => <CheckBox {...props} checked={true} onChange={onDeselectAction.bind(this, index)} />
+    const checkedBox = (props) => <CheckBox {...props} checked={true} onChange={onDeselectAction.bind(this, index)} />
 
-    const UncheckedBox = (props) => <CheckBox {...props} checked={false} onChange={onSelectAction.bind(this, index)} />
+    const uncheckedBox = (props) => <CheckBox {...props} checked={false} onChange={onSelectAction.bind(this, index)} />
     return (
         <SelectItem
             style={selected ? styles.selected : null}
             onPress={selected ? onDeselectAction.bind(this, index) : onSelectAction.bind(this, index)}
             title={title}
-            accessoryLeft={selected ? CheckedBox : UncheckedBox}
+            accessoryLeft={selected ? checkedBox : uncheckedBox}
             accessoryRight={accessory ?
                 accessoryRender(accessory.name, accessory.pack) :
                 (accessoryList ?
-                    accessoryRender(accessoryList[i].name, accessoryList[i].pack) :
+                    accessoryRender(accessoryList[index].name, accessoryList[index].pack) :
                     null)} />)
 }, (prev, next) => prev.selected === next.selected)
 

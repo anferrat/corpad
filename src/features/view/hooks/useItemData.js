@@ -34,7 +34,7 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
         //Update tracker keeps timeModified on load, and tracks if it was changed. Emits global update event on screen unmount if changes were made
         if (!loading)
             updateTracker.current.itemUpdated = updateTracker.current.onLoadTimeModified !== timeModified
-    }, [timeModified])
+    }, [timeModified, loading])
 
     useEffect(() => {
         componentMounted.current = true
@@ -84,11 +84,12 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
             EventRegister.removeEventListener(assetAddedHandler)
             EventRegister.removeEventListener(assetRemovedHandler)
             componentMounted.current = false
+            //eslint-disable-next-line react-hooks/exhaustive-deps
             if (updateTracker.current.itemUpdated)
                 EventRegister.emit('GLOBAL_ITEM_UPDATED', { itemId, itemType })
             dispatch(resetState())
         }
-    }, [dispatch, navigation.goBack])
+    }, [dispatch, navigation.goBack, itemId, itemType])
 
     const submit = async (value, property) => {
         const validation = fieldValidation(value, property)
@@ -114,7 +115,7 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
                 EventRegister.emit('GLOBAL_ITEM_DELETED', { itemId, itemType })
                 navigation.goBack()
             })
-    }, [navigation])
+    }, [navigation, itemId, itemType])
 
     const displayOnMap = useCallback(() => {
         if (item.latitude !== null && item.longitude !== null) {
@@ -127,7 +128,7 @@ const useItemData = ({ itemId, itemType, navigateToMap, navigateToEditSubitem })
         const { response, status } = await createSubitemRequest({ subitemType: type, itemId }, er => errorHandler(er))
         if (status === 200)
             navigateToEditSubitem(response.id, true, type)
-    }, [itemId])
+    }, [itemId, navigateToEditSubitem])
 
     return { item, loading, displayOnMapVisible, submit, update, deleteItem, displayOnMap, createSubitem }
 }

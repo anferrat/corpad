@@ -22,8 +22,7 @@ const TimeSyncListItem = () => {
             {...props}
             appearance='ghost'
             accessoryLeft={syncIcon}
-            onPress={isLoading ? null : onSyncPress}>
-        </Button>
+            onPress={isLoading ? null : onSyncPress} />
     }
     if (isVisible)
         return (
@@ -32,8 +31,8 @@ const TimeSyncListItem = () => {
                 disabled={isLoading}
                 accessoryLeft={isLoading ? loadingIcon : (isTimeSynced ? successIcon : warningIcon)}
                 onPress={onSyncPress}
-                 title={translateMultimeterSettings('timeSynchronization')}
-                 description={isLoading ? translateMultimeterSettings('syncing') : (isTimeSynced ? translateMultimeterSettings('synced', { source: TimeSyncSourceLabels[source], delta }) : translateMultimeterSettings('notSynced'))}
+                title={translateMultimeterSettings('timeSynchronization')}
+                description={isLoading ? translateMultimeterSettings('syncing') : (isTimeSynced ? translateMultimeterSettings('synced', { source: TimeSyncSourceLabels[source], delta }) : translateMultimeterSettings('notSynced'))}
                 accessoryRight={renderSyncButton}
             />
         )

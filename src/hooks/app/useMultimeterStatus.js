@@ -41,7 +41,7 @@ export const useMultimeterStatus = () => {
         return () => {
             toggleListener !== null ? toggleListener.response.remove() : null
         }
-    }, [connected, connecting, peripheralId, peripheralId, isStateActive, dispatch])
+    }, [connected, connecting, peripheralId, isStateActive, dispatch, isToggleStatusAvailable, multimeterType])
 
     useEffect(() => {
         if (isToggleStatusNeeded)
@@ -57,7 +57,7 @@ export const useMultimeterStatus = () => {
                         setToggleStatusRequested(false)
                     }, TOGGLE_STATUS_RESEND_REQUEST_DELAY))
             }, TOGGLE_STATUS_REQUEST_DELAY)
-    }, [connected, connecting, peripheralId, multimeterType, isStateActive, isToggleStatusAvailable, toggleStatusObtained, toggleStatusRequested, dispatch])
+    }, [connected, connecting, peripheralId, multimeterType, isStateActive, isToggleStatusAvailable, toggleStatusObtained, toggleStatusRequested, dispatch, isToggleStatusNeeded])
 
     useEffect(() => () => {
         //reset toggle status when app is in background

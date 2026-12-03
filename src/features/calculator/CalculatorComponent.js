@@ -31,7 +31,8 @@ const MyComponent = (props) => {
 }
 
 const CalculatorComponent = (props) => {
-    const setCalculatorData = useCallback((data) => props.setData(old => ({ ...old, calculator: { ...old.calculator, ...data } })), [props.setData])
+    const { setData } = props
+    const setCalculatorData = useCallback((data) => setData(old => ({ ...old, calculator: { ...old.calculator, ...data } })), [setData])
     return <View style={styles.maiView}>
         <TimeCreatedView
             timeCreated={props.timeCreated}

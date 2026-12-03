@@ -9,8 +9,10 @@ import CoatingPoint from './CoatingPoint'
 import { translateCalculator } from '../../../localization'
 
 const CoatingResistivity = (props) => {
+    const { setData: updateData, setValid: updateValidity } = props
+
     const setValue = React.useCallback((point, property, status, value) => {
-        props.setData(old => {
+        updateData(old => {
             if (point === null)
                 return ({
                     ...old, calculator: {
@@ -37,16 +39,16 @@ const CoatingResistivity = (props) => {
                 }
             })
         })
-    }, [props.setData])
+    }, [updateData])
 
     const selectAction = React.useCallback((value) => {
         setValue(null, 'npsIndex', null, value)
-        props.setValid(old => ({ ...old, npsIndex: value !== null }))
-    }, [props.setValid, setValue])
+        updateValidity(old => ({ ...old, npsIndex: value !== null }))
+    }, [updateValidity, setValue])
 
     const setValid = React.useCallback((point, property, status, value) => {
         const validation = fieldValidation(value, property, true)
-        props.setValid(old => {
+        updateValidity(old => {
             if (point === null)
                 return ({ ...old, [property]: validation.valid })
             else return ({
@@ -55,7 +57,7 @@ const CoatingResistivity = (props) => {
         })
         if (validation.valid)
             setValue(point, property, status, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
     return (
         <>
 

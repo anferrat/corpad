@@ -15,11 +15,11 @@ const IK = ({ data, updateShorted, updatePropertyValue, validateCurrent, onEdit,
     const { name, type, current, fromAtoB, isolationType, shorted, sideA, sideB, valid } = data
     const currentValue = valid.current && current !== null ? current + ' A' : null
 
-    const onToggle = React.useCallback((value) => updateShorted(value, subitemIndex, data), [data])
+    const onToggle = React.useCallback((value) => updateShorted(value, subitemIndex, data), [data, updateShorted, subitemIndex])
 
     const onChangeCurrent = React.useCallback((value) => updatePropertyValue(value, subitemIndex, 'current'), [subitemIndex, updatePropertyValue])
 
-    const onEndEditingCurrent = React.useCallback(() => validateCurrent(subitemIndex, data), [data, subitemIndex])
+    const onEndEditingCurrent = React.useCallback(() => validateCurrent(subitemIndex, data), [data, subitemIndex, validateCurrent])
 
     return (
         <>

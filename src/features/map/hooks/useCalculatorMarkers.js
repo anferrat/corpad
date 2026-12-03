@@ -35,7 +35,7 @@ const useCalculatorMarkers = (animateToCoordinates) => {
                 setMarkers([])
             }
         }
-    }, [areCalculatorMarkersVisible])
+    }, [areCalculatorMarkersVisible, loadData])
 
     useEffect(() => {
         const createListener = EventRegister.addEventListener('CALCULATOR_CREATED', calculator => {
@@ -69,7 +69,7 @@ const useCalculatorMarkers = (animateToCoordinates) => {
             EventRegister.removeEventListener(refreshListener)
             EventRegister.removeEventListener(onDisplayListener)
         }
-    }, [areCalculatorMarkersVisible, dispatch])
+    }, [areCalculatorMarkersVisible, dispatch, animateToCoordinates, loadData])
 
     return {
         markers,

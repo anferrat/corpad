@@ -28,11 +28,11 @@ const useSurveySearch = () => {
     useEffect(() => {
         if (isFocused && keyword !== null)
             search(keyword)
-    }, [isFocused])
+    }, [isFocused, keyword, search])
 
-    const debounceSearch = useCallback(debounce((keywordInner) => {
-       search(keywordInner)
-    }, 400), [])
+    const debounceSearch = debounce((keywordInner) => {
+        search(keywordInner)
+    }, 400)
 
     const search = useCallback(async (keywordInner2) => {
         const { response, status } = await searchItem({ keyword: keywordInner2 }, er => errorHandler(er))
@@ -45,7 +45,7 @@ const useSurveySearch = () => {
         setLoading(true)
         setKeyword(text)
         debounceSearch(text)
-    }, [])
+    }, [debounceSearch])
 
     const resetSearch = useCallback(() => {
         setKeyword(null)

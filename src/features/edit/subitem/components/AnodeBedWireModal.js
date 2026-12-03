@@ -24,7 +24,7 @@ const AnodeBedWireModal = ({ visible, hideModal, update, wireColor, wireGauge, i
             update(gauge, 'wireGauge', index)
         }
         hideModal()
-    }, [color, gauge, applyToAll, hideModal])
+    }, [color, gauge, applyToAll, hideModal, index, update, updateAnodeWireProperties])
 
     return (
         <Modal

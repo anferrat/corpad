@@ -12,7 +12,7 @@ const AnimatedKeyboardAwareScrollView = Animated.createAnimatedComponent(Keyboar
 const ViewItem = ({ itemId, itemType, navigateToEdit, navigateToEditSubitem, navigateToMap, goBack }) => {
     const scrollingRef = useContext(ScrollRef)
 
-    useEffect(() => () => scrollingRef.current.setValue(0), [])
+    useEffect(() => () => scrollingRef.current.setValue(0), [scrollingRef])
 
     return (
         <>

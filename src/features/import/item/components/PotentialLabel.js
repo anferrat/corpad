@@ -24,7 +24,7 @@ const PotentialLabel = ({
                 <Text appearance='hint' ellipsizeMode='tail' numberOfLines={1}>{potentialTypeName}</Text>
             </Pressable>
         </View>
-    }, [])
+    }, [potentialTypeName])
 
     const hidePopover = React.useCallback(() => setVisible(false), [])
     return (

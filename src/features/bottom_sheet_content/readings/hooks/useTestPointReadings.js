@@ -11,7 +11,7 @@ export const useTestPointReadings = ({ closeSheet }) => {
         if (value !== selectedReading)
             dispatch(setDisplayedReading(ItemTypes.TEST_POINT, value))
         closeSheet()
-    }, [selectedReading, dispatch])
+    }, [selectedReading, dispatch, closeSheet])
 
     return {
         selectedReading,

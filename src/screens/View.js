@@ -17,7 +17,7 @@ const ViewItemScreen = ({ navigation, route }) => {
                 index: routes.length - 1,
             })
         })
-    }, [])
+    }, [navigation])
 
     const navigateToEdit = () => navigation.navigate('EditItem', { itemId: itemId, isNew: false, itemType: itemType })
 

@@ -6,17 +6,19 @@ import InputDataField from './InputDataField'
 import { translateCalculator } from '../../../localization'
 
 const CurrentFourWire = (props) => {
+    const { setData: updateData, setValid: updateValidity } = props
+
     //Get data from thickness table where 
     const setValue = React.useCallback((property, status, value) => {
-        props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: status === null ? value : { ...old.calculator.given[property], [status]: value } } } }))
-    }, [props.setData])
+        updateData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: status === null ? value : { ...old.calculator.given[property], [status]: value } } } }))
+    }, [updateData])
 
     const setValid = React.useCallback((property, status, value) => {
         const validation = fieldValidation(value, property, true)
-        props.setValid(old => ({ ...old, [property]: status === null ? validation.valid : { ...old[property], [status]: validation.valid } }))
+        updateValidity(old => ({ ...old, [property]: status === null ? validation.valid : { ...old[property], [status]: validation.valid } }))
         if (validation.valid)
             setValue(property, status, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
 
     return (
         <>

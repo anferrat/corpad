@@ -7,15 +7,13 @@ import { GetItem } from "../../../services/survey/items/GetItemById"
 import { GetItemIdList } from "../../../services/survey/items/GetItemIdList"
 import { GetItemListWithDisplayValues } from "../../../services/survey/items/GetItemListWithDisplayValues"
 import { SearchItem } from "../../../services/survey/items/SearchItems"
-import { GetNearbyItems } from "../../../services/survey/items/GetNearbyItems"
-import { GeolocationCalculator } from "../../../services/other/GeolocationCalculator"
 import { GetItemPhotos } from "../../../services/survey/items/GetItemPhotos"
-import { assetRepo as sharedAssetRepo, defaultNameRepo as sharedDefaultNameRepo, fileSystemRepo as sharedFileSystemRepo, geolocationRepo as sharedGeolocationRepo, pipelineRepo as sharedPipelineRepo, rectifierRepo as sharedRectifierRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
+import { assetRepo as sharedAssetRepo, defaultNameRepo as sharedDefaultNameRepo, fileSystemRepo as sharedFileSystemRepo, pipelineRepo as sharedPipelineRepo, rectifierRepo as sharedRectifierRepo, surveyRepo as sharedSurveyRepo, testPointRepo as sharedTestPointRepo } from "../../_instances/repositories"
 import { basicPresenter as sharedBasicPresenter, itemPresenter as sharedItemPresenter, listPresenter as sharedListPresenter } from "../../_instances/presenters"
 import { GetPipelineList } from "../../../services/survey/items/GetPipelineList"
 
 class ItemController extends Controller {
-    constructor(testPointRepo, rectifierRepo, pipelineRepo, surveyRepo, defaultNameRepo, geolocationRepo, fileSystemRepo, assetRepo, basicPresenter, itemPresenter, listPresenter) {
+    constructor(testPointRepo, rectifierRepo, pipelineRepo, surveyRepo, defaultNameRepo, fileSystemRepo, assetRepo, basicPresenter, itemPresenter, listPresenter) {
         super()
 
         this.validation = new ItemValidation()
@@ -30,8 +28,6 @@ class ItemController extends Controller {
 
         this.getItemService = new GetItem(testPointRepo, rectifierRepo, pipelineRepo, this.getItemPhotosService, defaultNameRepo, basicPresenter, itemPresenter)
 
-        this.geolocationCalculatorService = new GeolocationCalculator()
-        this.getNearbyItemsService = new GetNearbyItems(testPointRepo, rectifierRepo, geolocationRepo, this.geolocationCalculatorService)
         this.getPipelineListService = new GetPipelineList(pipelineRepo)
     }
 
@@ -96,13 +92,6 @@ class ItemController extends Controller {
         })
     }
 
-    getNearbyItems(params, onError = null, onSuccess = null,) {
-        return super.controllerHandler(onSuccess, onError, 614, async () => {
-            const { itemType } = this.validation.getNearbyItems(params)
-            return this.getNearbyItemsService.execute(itemType)
-        })
-    }
-
     getItemPhotos(params, onError = null, onSuccess = null,) {
         return super.controllerHandler(onSuccess, onError, 656, async () => {
             const { itemId, itemType } = this.validation.getItemPhotos(params)
@@ -117,7 +106,6 @@ const itemController = new ItemController(
     sharedPipelineRepo,
     sharedSurveyRepo,
     sharedDefaultNameRepo,
-    sharedGeolocationRepo,
     sharedFileSystemRepo,
     sharedAssetRepo,
     sharedBasicPresenter,
@@ -137,8 +125,6 @@ export const getItemIdList = (params, onError, onSuccess) => itemController.getI
 export const getItemDisplayData = (params, onError, onSuccess) => itemController.getDisplayData(params, onError, onSuccess)
 
 export const searchItem = ({ keyword }, onError, onSuccess) => itemController.search({ keyword }, onError, onSuccess)
-
-export const getNearbyItems = ({ itemType }, onError, onSuccess) => itemController.getNearbyItems({ itemType }, onError, onSuccess)
 
 export const getItemPhotos = ({ itemId, itemType }, onError, onSuccess) => itemController.getItemPhotos({ itemType, itemId }, onError, onSuccess)
 

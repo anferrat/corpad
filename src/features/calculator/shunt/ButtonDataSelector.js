@@ -4,7 +4,8 @@ import ButtonSelector from '../../../components/ButtonSelector'
 import { translateCalculator } from '../../../localization'
 
 const ButtonDataSelector = (props) => {
-    const setValue = React.useCallback((value) => props.setValue('factorSelected', value), [])
+    const { setValue: updateValue } = props
+    const setValue = React.useCallback((value) => updateValue('factorSelected', value), [updateValue])
     const buttons = [{ title: translateCalculator('selectors.ratio') }, { title: translateCalculator('selectors.factor') }]
     if (props.disabled)
         return null

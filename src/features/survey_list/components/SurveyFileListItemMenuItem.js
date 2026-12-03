@@ -11,7 +11,7 @@ const statusColors = {
 
 const SurveyFileListItemMenuItem = ({ disabled, title, icon, pack, onPress, status }) => {
 
-    const renderIcon = useCallback((props) => <Icon {...props} name={icon} pack={pack} fill={status ? statusColors[status] : primary} />, [pack, icon])
+    const renderIcon = useCallback((props) => <Icon {...props} name={icon} pack={pack} fill={status ? statusColors[status] : primary} />, [pack, icon, status])
 
     return (
         <MenuItem

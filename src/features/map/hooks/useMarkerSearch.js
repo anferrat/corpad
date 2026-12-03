@@ -23,6 +23,7 @@ const useMarkerSearch = () => {
 
     const hideModal = useCallback(() => setSearch(state => ({ ...state, modalEnabled: false })), [])
 
+    //eslint-disable-next-line react-hooks/exhaustive-deps
     const debounceSearch = useCallback(debounce((keywordInner) => {
         _searchMarkers(keywordInner, markers)
     }, 400), [_searchMarkers, markers])
@@ -47,6 +48,7 @@ const useMarkerSearch = () => {
             if (modalEnabled)
                 setSearch(state => ({ ...state, markersFound: [], searching: true }))
         }
+        //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [modalEnabled])
 
     const showOnMap = useCallback((marker) => {

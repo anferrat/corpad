@@ -15,7 +15,7 @@ export const useFilter = ({ excluded, visible, onApply }) => {
         return () => {
             EventRegister.removeEventListener(applyFilterListener)
         }
-    }, [visible, stagedToBeExluded])
+    }, [visible, stagedToBeExluded, excluded, onApply])
 
     return {
         notSelected: stagedToBeExluded,

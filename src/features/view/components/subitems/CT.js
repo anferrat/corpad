@@ -63,15 +63,15 @@ const CT = ({
 
     const onChangeVoltageDrop = React.useCallback((value) => updatePropertyValue(value, subitemIndex, 'voltageDrop'), [subitemIndex, updatePropertyValue])
 
-    const onChangeInputMode = useCallback((value) => updatePropertyValue(value, subitemIndex, 'isVoltageDropSelected'), [updatePropertyValue])
+    const onChangeInputMode = useCallback((value) => updatePropertyValue(value, subitemIndex, 'isVoltageDropSelected'), [updatePropertyValue, subitemIndex])
 
-    const onEndEditingCurrent = React.useCallback(() => validateCurrent(subitemIndex, { ...data, voltageDrop: null }), [subitemIndex, current, validateCurrent]) //reset voltageDrop, otherwise it'll block current updates
+    const onEndEditingCurrent = React.useCallback(() => validateCurrent(subitemIndex, { ...data, voltageDrop: null }), [subitemIndex, validateCurrent, data]) //reset voltageDrop, otherwise it'll block current updates
 
-    const onEndEditingVoltageDrop = React.useCallback(() => validateVoltageDropForCircuit(subitemIndex, data), [subitemIndex, voltageDrop, validateVoltageDropForCircuit])
+    const onEndEditingVoltageDrop = React.useCallback(() => validateVoltageDropForCircuit(subitemIndex, data), [subitemIndex, data, validateVoltageDropForCircuit])
 
     const onChangeVoltage = React.useCallback((value) => updatePropertyValue(value, subitemIndex, 'voltage'), [subitemIndex, updatePropertyValue])
 
-    const onEndEditingVoltage = React.useCallback(() => validateVoltage(subitemIndex, data), [subitemIndex, voltage, validateVoltage])
+    const onEndEditingVoltage = React.useCallback(() => validateVoltage(subitemIndex, data), [subitemIndex, data, validateVoltage])
 
     const onMultimeterPressHandler = React.useCallback(() => {
         onMultimeterPress(MeasurementPropertyTypes.VOLTAGE, 'voltage')
@@ -96,7 +96,7 @@ const CT = ({
                 keyboardType='numeric'
                 value={voltage}
                 valid={valid.voltage}
-                 title={translateView('voltage')}
+                title={translateView('voltage')}
                 property='voltage'
                 unit={'V'} />
             {isVoltageDropAvailable ?
@@ -115,7 +115,7 @@ const CT = ({
                     keyboardType='numeric'
                     value={voltageDrop}
                     valid={valid.voltageDrop}
-                     title={translateView('voltageDrop')}
+                    title={translateView('voltageDrop')}
                     property='voltageDrop'
                     unit={'mV'} /> :
                 <InputWithTitle
@@ -124,7 +124,7 @@ const CT = ({
                     keyboardType='numeric'
                     value={current}
                     valid={valid.current}
-                     title={translateView('current')}
+                    title={translateView('current')}
                     property='current'
                     unit={'A'} />}
             <View style={styles.values}>

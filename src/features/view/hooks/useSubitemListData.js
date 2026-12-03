@@ -58,7 +58,7 @@ const useSubitemListData = ({ itemId, itemType }) => {
             EventRegister.removeEventListener(onSubitemDelete)
             EventRegister.removeEventListener(onPotentialsUpdate)
         }
-    }, [loading, navigation.goBack])
+    }, [loading, navigation.goBack, itemId, itemType])
 
     return {
         idMap,

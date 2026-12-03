@@ -34,7 +34,7 @@ const useExportPotentialProperties = (navigateToExportSubitems) => {
                     const index = ~mainIndex ? mainIndex : 0
 
                     //Making active On/Off potentials by default
-                    const potentialTypeIdListInner = potentialTypesInner.filter(({ type }) => type === 'PERM_ON' || type == "PERM_OFF").map(({ id }) => id)
+                    const potentialTypeIdListInner = potentialTypesInner.filter(({ type }) => type === 'PERM_ON' || type === "PERM_OFF").map(({ id }) => id)
 
                     const pipelineIdListInner = pipelinesInner.map(({ id }) => id).concat(null)
 
@@ -70,7 +70,7 @@ const useExportPotentialProperties = (navigateToExportSubitems) => {
 
     const toggleExportPotentials = useCallback((checked) => dispatch(setExportPotentials(checked)), [dispatch])
 
-    const onNextPress = useCallback(() => navigateToExportSubitems(), [])
+    const onNextPress = useCallback(() => navigateToExportSubitems(), [navigateToExportSubitems])
 
     return {
         loading,

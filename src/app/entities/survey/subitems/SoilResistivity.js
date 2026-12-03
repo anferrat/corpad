@@ -30,7 +30,7 @@ export class SoilResistivity extends Subitem {
     calculate() {
         this.layers.sort((a, b) => a.spacing - b.spacing)
         const result = []
-        for (i = 0; i < this.layers.length; i++) {
+        for (let i = 0; i < this.layers.length; i++) {
             const { spacing, resistanceToZero, id, uid, parentId } = this.layers[i]
             if (!spacing ||
                 !resistanceToZero ||

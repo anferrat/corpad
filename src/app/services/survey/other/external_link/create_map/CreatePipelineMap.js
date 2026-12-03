@@ -9,7 +9,7 @@ export class CreatePipelineMap {
     _isNameMatching(source, target, nameMap) {
         let isMatching = true
         const targetPipelines = [...target]
-        for (i = 0; i < source.length; i++) {
+        for (let i = 0; i < source.length; i++) {
             const matchingIndex = targetPipelines.findIndex(targetPipeline => source[i].name === targetPipeline.name)
             if (!~matchingIndex) {
                 isMatching = false

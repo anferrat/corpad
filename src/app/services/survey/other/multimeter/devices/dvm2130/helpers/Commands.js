@@ -1,4 +1,5 @@
 import { MultimeterCaptureRate, MultimeterModes, MultimeterVoltageRanges } from "../../../../../../../../constants/global"
+import { Buffer } from "buffer"
 
 export class Commands {
     constructor(bluetoothRepo, uuids, constants) {
@@ -39,7 +40,7 @@ export class Commands {
         return this._writeToSettings(peripheralId, this._getValueFromHex(value))
     }
 
-   
+
     START_O(peripheralId, tick) { //O or Q - set MM params - defaults to DC volts and 250 V range
         const value = this.INIT_BYTES + this.DMM_MODE + this._getTickBuffer(tick) + this.DMM_MODE_2 + this.constants.rangeBytes[MultimeterVoltageRanges.DVM2130._250V] + '0000' + this.constants.modeBytes[MultimeterModes.DVM2130.DC_VOLTS] + '000000'
         return this._writeToSettings(peripheralId, this._getValueFromHex(value))

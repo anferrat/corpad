@@ -28,7 +28,7 @@ export const SearchBar = ({ navigateToView }) => {
                         name={isKeywordEmpty ? 'search-outline' : 'close-outline'} />
                 </Pressable>)
     },
-        [isKeywordEmpty, loading])
+        [isKeywordEmpty, loading, resetSearch])
 
 
     const renderItem = React.useCallback(({ item }) => {

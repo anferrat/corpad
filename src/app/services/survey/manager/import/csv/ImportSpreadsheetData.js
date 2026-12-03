@@ -9,7 +9,7 @@ export class ImportSpreadsheetData {
     }
 
     async execute(data, itemType, callback) {
-        for (i = 0; i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (data[i].success) {
                 const item = data[i]?.item
                 const subitems = data[i]?.subitems

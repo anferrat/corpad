@@ -54,7 +54,7 @@ export class SubitemEncoder extends Encoder {
                 return typeAIndex - typeBIndex
             else if (typeAIndex !== -1)
                 return -1
-            else if (typeBIndex == -1)
+            else if (typeBIndex === -1)
                 return 1
             else return 0
         })

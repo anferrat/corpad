@@ -12,7 +12,7 @@ export class SoilResistivityRepository extends SQLiteRepository {
     _generateSoilResistivityArray(length, item) {
         let result = []
         let savedValue
-        for (i = 0; i < length; i++) {
+        for (let i = 0; i < length; i++) {
             let value = item(i)
             if (value?.id !== savedValue?.id) {
                 if (savedValue)

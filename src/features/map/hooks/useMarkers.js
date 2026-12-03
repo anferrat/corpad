@@ -164,7 +164,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
         if (!markersForRegion)
             return
 
-        const noMarkersLoaded = !markersForRegion.some(({latitude, longitude}) => Number.isFinite(latitude) && Number.isFinite(longitude))
+        const noMarkersLoaded = !markersForRegion.some(({ latitude, longitude }) => Number.isFinite(latitude) && Number.isFinite(longitude))
         initialCameraMarkersRef.current = null
         setInitialCameraState('preparing')
         let cancelled = false
@@ -242,11 +242,14 @@ const useMarkers = ({ navigateToEdit, ref }) => {
         }
     }, [userLocation])
 
+    const markerIsActive = activeMarker.id !== null
+    const layerMarkerIsActive = activeMapLayerMarker.layerId !== null
+    const calculatorMarkerIsActive = activeCalculatorMarker.calculatorId !== null
     const onMapPress = useCallback(() => {
         //Reseting active and newItem markers if selected
-        if (activeMarker.id !== null || newItemMarker.active || activeMapLayerMarker.layerId !== null || activeCalculatorMarker.calculatorId !== null)
+        if (markerIsActive || newItemMarker.active || layerMarkerIsActive || calculatorMarkerIsActive)
             dispatch(resetActiveMarkers())
-    }, [activeMarker.id !== null, newItemMarker.active, dispatch, activeMapLayerMarker.layerId !== null, activeCalculatorMarker.calculatorId !== null])
+    }, [markerIsActive, newItemMarker.active, dispatch, layerMarkerIsActive, calculatorMarkerIsActive])
 
     const updateMarkerHandler = useCallback(async (marker, lat, lon) => {
         const latitide = roundCoord(lat)
@@ -269,7 +272,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
 
     const onDragActiveStart = useCallback(() => {
         hapticMedium()
-    }, [dispatch])
+    }, [])
 
     const newItemMarkerHandler = useCallback(({ nativeEvent: { coordinate: { latitude, longitude } } }) => {
         hapticMap()
@@ -299,7 +302,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
             activeMarkerRef.current.itemType = itemType
             dispatch(resetActiveMarkers())
         }
-    }, [navigateToEdit, newItemMarker.latitude, newItemMarker.longitude, dispatch])
+    }, [navigateToEdit, dispatch, newItemMarker])
 
     const shareActiveLocation = useCallback((latitude, longitude, name) => {
         if (Number.isFinite(latitude) && Number.isFinite(longitude))

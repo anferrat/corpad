@@ -15,14 +15,21 @@ const TabNavigator = () => {
     const { isCloudSurvey, openBasicMenu, isSigned, isInternetOn } = useSurveyListBottomTabs()
     const insets = useSafeAreaInsets()
     const canOpenCloudSurveyList = isCloudSurvey && isSigned && isInternetOn
+    const tabBar = props => <MainMenuBottomTabs {...props} openBasicMenu={openBasicMenu} />
+    const header = ({ route, navigation, options }) =>
+        <TopBar
+            screen={route.name}
+            params={route.params}
+            navigation={navigation}
+            topInset={options.headerStatusBarHeight} />
     return (
         <Navigator
             initialRouteName={canOpenCloudSurveyList ? 'CloudSurveyList' : 'DeviceSurveyList'}
-            tabBar={props => <MainMenuBottomTabs {...props} openBasicMenu={openBasicMenu} />}
+            tabBar={tabBar}
             screenOptions={{
                 //insets has to be passed to header from the top, to avoid glitching when swicthing between screens
                 headerStatusBarHeight: insets.top,
-                header: ({ route, navigation, options }) => <TopBar screen={route.name} params={route.params} navigation={navigation} topInset={options.headerStatusBarHeight} />
+                header: header
             }}>
             {
                 isInternetOn ? (

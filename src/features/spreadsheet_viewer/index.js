@@ -17,7 +17,7 @@ export const SpreadsheetViewer = ({ uri }) => {
             </View>
         </>
     )
-    const Header = () => (
+    const header = () => (
         <View style={styles.header}>
             <View style={styles.rowHeader} />
             {fields.map((field, i) =>
@@ -33,7 +33,7 @@ export const SpreadsheetViewer = ({ uri }) => {
         </View>
     )
 
-    const Footer = () => {
+    const footer = () => {
         if (limitReached.row || limitReached.field)
             return <View style={styles.hint}>
                 <Text category='s2' status='danger'>{translateSpreadsheetViewer('previewLimit')}</Text>
@@ -44,8 +44,8 @@ export const SpreadsheetViewer = ({ uri }) => {
         <LoadingView loading={loading}>
             <ScrollView horizontal={true}>
                 <FlatList
-                    ListHeaderComponent={Header}
-                    ListFooterComponent={Footer}
+                    ListHeaderComponent={header}
+                    ListFooterComponent={footer}
                     contentContainerStyle={styles.mainView}
                     data={data.flat().concat(limitReached.row ? '...' : [])}
                     renderItem={renderItem}

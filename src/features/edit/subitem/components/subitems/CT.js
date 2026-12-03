@@ -13,7 +13,8 @@ const CT = ({ data, update, validate }) => {
     const [expanded, setExpanded] = useState(false)
 
     const { valid, ratioVoltage, ratioCurrent, voltageDrop, targetMin, targetMax, name, defaultName, current, voltage } = data
-
+    const doesHaveVolatgeDrop = voltageDrop !== null
+    
     const validShuntObject = React.useMemo(() => ({
         ratioVoltage: valid.ratioVoltage,
         ratioCurrent: valid.ratioCurrent,
@@ -23,9 +24,9 @@ const CT = ({ data, update, validate }) => {
     const toggleExpanded = React.useCallback(() => setExpanded(old => !old), [])
 
     const resetVoltageDrop = React.useCallback(() => {
-        if (voltageDrop !== null)
+        if (doesHaveVolatgeDrop)
             update(null, 'voltageDrop')
-    }, [update, voltageDrop !== null])
+    }, [update, doesHaveVolatgeDrop])
 
     const validateShuntProperty = React.useCallback((property) => {
         validate(property)

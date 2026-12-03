@@ -7,9 +7,9 @@ import ImageViewControlBar from './ImageViewControlBar'
 const ImageView = ({ imageUris, visible, imageIndex, onRequestClose, onDeletePhoto }) => {
 
     const onDelete = React.useCallback(() => onDeletePhoto(imageIndex), [imageIndex, onDeletePhoto])
-    
-    const footer = React.memo(() => <ImageViewControlBar
-        onDeletePhoto={onDelete} />)
+
+    const footer = React.useMemo(() => <ImageViewControlBar
+        onDeletePhoto={onDelete} />, [onDelete])
 
     const images = imageUris.map(uri => ({ uri }))
 

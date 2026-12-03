@@ -8,25 +8,25 @@ const useLocationView = (setCalculatorData, setCoordValid, latitude, longitude) 
     const updateLatAndLon = useCallback((latitudeInner, longitudeInner) => {
         setCalculatorData({ latitude: latitudeInner, longitude: longitudeInner })
         setCoordValid({ latitude: true, longitude: true })
-    }, [])
+    }, [setCalculatorData, setCoordValid])
 
-    const onLatitudeChange = useCallback((text) => setCalculatorData({ latitude: text }), [])
+    const onLatitudeChange = useCallback((text) => setCalculatorData({ latitude: text }), [setCalculatorData])
 
-    const onLongitudeChange = useCallback((text) => setCalculatorData({ longitude: text }), [])
+    const onLongitudeChange = useCallback((text) => setCalculatorData({ longitude: text }), [setCalculatorData])
 
     const onLatitudeEndEdit = useCallback(() => {
         const { valid, value } = validation(latitude, 'latitude')
         if (valid)
             setCalculatorData(({ latitude: value }))
         setCoordValid(old => ({ ...old, latitude: valid }))
-    }, [latitude])
+    }, [latitude, setCalculatorData, setCoordValid])
 
     const onLongitudeEndEdit = useCallback(() => {
         const { valid, value } = validation(longitude, 'longitude')
         if (valid)
             setCalculatorData(({ longitude: value }))
         setCoordValid(old => ({ ...old, longitude: valid }))
-    }, [longitude])
+    }, [longitude, setCalculatorData, setCoordValid])
 
     return {
         onLatitudeChange,

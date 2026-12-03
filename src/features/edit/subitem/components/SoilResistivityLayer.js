@@ -11,15 +11,15 @@ import { translateEdit } from '../../../../localization'
 const SoilResistivityLayer = ({ valid, spacing, resistance, deleteSoilResistivityLayer, index, spacingUnit, onUpdateLayer, onValidateLayer }) => {
     const onDelete = React.useCallback(() => {
         deleteSoilResistivityLayer(index)
-    }, [])
+    }, [deleteSoilResistivityLayer, index])
 
     const onEditSpacing = (value) => onUpdateLayer(value, 'spacing', index)
 
     const onEditResistance = (value) => onUpdateLayer(value, 'resistanceToZero', index)
 
-    const onEndEditingSpacing = React.useCallback(() => onValidateLayer('spacing', index), [index])
+    const onEndEditingSpacing = React.useCallback(() => onValidateLayer('spacing', index), [index, onValidateLayer])
 
-    const onEndEditingResistance = React.useCallback(() => onValidateLayer('resistanceToZero', index), [index])
+    const onEndEditingResistance = React.useCallback(() => onValidateLayer('resistanceToZero', index), [index, onValidateLayer])
 
     return (
         <View

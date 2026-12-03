@@ -79,11 +79,11 @@ export class ShiftDetectionCapture {
             return array[0]
         else {
             const shifts = []
-            for (i = 0; i < array.length - 1; i++) {
+            for (let i = 0; i < array.length - 1; i++) {
                 shifts.push(array[i + 1] - array[i])
             }
             const deviation = this._getZeroDeviation(shifts)
-            for (i = 0; i < shifts.length; i++) {
+            for (let i = 0; i < shifts.length; i++) {
                 if (Math.abs(shifts[i]) < deviation) {
                     return array[i]
                 }

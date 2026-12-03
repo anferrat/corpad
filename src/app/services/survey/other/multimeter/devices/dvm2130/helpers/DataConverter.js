@@ -1,5 +1,6 @@
 import { MultimeterModes, MultimeterReadingFlags, MultimeterReadingTypes, MultimeterTypes, MultimeterVoltageRanges, PotentialUnits } from "../../../../../../../../constants/global";
 import { Reading } from "../../../../../../../entities/survey/multimeter/Reading";
+import { Buffer } from "buffer";
 
 export class DataConverter {
     constructor() {

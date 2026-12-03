@@ -9,9 +9,9 @@ const ShuntView = ({ update, updateRatioHandler, validateRatioHandler, updateFac
 
     const onChangeVoltageDrop = React.useCallback((value) => update(value, 'voltageDrop'), [update])
 
-    const onChangeRatioVoltage = React.useCallback((value) => updateRatioHandler(value, 'ratioVoltage'), [update])
+    const onChangeRatioVoltage = React.useCallback((value) => updateRatioHandler(value, 'ratioVoltage'), [updateRatioHandler])
 
-    const onChangeRatioCurrent = React.useCallback((value) => updateRatioHandler(value, 'ratioCurrent'), [update])
+    const onChangeRatioCurrent = React.useCallback((value) => updateRatioHandler(value, 'ratioCurrent'), [updateRatioHandler])
 
     const setFactorSelected = React.useCallback(() => update(true, 'factorSelected'), [update])
 
@@ -80,7 +80,7 @@ const ShuntView = ({ update, updateRatioHandler, validateRatioHandler, updateFac
                     valid={valid.voltageDrop}
                     property='voltageDrop'
                     unit='mV'
-                    />
+                />
                 <Input
                     style={styles.right}
                     placeholder={translateEdit('noCalculation')}
@@ -89,7 +89,7 @@ const ShuntView = ({ update, updateRatioHandler, validateRatioHandler, updateFac
                     valid={true}
                     property='current'
                     unit='A'
-                    />
+                />
             </View>
         </>
     )

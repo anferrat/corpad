@@ -11,7 +11,7 @@ const useMoreOptions = (closeSheet) => {
     const onPaywallShow = useCallback(() => {
         closeSheet()
         dispatch(showPaywall())
-    }, [dispatch])
+    }, [dispatch, closeSheet])
     return {
         isPro,
         isVerify,

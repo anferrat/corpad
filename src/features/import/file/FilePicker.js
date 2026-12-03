@@ -10,7 +10,7 @@ import { translateImport } from '../../../localization'
 const FilePicker = ({ navigateToSpreadsheet }) => {
     const { selectFile, resetFile, fileName, path, rows, columns, loading } = useImportFile()
 
-    const ResetIcon = () => <IconButton
+    const resetIcon = () => <IconButton
         onPress={resetFile}
         iconName={'close'} />
 
@@ -35,7 +35,7 @@ const FilePicker = ({ navigateToSpreadsheet }) => {
             onPress={navigateToSpreadsheet.bind(this, path, fileName)}
             description={translateImport('file.rowsColumns', { rows, columns })}
             accessoryLeft={file}
-            accessoryRight={ResetIcon} />
+            accessoryRight={resetIcon} />
     )
 }
 

@@ -20,14 +20,14 @@ const ImageView = () => {
         onImageIndexChange
     } = useContext(ImageViewContext)
 
-    const footer = React.memo(() => <ImageViewControlBar
+    const footer = React.useMemo(() => <ImageViewControlBar
         onShare={onShare}
         onSave={onSave}
         goToItem={goToItem}
         itemType={itemType}
         itemName={itemName}
         timeCreated={timeCreated}
-    />)
+    />, [onShare, onSave, goToItem, itemType, itemName, timeCreated])
     return (
         <ImageViewDefault
             onImageIndexChange={onImageIndexChange}

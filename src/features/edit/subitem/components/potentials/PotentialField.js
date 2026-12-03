@@ -13,8 +13,7 @@ const PotentialField = (props) => {
     const [text, setText] = useState(props.value)
 
     useEffect(() => {
-        if (text !== props.value)
-            setText(props.value)
+        setText(props.value)
     }, [props.value])
 
 
@@ -28,7 +27,7 @@ const PotentialField = (props) => {
     const unit = React.useMemo(() => ({
         main: PotentialUnitLabels[correctPotentialUnit(props.unit, props.isAc)],
         script: ReferenceCellCodeLabels[props.referenceCellType]
-    }), [])
+    }), [props.isAc, props.referenceCellType, props.unit])
 
     const removeButton = React.useMemo(() => <View style={styles.button}>
         <IconButton

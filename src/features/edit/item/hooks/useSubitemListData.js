@@ -44,7 +44,7 @@ const useSubitemListData = ({ itemId, itemType }) => {
             EventRegister.removeEventListener(onSubitemDelete)
             componentMounted.current = false
         }
-    }, [])
+    }, [itemId, itemType])
 
     return { subitems, loading }
 }

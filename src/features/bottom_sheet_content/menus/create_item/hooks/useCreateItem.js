@@ -10,7 +10,7 @@ const useCreateItem = ({ navigateToEdit, hideSheet }) => {
             er => errorHandler(er),
             ({ id }) => navigateToEdit(id, itemType)
         )
-    }, [])
+    }, [hideSheet, navigateToEdit])
 
     return createItemHandler
 

@@ -18,9 +18,11 @@ export const ImportDataProvider = ({ navigateToList, navigateToParameters, subit
         goBack: goBack,
         navigateToList: navigateToList
     }))
+
     useEffect(() => {
         if (providerData.data.length === 0 && navigateToFile)
             navigateToFile()
+        //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
     return (
         <ImportData.Provider value={providerData}>

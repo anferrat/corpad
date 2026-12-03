@@ -30,7 +30,7 @@ export const ExportedFilesList = ({ navigateToSpreadsheet }) => {
                 openInHandler={openInHandler}
                 navigateToSpreadsheet={navigateToSpreadsheet} />
         )
-    }, [loading])
+    }, [deleteAll, deleteFile, navigateToSpreadsheet, openInHandler, removeFileFromList, saveToDownloads, shareFileHandler])
 
     const keyExtractor = React.useCallback(item => item.path, [])
 
@@ -47,7 +47,7 @@ export const ExportedFilesList = ({ navigateToSpreadsheet }) => {
                     keyExtractor={keyExtractor} />
             </LoadingView>
             <BottomButton
-                 title={translateSettings('deleteAll')}
+                title={translateSettings('deleteAll')}
                 disabled={deleteButtonDisabled}
                 status='danger'
                 icon={'trash'}

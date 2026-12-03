@@ -14,23 +14,31 @@ import { translateImport } from '../../../localization'
 
 
 const AddMapComponent = (props) => {
+    const {
+        fieldValues: sourceFieldValues,
+        attributeMap,
+        itemList,
+        property,
+        fieldIndex,
+        addAttribute: onAddAttribute
+    } = props
     const [selectedIndex, setSelectedIndex] = useState(null)
 
     //selectedMap contains IndexPath just for the test, it doesn't seem to improve perfomance
     const [selectedMap, setSelectedMap] = useState([])
     const [valid, setValid] = useState([true, true])
-    const fieldValues = React.useMemo(() => getFieldIndexes(props.fieldValues, props.attributeMap), [props.fieldValues, props.attributeMap])
+    const fieldValues = React.useMemo(() => getFieldIndexes(sourceFieldValues, attributeMap), [sourceFieldValues, attributeMap])
     const fieldValuesDisplay = React.useMemo(() => fieldValues.map(v => v.item === "" ? { ...v, item: translateImport('parameters.empty') } : v), [fieldValues])
-    const propertyList = React.useMemo(() => getPropertyIndexes(props.itemList, props.attributeMap), [props.itemList, props.attributeMap])
+    const propertyList = React.useMemo(() => getPropertyIndexes(itemList, attributeMap), [itemList, attributeMap])
     const accessoryList = React.useMemo(() => {
-        if (fieldProperties[props.property].accessoryList)
-            return propertyList.map(p => fieldProperties[props.property].accessoryList[p.index])
+        if (fieldProperties[property].accessoryList)
+            return propertyList.map(p => fieldProperties[property].accessoryList[p.index])
         else return null
-    }, [propertyList])
+    }, [propertyList, property])
 
     const fieldValuesEmpty = fieldValues.length === 0
     const propertyListEmpty = propertyList.length === 0
-    const fieldIndexNull = props.fieldIndex === null
+    const fieldIndexNull = fieldIndex === null
     const addAttribute = React.useCallback((selectedIndexInner, selectedMapInner) => {
         if (propertyList.length === 0)
             errorHandler(511)
@@ -40,11 +48,15 @@ const AddMapComponent = (props) => {
                 setValid([selectedIndexInner !== null, selectedMapInner.length !== 0])
             }
             else {
-                props.addAttribute(propertyList[selectedIndexInner]?.index, selectedMapInner.map(i => fieldValues[i].index), selectedMapInner.map(i => fieldValues[i].item))
+                onAddAttribute(propertyList[selectedIndexInner]?.index, selectedMapInner.map(i => fieldValues[i].index), selectedMapInner.map(i => fieldValues[i].item))
                 setSelectedMap([])
                 setSelectedIndex(null)
             }
-    }, [propertyList, fieldValues])
+    }, [propertyList, fieldValues, onAddAttribute])
+
+    const handleAddAttribute = React.useCallback(() => {
+        addAttribute(selectedIndex, selectedMap)
+    }, [addAttribute, selectedIndex, selectedMap])
 
     const setSelectedIndexhandler = React.useCallback((index) => {
         setSelectedIndex(index)
@@ -57,13 +69,10 @@ const AddMapComponent = (props) => {
     }, [])
 
     useEffect(() => {
-        if (selectedMap.length !== 0)
-            setSelectedMap([])
-        if (selectedIndex !== null)
-            setSelectedIndex(null)
-        if (!valid[0] || !valid[1])
-            setValid([true, true])
-    }, [props.attributeMap])
+        setSelectedMap([])
+        setSelectedIndex(null)
+        setValid([true, true])
+    }, [attributeMap])
 
     return (
         <View style={styles.mainView}>
@@ -73,7 +82,7 @@ const AddMapComponent = (props) => {
                     disabled={fieldValuesEmpty || propertyListEmpty}
                     label={translateImport('parameters.propertyValue')}
                     placeholderOption={true}
-                    placeholder={fieldProperties[props.property].placeholder}
+                    placeholder={fieldProperties[property].placeholder}
                     accessoryList={accessoryList}
                     onSelect={setSelectedIndexhandler}
                     style={styles.select}
@@ -96,7 +105,7 @@ const AddMapComponent = (props) => {
                         color={fieldValuesEmpty || propertyListEmpty ? basic : primary}
                         disabled={fieldValuesEmpty || propertyListEmpty}
                         iconName={'arrow-circle-right'}
-                        onPress={addAttribute.bind(this, selectedIndex, selectedMap)} />
+                        onPress={handleAddAttribute} />
                 </View>
             </View>
             <MapperStatusHint

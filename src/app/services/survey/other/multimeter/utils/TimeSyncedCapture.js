@@ -19,7 +19,7 @@ export class TimeSyncedCapture {
 
     _getTransitionIndex(cycles) {
         let transitionIndex = null
-        for (i = 0; i < cycles.length; i++) {
+        for (let i = 0; i < cycles.length; i++) {
             if (i === cycles.length - 1) {
                 if (cycles[i] !== cycles[0])
                     transitionIndex = i

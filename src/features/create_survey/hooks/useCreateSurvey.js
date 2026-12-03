@@ -65,7 +65,7 @@ const useCreateSurvey = (withImport, navigateToImport) => {
             dispatch(setSessionModalVisible(true))
     }, [dispatch, isSigned])
 
-    const toggleTemplateSetting = useCallback((index) => setIsBlank(!Boolean(index)), [])
+    const toggleTemplateSetting = useCallback((index) => setIsBlank(!index), [])
 
     const toggleView = () => setVisible(state => !state)
 
@@ -80,7 +80,7 @@ const useCreateSurvey = (withImport, navigateToImport) => {
                 if (componentMounted.current)
                     setCreating(true)
                 const nameInner3 = value === null ? 'New survey' : value
-                dispatch(updateLoader(translateCreateSurvey('creatingSurvey'), translateCreateSurvey('nameLabel', {name: nameInner3})))
+                dispatch(updateLoader(translateCreateSurvey('creatingSurvey'), translateCreateSurvey('nameLabel', { name: nameInner3 })))
                 const path = surveyList[selectedSurveyIndex] ? surveyList[selectedSurveyIndex].path : null
                 await createSurvey(
                     { isBlank, isCloud, path, name: nameInner3, includeAssets: includeAssets && isPro },

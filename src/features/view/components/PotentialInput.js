@@ -25,11 +25,11 @@ const PotentialInput = ({
 
     const onEndEditing = React.useCallback(() => {
         validatePotential(value, unit, subitemIndex, potentialId, potentialIndex, isAc)
-    }, [potentialId, subitemIndex, potentialIndex, value, unit])
+    }, [potentialId, subitemIndex, potentialIndex, value, unit, isAc, validatePotential])
 
     const onChangeText = React.useCallback((text) => {
         updatePotentialValue(text, subitemIndex, potentialIndex)
-    }, [subitemIndex, potentialIndex])
+    }, [subitemIndex, potentialIndex, updatePotentialValue])
 
     const multimeterAvailable = ~availableMeasurementTypes.indexOf(isAc ? MeasurementPropertyTypes.POTENTIAL_AC : MeasurementPropertyTypes.POTENTIAL)
 

@@ -50,7 +50,7 @@ const usePipelineMatching = ({ link, goBack, navigateToItem, navigateToSurvey })
         return () => {
             componentMounted.current = false
         }
-    }, [goBack])
+    }, [goBack, link])
 
     const onSelect = useCallback((sourceIndex, targetIndex) => {
         setAssignedIndexes(state => Object.assign([], state, {
@@ -75,7 +75,7 @@ const usePipelineMatching = ({ link, goBack, navigateToItem, navigateToSurvey })
             })
         dispatch(hideLoader())
         setIsCreating(false)
-    }, [sourcePipelines, pipelineItemList, assignedIndexes, dispatch, goBack])
+    }, [sourcePipelines, pipelineItemList, assignedIndexes, dispatch, goBack, link, navigateToItem, navigateToSurvey])
 
 
 

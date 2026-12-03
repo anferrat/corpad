@@ -37,7 +37,6 @@ const styles = StyleSheet.create({
     controlBar: {
         top: 24,
         flexDirection: 'row',
-        justifyContent: 'space-between',
         pointerEvents: 'box-none',
         justifyContent: 'center',
         flex: 1,

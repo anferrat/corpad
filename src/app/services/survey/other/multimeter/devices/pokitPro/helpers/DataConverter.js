@@ -2,6 +2,7 @@ import { CurrentUnits, MultimeterButtonEvents, MultimeterCaptureRate, Multimeter
 import { Reading } from "../../../../../../../entities/survey/multimeter/Reading"
 import { ReadingSet } from "../../../../../../../entities/survey/multimeter/ReadingSet"
 import { Error, errors } from "../../../../../../../utils/Error"
+import { Buffer } from "buffer"
 
 export class DataConverter {
     constructor(constants) {
@@ -191,7 +192,7 @@ export class DataConverter {
         const buf = Buffer.from(bytes)
         const length = Math.floor(buf.length / 2)
         const readings = []
-        for (i = 0; i < length; i++) {
+        for (let i = 0; i < length; i++) {
             const value = buf.readInt16LE(i * 2)
             readings.push(value * scalingFactor)
         }

@@ -52,8 +52,8 @@ export class PipelineRepository extends SQLiteRepository {
     }
 
     async create(pipeline) {
+        const { id, uid, name, timeCreated, timeModified, comment, nps, material, coating, licenseNumber, product, tpCount } = pipeline
         try {
-            const { id, uid, name, timeCreated, timeModified, comment, nps, material, coating, licenseNumber, product, tpCount } = pipeline
             const result = await super.runSingleQueryTransaction(
                 `INSERT INTO ${this.tableName} (id, uid, timeCreated, name, timeModified, nps, material, coating, licenseNumber, product, comment) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
                 [id, uid, timeCreated, name, timeModified, nps, material, Number(coating), licenseNumber, product, comment])
@@ -72,7 +72,7 @@ export class PipelineRepository extends SQLiteRepository {
             return
         }
         catch (err) {
-            throw new Error(errors.DATABASE, `Unable to create pipeline with name ${name}.`, err)
+            throw new Error(errors.DATABASE, `Unable to create pipelines.`, err)
         }
 
     }
@@ -89,8 +89,8 @@ export class PipelineRepository extends SQLiteRepository {
     }
 
     async update(pipeline) {
+        const { id, name, timeModified, comment, nps, material, coating, licenseNumber, product } = pipeline
         try {
-            const { id, name, timeModified, comment, nps, material, coating, licenseNumber, product } = pipeline
             const result = await super.runSingleQueryTransaction(
                 `UPDATE pipelines SET name=?, nps=?, material=?, coating=?, licenseNumber=?, timeModified=?, product=?, comment=? WHERE id=?`,
                 [name, nps, material, coating, licenseNumber, timeModified, product, comment, id])

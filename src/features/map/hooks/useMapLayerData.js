@@ -36,7 +36,7 @@ const useMapLayerData = () => {
                     dispatch(loadMapLayers([]))
                 },
                 (layersInner) => dispatch(loadMapLayers(layersInner, !isPro)))
-    }, [isFocused, loading, dispatch])
+    }, [isFocused, loading, dispatch, isPro])
 
     useEffect(() => {
         return () => {

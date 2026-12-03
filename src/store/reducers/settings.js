@@ -47,7 +47,6 @@ const initialState = {
         firstCycle: null,
         onTime: null,
         offTime: null,
-        firstCycle: null,
         onSetup: null,
         offDelay: null,
         captureRate: null,

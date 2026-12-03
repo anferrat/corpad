@@ -24,11 +24,11 @@ const StatusIcon = ({ updateStatus, status }) => {
     const resetStatus = React.useCallback(() => {
         updateStatus(ItemStatuses.UNKNOWN)
         hapticMedium()
-    }, [])
+    }, [updateStatus])
 
     return (
-        <View 
-        style={styles.outerView}>
+        <View
+            style={styles.outerView}>
             <Pressable
                 style={{ ...styles.button, backgroundColor: StatusColors[displayedStatus] }}
                 onLongPress={resetStatus}

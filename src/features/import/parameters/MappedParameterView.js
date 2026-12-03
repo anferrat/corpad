@@ -27,7 +27,7 @@ const SelectFieldParamaters = (props) => {
     const [defaultValue, setDefaultValue] = useState(props.value.defaultValue)
     const [importType, setImportType] = useState(props.value.importType)
     const [attributeMap, setAttributeMap] = useState(props.value.attributeMap)
-    const fieldValues = React.useMemo(() => getFieldValues(props.data, fieldIndex, props.fields), [fieldIndex])
+    const fieldValues = React.useMemo(() => getFieldValues(props.data, fieldIndex, props.fields), [fieldIndex, props.data, props.fields])
 
     const itemList = React.useMemo(() => props.value.itemList.map(item => ({ item: props.value.itemListLabels[item], index: item })), [props.value.itemList, props.value.itemListLabels])
 

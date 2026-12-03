@@ -48,12 +48,12 @@ const ExportedFileListItem = ({ deleteFile, removeFileFromList, saveToDownloads,
                 useNativeDriver: false
             }).start(() => removeFileFromList(path))
         }
-    }, [path, name, hideModal])
+    }, [path, name, hideModal, deleteFile, removeFileFromList])
 
     const handleSaveToDownloads = React.useCallback(async () => {
         await saveToDownloads(path)
         hideModal()
-    }, [path, hideModal])
+    }, [path, hideModal, saveToDownloads])
 
     const handleShareFile = React.useCallback(async () => {
         await shareFileHandler(path, type)
@@ -63,7 +63,7 @@ const ExportedFileListItem = ({ deleteFile, removeFileFromList, saveToDownloads,
     const handleOpenIn = React.useCallback(async () => {
         await openInHandler(path, type)
         hideModal()
-    }, [path, type, hideModal])
+    }, [path, type, hideModal, openInHandler])
 
     const handlePreview = React.useCallback(() => {
         if (type === 'text/csv')
@@ -109,25 +109,25 @@ const ExportedFileListItem = ({ deleteFile, removeFileFromList, saveToDownloads,
                         visible={visible}>
                         {isCsv ?
                             <FileListItemMenuItem
-                                 title={translateSettings('preview')}
+                                title={translateSettings('preview')}
                                 icon={'eye-outline'}
                                 onPress={handlePreview} /> : null}
                         <FileListItemMenuItem
-                             title={translateSettings('share')}
+                            title={translateSettings('share')}
                             icon={isAndroid ? 'share-outline' : 'share-ios'}
                             pack={isAndroid ? null : 'cp'}
                             onPress={handleShareFile} />
                         {isAndroid ? <FileListItemMenuItem
-                             title={translateSettings('openIn')}
+                            title={translateSettings('openIn')}
                             icon={'external-link-outline'}
                             onPress={handleOpenIn} /> : null}
                         {isAndroid ? <FileListItemMenuItem
-                             title={translateSettings('saveToDownloads')}
+                            title={translateSettings('saveToDownloads')}
                             icon={'download-outline'}
                             onPress={handleSaveToDownloads} /> : null}
                         <FileListItemMenuItem
                             status='danger'
-                             title={translateSettings('delete')}
+                            title={translateSettings('delete')}
                             icon={'trash-outline'}
                             onPress={handleDelete} />
                     </FileListItemMenu>

@@ -7,31 +7,33 @@ import SelectDataField from './SelectDataField'
 import { translateCalculator } from '../../../localization'
 
 const CurrentTwoWire = (props) => {
+    const { setData: updateData, setValid: updateValidity } = props
+
     //Get data from thickness table where 
     const scheduleList = useMemo(() => props.data.npsIndex === null ? [] : pipeSchedules.filter((_, i) => thicknessTable[props.data.npsIndex][i] !== null), [props.data.npsIndex])
     const setValue = React.useCallback((property, value) => {
-        props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
-    }, [props.setData])
+        updateData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
+    }, [updateData])
 
     const setValid = React.useCallback((property, value) => {
         const validation = fieldValidation(value, property, true)
-        props.setValid(old => ({ ...old, [property]: validation.valid }))
+        updateValidity(old => ({ ...old, [property]: validation.valid }))
         if (validation.valid)
             setValue(property, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
 
     const selectAction = React.useCallback((property, value) => {
         setValue(property, value)
-        props.setValid(old => ({ ...old, [property]: value !== null }))
-    }, [props.setValid, setValue])
+        updateValidity(old => ({ ...old, [property]: value !== null }))
+    }, [updateValidity, setValue])
 
     useEffect(() => {
         if (scheduleList.length > 0) {
             const stdIndex = scheduleList.findIndex(sch => sch === 'STD')
             setValue('scheduleIndex', stdIndex)
-            props.setValid(old => ({ ...old, scheduleIndex: true }))
+            updateValidity(old => ({ ...old, scheduleIndex: true }))
         }
-    }, [scheduleList])
+    }, [scheduleList, setValue, updateValidity])
 
     return (
         <>

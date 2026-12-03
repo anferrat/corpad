@@ -40,7 +40,7 @@ export class PotentialTypeRepository extends SQLiteRepository {
                 return // throw `Test point doesn't exist` // No Error if item not found seems logical
         }
         catch (er) {
-            new Error(errors.DATABASE, `Unable to delete potential type with id ${id}`, er)
+            throw new Error(errors.DATABASE, `Unable to delete potential type with id ${id}`, er)
         }
     }
 }

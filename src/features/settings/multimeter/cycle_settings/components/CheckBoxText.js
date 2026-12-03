@@ -11,8 +11,7 @@ const CheckBoxText = ({ children, onPress, checked }) => {
             style={styles.checkbox}>
             <CheckBox
                 checked={checked}
-                onChange={onPress}>
-            </CheckBox>
+                onChange={onPress} />
             <Text
                 category='p1'
                 style={styles.text}>

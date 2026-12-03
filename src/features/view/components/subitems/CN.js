@@ -42,7 +42,7 @@ const CN = ({
 
     const onChangeCurrent = React.useCallback((value) => updatePropertyValue(value, subitemIndex, 'current'), [updatePropertyValue, subitemIndex])
 
-    const onEndEditingCurrent = React.useCallback(() => validateCouponCurrent(subitemIndex, data), [subitemIndex, current, area])
+    const onEndEditingCurrent = React.useCallback(() => validateCouponCurrent(subitemIndex, data), [subitemIndex, validateCouponCurrent, data])
 
     const pipeSubitem = idMap[pipelineCardId] ?? {}
 

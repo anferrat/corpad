@@ -28,7 +28,7 @@ const useImportFile = () => {
         dispatch(resetImportItem())
     }, [dispatch])
 
-    useEffect(() => () => resetFile(), [])
+    useEffect(() => () => resetFile(), [resetFile])
 
     return {
         loading,

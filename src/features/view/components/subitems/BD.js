@@ -17,7 +17,7 @@ const BD = ({ data, updatePropertyValue, validateCurrent, subitemIndex, idMap, o
 
     const onEndEditing = React.useCallback(() => {
         validateCurrent(subitemIndex, data)
-    }, [subitemIndex, current, validateCurrent])
+    }, [subitemIndex, data, validateCurrent])
 
     return (
         <>
@@ -39,7 +39,7 @@ const BD = ({ data, updatePropertyValue, validateCurrent, subitemIndex, idMap, o
                 keyboardType='numeric'
                 value={current}
                 valid={valid.current}
-                 title={translateView('current')}
+                title={translateView('current')}
                 onEndEditing={onEndEditing}
                 onChangeText={onChangeCurrent}
                 property='current'

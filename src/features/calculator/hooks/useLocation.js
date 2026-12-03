@@ -27,7 +27,7 @@ export const useLocation = (hideModal) => {
             if (removeWatch)
                 removeWatch()
         }
-    }, [])
+    }, [hideModal])
 
     return location
 }

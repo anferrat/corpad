@@ -20,30 +20,41 @@ const getSelectIndex = (selectedIndex, itemList, placeholderOption) => checkSele
 const getSelectValue = (selectedIndex, itemList) => checkSelectedIndex(selectedIndex, itemList.length) ? ((itemList[selectedIndex]?.item ?? itemList[selectedIndex]) ?? '') : ''
 
 const SelectField = (props) => {
+    const {
+        itemList,
+        accessoryList,
+        accessory,
+        onSelect: onSelectProp,
+        placeholderOption,
+        selectedIndex,
+        valid,
+        placeholder
+    } = props
+
     const selectList = React.useMemo(() => {
         return (
-            props.itemList.map((item, i) => <SelectItem
+            itemList.map((item, i) => <SelectItem
                 key={`${item?.item ?? item}-SelectItem`}
                 title={item?.item ?? item}
-                accessoryLeft={displayAccessory(props.accessory, props.accessoryList, i)} />)
+                accessoryLeft={displayAccessory(accessory, accessoryList, i)} />)
         )
-    }, [props.itemList, props.accessoryList, props.accessory])
+    }, [itemList, accessoryList, accessory])
 
 
     const onSelect = React.useCallback((index) => {
-        const res = props.placeholderOption ? index.row - 1 : index.row
-        props.onSelect(res < 0 ? null : res)
-    }, [props.onSelect, props.placeholderOption])
+        const res = placeholderOption ? index.row - 1 : index.row
+        onSelectProp(res < 0 ? null : res)
+    }, [onSelectProp, placeholderOption])
 
     return (
         <Select
-            accessoryLeft={props.selectedIndex !== null ? displayAccessory(props.accessory, props.accessoryList, props.selectedIndex) : null}
+            accessoryLeft={selectedIndex !== null ? displayAccessory(accessory, accessoryList, selectedIndex) : null}
             {...props}
-            value={getSelectValue(props.selectedIndex, props.itemList, props.placeholderOption)}
-            selectedIndex={getSelectIndex(props.selectedIndex, props.itemList, props.placeholderOption)}
-            status={props.valid !== false ? 'basic' : 'danger'}
+            value={getSelectValue(selectedIndex, itemList)}
+            selectedIndex={getSelectIndex(selectedIndex, itemList, placeholderOption)}
+            status={valid !== false ? 'basic' : 'danger'}
             onSelect={onSelect}>
-            {props.placeholderOption ? <SelectItem title={placeholderRender.bind(this, props.placeholder)} /> : null}
+            {placeholderOption ? <SelectItem title={placeholderRender.bind(this, placeholder)} /> : null}
             {selectList}
         </Select>
     )

@@ -12,17 +12,26 @@ const { Navigator, Screen } = createBottomTabNavigator()
 const TabNavigator = () => {
     const insets = useSafeAreaInsets()
     const { openCreateMenu } = useBottomSheetNavigation()
+    
+    const tabBar = props => (
+        <SurveyBottomTabs
+            {...props}
+            openCreateMenu={openCreateMenu} />
+    )
+    const header = ({ route, navigation, options }) =>
+        <TopBar
+            screen={route.name}
+            params={route.params}
+            navigation={navigation}
+            topInset={options.headerStatusBarHeight} />
+
     return (
         <Navigator
-            tabBar={props => (
-                <SurveyBottomTabs
-                    {...props}
-                    openCreateMenu={openCreateMenu} />
-            )}
+            tabBar={tabBar}
             screenOptions={{
                 //insets has to be passed to header from the top, to avoid glitching when swicthing between screens
                 headerStatusBarHeight: insets.top,
-                header: ({ route, navigation, options }) => <TopBar screen={route.name} params={route.params} navigation={navigation} topInset={options.headerStatusBarHeight} />,
+                header: header,
             }}>
             <Screen name='TestPoints' component={List} initialParams={{ itemType: 'TEST_POINT' }} />
             <Screen name='Pipelines' component={List} initialParams={{ itemType: 'PIPELINE' }} />

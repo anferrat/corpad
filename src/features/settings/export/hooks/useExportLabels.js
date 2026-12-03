@@ -80,10 +80,10 @@ const useExportLabels = (navigateToExportItem) => {
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [pipelineIdList, potentialTypeIdList, referenceCellId, showPotentials])
 
     const exportToSpreadsheet = useCallback(async () => {
-        dispatch(updateLoader(translateSettings('exporting'), translateSettings('creatingFile', {type: exportType})))
+        dispatch(updateLoader(translateSettings('exporting'), translateSettings('creatingFile', { type: exportType })))
         const { response, status } = await exportSurveyToSpreadsheet({ itemType, sorting, itemProperties, exportPotentials, referenceCellId, potentialTypeIdList, selectedSubitemTypes, pipelineIdList, groupPotentialsByPipeline, subitemProperties, includeAssets: includeAssets && assetOptionAvailable, includeMapLayers: mapLayerOptionAvailable && includeMapLayers, exportType })
         if (status === 200) {
             navigateToExportItem()
@@ -95,7 +95,7 @@ const useExportLabels = (navigateToExportItem) => {
             errorHandler(status)
             dispatch(hideLoader())
         }
-    }, [dispatch, navigateToExportItem, itemType, sorting, itemProperties, exportPotentials, referenceCellId, potentialTypeIdList, selectedSubitemTypes, pipelineIdList, groupPotentialsByPipeline, subitemProperties, mapLayerOptionAvailable, includeMapLayers, includeAssets, assetOptionAvailable, exportType])
+    }, [dispatch, navigateToExportItem, itemType, sorting, itemProperties, exportPotentials, referenceCellId, potentialTypeIdList, selectedSubitemTypes, pipelineIdList, groupPotentialsByPipeline, subitemProperties, mapLayerOptionAvailable, includeMapLayers, includeAssets, assetOptionAvailable, exportType, fileMimeType])
 
     return {
         exportToSpreadsheet,

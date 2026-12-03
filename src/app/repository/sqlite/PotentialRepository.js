@@ -43,15 +43,15 @@ export class PotentialRepository extends SQLiteRepository {
     }
 
     async create(potential) {
+        const { id, uid, referenceCellId, isPortableReference, potentialType, subitemId, value, prevValue } = potential
         try {
-            const { id, uid, referenceCellId, isPortableReference, potentialType, subitemId, value, prevValue } = potential
             const refField = isPortableReference ? 'portableReferenceId' : 'permanentReferenceid'
             const result = await super.runSingleQueryTransaction(`INSERT INTO ${this.tableName} (id, uid, cardId, type, ${refField}, value, oldValue) VALUES (?,?,?,?,?,?,?)`,
                 [id, uid, subitemId, potentialType, referenceCellId, value, prevValue])
             return new Potential(result.insertId, uid, subitemId, value, potentialType, referenceCellId, isPortableReference, prevValue)
         }
         catch (er) {
-            throw new Error(errors.DATABASE, `Unable to create potential with ${isPortableReference ? '' : 'non-'}portable referenceCellId ${referenceCellId}, potentialType with id ${potentialTypeId} for subitem with id ${subitemId} and value ${value}`, er)
+            throw new Error(errors.DATABASE, `Unable to create potential with ${isPortableReference ? '' : 'non-'}portable referenceCellId ${referenceCellId}, potentialType for subitem with id ${subitemId} and value ${value}`, er)
         }
     }
 
@@ -72,7 +72,7 @@ export class PotentialRepository extends SQLiteRepository {
 
     async updateList(potentials, subitemId) {
         try {
-            const [,, onSelect] = await super.runMultiQueryTransaction(tx => [
+            const [, , onSelect] = await super.runMultiQueryTransaction(tx => [
                 this.runQuery(tx, `DELETE FROM potentials WHERE cardId = ? `, [subitemId]),
                 potentials.length > 0 ? this.runQuery(tx,
                     `INSERT INTO potentials (id, uid, cardId, type, portableReferenceId, permanentReferenceid, value, oldValue) 
@@ -102,7 +102,7 @@ export class PotentialRepository extends SQLiteRepository {
                 return // throw `Test point doesn't exist` // No Error if item not found seems logical
         }
         catch (er) {
-            new Error(errors.DATABASE, `Unable to delete potential with id ${id}`, er)
+            throw new Error(errors.DATABASE, `Unable to delete potential with id ${id}`, er)
         }
     }
 }

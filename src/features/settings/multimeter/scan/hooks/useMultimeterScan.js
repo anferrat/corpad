@@ -109,7 +109,7 @@ const useMultimeterScan = ({ initialBleState }) => {
         }
     }, [scanning, isBluetoothOn, connecting, hideModal])
 
-    const onShowModal = useCallback(() => isPro ? showModal() : onPaywallShow(), [isPro, showModal])
+    const onShowModal = useCallback(() => isPro ? showModal() : onPaywallShow(), [isPro, showModal, onPaywallShow])
 
     return {
         visible,

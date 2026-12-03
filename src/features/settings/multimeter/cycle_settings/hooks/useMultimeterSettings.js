@@ -11,7 +11,6 @@ import { MultimeterSyncModes } from '../../../../../constants/global'
 const useMultimeterSettings = () => {
     const [onTime, setOnTime] = useState({ value: null, valid: true })
     const [offTime, setOffTime] = useState({ value: null, valid: true })
-    const [delay, setDelay] = useState({ value: null, valid: true })
     const [onSetup, setOnSetup] = useState({ value: null, valid: true })
     const [offDelay, setOffDelay] = useState({ value: null, valid: true })
     const [onOffCaptureActive, setOnOffCaptureActive] = useState(false)
@@ -37,7 +36,6 @@ const useMultimeterSettings = () => {
                 if (componentMounted.current) {
                     setOnTime({ value: onTimeInner, valid: true })
                     setOffTime({ value: offTimeInner, valid: true })
-                    setDelay({ value: delay, valid: true })
                     setFirstCycle(firstCycleInner)
                     setSyncMode(syncModeInner)
                     setOnOffCaptureActive(onOffCaptureActiveInner)
@@ -82,7 +80,7 @@ const useMultimeterSettings = () => {
         setOffDelay({ value: settings.offDelay, valid: settings.valid.offDelay })
         setErrorCodes(settings.errorCodes)
         settings.errorCodes.length > 0 ? scrollToTop() : null
-    }, [])
+    }, [scrollToTop])
 
     const validateEntry = useCallback(() => {
         validate(onTime.value, offTime.value, onSetup.value, offDelay.value, isTimeSync, onOffCaptureActive)
@@ -91,7 +89,7 @@ const useMultimeterSettings = () => {
     const setStandardCycleTime = useCallback((on, off) => {
         validate(on, off, onSetup.value, offDelay.value, isTimeSync, onOffCaptureActive)
         hapticKeyboardPress()
-    }, [onSetup, offDelay, isTimeSync, onOffCaptureActive])
+    }, [onSetup, offDelay, isTimeSync, onOffCaptureActive, validate])
 
     const onFirstCycleChange = useCallback((value) => {
         setFirstCycle(value)
@@ -151,13 +149,12 @@ const useMultimeterSettings = () => {
         else {
             validate(onTime.value, offTime.value, onSetup.value, offDelay.value, isTimeSync, onOffCaptureActive)
         }
-    }, [onTime, offTime, syncMode, firstCycle, scrollToTop, onOffCaptureActive, firstCycle, captureRate, timeSyncMode, dispatch, navigation])
+    }, [onTime, offTime, syncMode, onOffCaptureActive, firstCycle, captureRate, timeSyncMode, dispatch, navigation, isTimeSync, offDelay.valid, offDelay.value, onSetup.valid, onSetup.value, validate])
 
     return {
         isLoading,
         onTime,
         offTime,
-        delay,
         syncMode,
         firstCycle,
         onSetup,

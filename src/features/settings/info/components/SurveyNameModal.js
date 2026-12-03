@@ -19,7 +19,7 @@ const SurveyNameModal = ({ inputText, onChangeNameInput, inputRef, showModal, up
         return () => {
             clearTimeout(watch)
         }
-    }, [visible])
+    }, [visible, inputRef])
 
     return (
         <>
@@ -37,10 +37,10 @@ const SurveyNameModal = ({ inputText, onChangeNameInput, inputRef, showModal, up
                     style={styles.inputView}>
                     <Input
                         ref={inputRef}
-                         label={translateSettings('surveyName')}
+                        label={translateSettings('surveyName')}
                         maxLength={25}
                         valid={true}
-                         placeholder={translateSettings('newSurvey')}
+                        placeholder={translateSettings('newSurvey')}
                         style={styles.input}
                         value={inputText}
                         onChangeText={onChangeNameInput} />
@@ -48,7 +48,7 @@ const SurveyNameModal = ({ inputText, onChangeNameInput, inputRef, showModal, up
                         accessoryLeft={saveIcon}
                         style={styles.button}
                         onPress={updateHandler}>
-                         {translateSettings('save')}
+                        {translateSettings('save')}
                     </Button>
                 </ScrollView>
             </Modal>

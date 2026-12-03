@@ -69,7 +69,7 @@ export class TestPointRepository extends SQLiteRepository {
                 throw new Error(errors.DATABASE, `Unable to create test point with name ${name}, latitude ${latitude} and longitude ${longitude}.`, err)
             }
         }
-        else throw new Error(errors.GENERAL, `Unable to create test point without required minimum parameters. Name: ${name}, uid: ${uid}, currentTime: ${currentTime}`)
+        else throw new Error(errors.GENERAL, `Unable to create test point without required minimum parameters. Name: ${name}, uid: ${uid}, timeCreated: ${timeCreated}`)
     }
 
     async delete(id) {
@@ -237,7 +237,7 @@ export class TestPointRepository extends SQLiteRepository {
             return this.responseProcessor.generateDisplayCardList(result, idList, ItemTypes.TEST_POINT)
         }
         catch (err) {
-            throw new Error(errors.DATABASE, `Unable to get potential list for test points with permTypes ${permTypes[0], permTypes[1]}`, err)
+            throw new Error(errors.DATABASE, `Unable to get potential list for test points with permTypes ${permTypes[0]} ${permTypes[1]}`, err)
         }
     }
 

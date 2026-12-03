@@ -41,6 +41,6 @@ export const getFieldValues = (data, fieldIndex, fields) => {
 }
 
 export const parseIndex = (value) => {
-    const r = parseInt(value)
+    const r = parseInt(value, 10)
     return isNaN(r) || r <= 0 ? null : r
 }

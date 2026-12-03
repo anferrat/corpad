@@ -14,25 +14,26 @@ export const referenceCellCodes = ['CSE', 'SCE', 'SSC', 'SSC', 'SSC', 'SSC', 'SS
 export const referenceCellValues = [0.316, 0.244, 0.266, 0.199, 0.205, 0.210, 0.235, 0.250, -0.8, 0]
 
 const ReferenceConverter = (props) => {
+    const { setData: updateData, setValid: updateValidity } = props
 
     //const referenceCellTemperatureCoefficients = [0.9, -0.76, -0.33, -0.7, -0.7, -0.67, -0.5, -0.48, +0.871] need to find good data source
     const refCellList = referenceCellElectrodes.map((rc, i) => `${rc} - ${translateCalculator(`referenceCells.${referenceCellNameKeys[i]}`)}`)
 
     const setValue = React.useCallback((property, value) => {
-        props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
-    }, [props.setData])
+        updateData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
+    }, [updateData])
 
     const setValid = React.useCallback((property, value) => {
         const validation = fieldValidation(value, property, true)
-        props.setValid(old => ({ ...old, [property]: validation.valid }))
+        updateValidity(old => ({ ...old, [property]: validation.valid }))
         if (validation.valid)
             setValue(property, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
 
     const selectAction = React.useCallback((property, value) => {
         setValue(property, value)
-        props.setValid(old => ({ ...old, [property]: value !== null }))
-    }, [props.setValid, setValue])
+        updateValidity(old => ({ ...old, [property]: value !== null }))
+    }, [updateValidity, setValue])
 
     const potentialUnit = React.useMemo(() => (
         {

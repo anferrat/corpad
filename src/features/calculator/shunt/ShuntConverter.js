@@ -8,16 +8,18 @@ import ButtonDataSelector from './ButtonDataSelector'
 import { translateCalculator } from '../../../localization'
 
 const ShuntConverter = (props) => {
+    const { setData: updateData, setValid: updateValidity } = props
+
     const setValue = React.useCallback((property, value) => {
-        props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
-    }, [props.setData])
+        updateData(old => ({ ...old, calculator: { ...old.calculator, given: { ...old.calculator.given, [property]: value } } }))
+    }, [updateData])
 
     const setValid = React.useCallback((property, value) => {
         const validation = fieldValidation(value, property, true)
-        props.setValid(old => ({ ...old, [property]: validation.valid }))
+        updateValidity(old => ({ ...old, [property]: validation.valid }))
         if (validation.valid)
             setValue(property, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
 
     return (
         <>

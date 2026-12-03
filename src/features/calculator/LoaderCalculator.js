@@ -39,6 +39,8 @@ const LoaderCalculator = (props) => {
 
     const [coordValid, setCoordValid] = useState({ latitude: true, longitude: true })
 
+    const { navigateToMap } = props
+
     const setIsMetric = React.useCallback((useImperial) => {
         setData(old => ({ ...old, calculator: { ...old.calculator, isMetric: !useImperial } }))
     }, [])
@@ -53,7 +55,7 @@ const LoaderCalculator = (props) => {
             calculator: dataInner
         }))
         setValid(initialValidObject[props.calculatorType])
-    }, [setData])
+    }, [setData, props.calculatorType])
 
     useEffect(() => {
         componentMounted.current = true
@@ -75,7 +77,7 @@ const LoaderCalculator = (props) => {
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [loadCalculatorFromDataBase, props.calculatorId])
 
     const calculateResult = React.useCallback(() => {
         const validate = validateAll(data.calculator.given, props.calculatorType)
@@ -103,7 +105,7 @@ const LoaderCalculator = (props) => {
             errorHandler(505)
             setValid(validate.valid)
         }
-    }, [setValid, valid, props.calculatorType, setData, data.calculator.isMetric, data.calculator.given, data.calculator.latitude, data.calculator.longitude, coordValid])
+    }, [setValid, props.calculatorType, setData, data.calculator.isMetric, data.calculator.given, data.calculator.latitude, data.calculator.longitude, coordValid])
 
     const resetCalculator = React.useCallback(() => {
         setData({
@@ -137,7 +139,7 @@ const LoaderCalculator = (props) => {
         else {
             errorHandler(status)
         }
-    }, [dispatch])
+    }, [dispatch, props.calculatorType])
 
     const saveCalculatorToDataBase = React.useCallback(async () => {
         const { response, status } = await saveCalculator({ data: data.calculator, calculatorType: props.calculatorType, latitude: data.calculator.latitude, longitude: data.calculator.longitude, name: data.calculator.name, timeCreated: data.timeCreated })
@@ -153,7 +155,7 @@ const LoaderCalculator = (props) => {
             errorHandler(status)
             return status
         }
-    }, [setData, data.calculator, data.timeCreated, data.calculator.longitude, data.calculator.latitude])
+    }, [setData, data.calculator, data.timeCreated, props.calculatorType])
 
 
 
@@ -182,7 +184,7 @@ const LoaderCalculator = (props) => {
     }, [props.calculatorType])
 
     const showCalculatorOnMap = useCallback(() => {
-        props.navigateToMap()
+        navigateToMap()
         EventRegister.emit('SHOW_CALCULATOR_ON_MAP',
             {
                 calculatorId: data.calculatorId,
@@ -191,7 +193,7 @@ const LoaderCalculator = (props) => {
                 longitude: data.calculator.longitude,
                 name: data.calculator.name
             })
-    }, [data.calculatorId, data.calculator.latitude, data.calculator.longitude, data.calculator.name])
+    }, [data.calculatorId, data.calculator.latitude, data.calculator.longitude, data.calculator.name, navigateToMap, props.calculatorType])
 
     return <>
         <LoadingView loading={isLoading}>

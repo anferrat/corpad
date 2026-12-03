@@ -7,23 +7,24 @@ import fieldValidation from '../../../helpers/validation'
 import { translateCalculator } from '../../../localization'
 
 const WennerCalculator = (props) => {
+    const { setData: updateData, setValid: updateValidity, data } = props
     const MAX_NUMBER_OF_LAYERS = 5
     const addLayerHandler = React.useCallback(() => {
-        if (props.data.layers.length < MAX_NUMBER_OF_LAYERS) {
-            props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { layers: old.calculator.given.layers.concat({ spacing: null, resistance: null }) } } }))
-            props.setValid(old => ({ layers: old.layers.concat({ spacing: true, resistance: true }) }))
+        if (data.layers.length < MAX_NUMBER_OF_LAYERS) {
+            updateData(old => ({ ...old, calculator: { ...old.calculator, given: { layers: old.calculator.given.layers.concat({ spacing: null, resistance: null }) } } }))
+            updateValidity(old => ({ layers: old.layers.concat({ spacing: true, resistance: true }) }))
         }
-    }, [props.setData, props.setValid, props.data.layers.length])
+    }, [data.layers.length, updateData, updateValidity])
 
     const removeLayerHandler = React.useCallback((index) => {
         if (index !== 0) {
-            props.setData(old => ({ ...old, calculator: { ...old.calculator, given: { layers: old.calculator.given.layers.filter((_, l) => l !== index) } } }))
-            props.setValid(old => ({ layers: old.layers.filter((_, l) => l !== index) }))
+            updateData(old => ({ ...old, calculator: { ...old.calculator, given: { layers: old.calculator.given.layers.filter((_, l) => l !== index) } } }))
+            updateValidity(old => ({ layers: old.layers.filter((_, l) => l !== index) }))
         }
-    }, [props.setData])
+    }, [updateData, updateValidity])
 
     const setValue = React.useCallback((index, property, value) => {
-        props.setData(old => ({
+        updateData(old => ({
             ...old, calculator: {
                 ...old.calculator,
                 given: {
@@ -36,11 +37,11 @@ const WennerCalculator = (props) => {
                 }
             }
         }))
-    }, [props.setData])
+    }, [updateData])
 
     const setValid = React.useCallback((index, property, value) => {
         const validation = fieldValidation(value, property)
-        props.setValid(old => ({
+        updateValidity(old => ({
             layers: Object.assign([], old.layers, {
                 [index]: {
                     ...old.layers[index],
@@ -50,7 +51,7 @@ const WennerCalculator = (props) => {
         }))
         if (validation.valid)
             setValue(index, property, validation.value)
-    }, [props.setValid, setValue])
+    }, [updateValidity, setValue])
 
     return (
         <>

@@ -22,7 +22,7 @@ const useMapLayers = ({ navigateToEditMapLayer, goBack }) => {
 
     const dispatch = useDispatch()
 
-    const onEdit = useCallback((layerId) => navigateToEditMapLayer(false, layerId), [])
+    const onEdit = useCallback((layerId) => navigateToEditMapLayer(false, layerId), [navigateToEditMapLayer])
 
     const onGoTo = useCallback((mapRegion) => {
         if (mapRegion?.valid !== true)
@@ -56,7 +56,7 @@ const useMapLayers = ({ navigateToEditMapLayer, goBack }) => {
             navigateToEditMapLayer(true)
             :
             dispatch(showPaywall())
-    }, [isPro, dispatch])
+    }, [isPro, dispatch, navigateToEditMapLayer])
 
     return {
         visible,

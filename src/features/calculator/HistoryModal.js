@@ -21,15 +21,15 @@ const HistoryModal = (props) => {
     const [visible, setVisible] = useState(false)
     const [historyList, setHistoryList] = useState([])
     const [loading, setLoading] = useState(true)
-
+    const { onDeleteHandler, loadHandler, onDeleteAllHandler, resetCalculator } = props
     const displayModal = React.useCallback(async () => {
         setVisible(true)
         const {
-  response,
-  status
-} = await getCalculatorListByType({
-  calculatorType: props.calculatorType
-})
+            response,
+            status
+        } = await getCalculatorListByType({
+            calculatorType: props.calculatorType
+        })
         if (status === 200) {
             setHistoryList(response.map(({ id, name, type, data, latitude, longitude, timeCreated }) => ({
                 id, name, calculatorType: type, latitude, longitude, timeCreated, data
@@ -39,7 +39,7 @@ const HistoryModal = (props) => {
         else {
             errorHandler(status)
         }
-    }, [setLoading, setHistoryList, setVisible])
+    }, [setLoading, setHistoryList, setVisible, props.calculatorType])
 
     const hideModal = React.useCallback(() => {
         setVisible(false)
@@ -48,9 +48,9 @@ const HistoryModal = (props) => {
 
     const loadCalculatorHandler = React.useCallback(async (data, id, timeCreated) => {
         setLoading(true)
-        setTimeout(() => { props.loadHandler(data, id, timeCreated) }, 20)
+        setTimeout(() => { loadHandler(data, id, timeCreated) }, 20)
         setVisible(false)
-    }, [props.loadHandler, setLoading, setVisible])
+    }, [loadHandler, setLoading, setVisible])
 
     const renderItem = React.useCallback(({ item, index }) => {
         return (
@@ -64,28 +64,28 @@ const HistoryModal = (props) => {
                 subtitle={getFormattedDate(item.timeCreated)}
             />
         )
-    }, [loadCalculatorHandler, props.activeCalculatorId])
+    }, [loadCalculatorHandler, props.activeCalculatorId, deleteHistoryItem, props.calculatorType])
 
     const deleteHistoryItem = React.useCallback((id) => {
         setHistoryList(old => old.filter(item => item.id !== id))
-        props.onDeleteHandler(id)
-    }, [setHistoryList])
+        onDeleteHandler(id)
+    }, [setHistoryList, onDeleteHandler])
 
     const deleteAllHandler = React.useCallback(async () => {
         const confirm = await warningHandler(47, translate('actions.deleteAll'), translate('actions.cancel'))
         if (confirm) {
             setLoading(true)
-            const deleteConfirm = await props.onDeleteAllHandler()
+            const deleteConfirm = await onDeleteAllHandler()
             if (deleteConfirm) {
                 setVisible(false)
-                props.resetCalculator()
+                resetCalculator()
             }
             else {
                 errorHandler(648)
                 setLoading(false)
             }
         }
-    }, [setLoading, props.resetCalculator, props.onDeleteAllHandler, setVisible])
+    }, [setLoading, resetCalculator, onDeleteAllHandler, setVisible])
 
     return (
         <>

@@ -54,7 +54,7 @@ const useExternalLinkSettings = ({ navigateToExternalLink }) => {
             (link) => navigateToExternalLink(link, true))
         if (componentMounted.current)
             setScanDisabled(false)
-    }, [])
+    }, [navigateToExternalLink])
 
     return {
         records,

@@ -12,7 +12,7 @@ const useItemPhotos = ({ itemId, itemType, imageUris }) => {
     const [imageViewIndex, setImageViewIndex] = useState(0)
     const limitReached = imageUris.length >= PHOTO_LIMIT
 
-    const onAddPhoto = useCallback(() => openImagePicker({ itemType, itemId }), [])
+    const onAddPhoto = useCallback(() => openImagePicker({ itemType, itemId }), [itemId, itemType, openImagePicker])
 
 
     const onDeletePhoto = useCallback((index) => {
@@ -20,7 +20,7 @@ const useItemPhotos = ({ itemId, itemType, imageUris }) => {
         closeImageView()
         if (photoListRef.current.scrollToIndex)
             photoListRef.current.scrollToIndex({ index: 0, animated: true })
-    }, [dispatch])
+    }, [dispatch, closeImageView])
 
     const closeImageView = useCallback(() => {
         setImageViewVisible(false)

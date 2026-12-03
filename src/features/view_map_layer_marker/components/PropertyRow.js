@@ -6,7 +6,7 @@ import { basic400 } from '../../../styles/colors'
 
 
 const PropertyRow = ({ property, value, isEven }) => {
-  const convertedValue = useMemo(() => convertValue(value), [])
+  const convertedValue = useMemo(() => convertValue(value), [value])
   return (
     <View
       style={isEven ? styles.row : styles.row_colored}>
@@ -35,7 +35,6 @@ const styles = StyleSheet.create({
   },
   value: {
     flex: 1,
-    alignItems: 'flex-start',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 12

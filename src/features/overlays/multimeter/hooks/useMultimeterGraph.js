@@ -13,7 +13,7 @@ export const useMultimeterGraph = (history, xMax, yMax) => {
     const viewport = useMemo(() => ({
         y: [Y_MIN, yMax],
         x: [xMax, X_MIN]
-    }), [yMax, xMax])
+    }), [yMax, xMax, Y_MIN])
     //console.log(new Date(viewport.x[0]).getSeconds(), new Date(viewport.x[1]).getSeconds())
 
     const xAxis = useMemo(() => ({
@@ -38,7 +38,7 @@ export const useMultimeterGraph = (history, xMax, yMax) => {
         font,
         tickCount: 5,
         domain: [Y_MIN, yMax]
-    }]), [font, yMax])
+    }]), [font, yMax, Y_MIN])
 
     return {
         data: history,

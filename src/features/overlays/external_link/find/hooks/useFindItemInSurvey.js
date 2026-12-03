@@ -40,7 +40,7 @@ const useFindItemInSurvey = ({ uid, name, latitude, longitude, itemType, navigat
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [itemType, name, uid])
 
     const searchByDistance = useCallback(async () => {
         dispatch(updateLoader(translateOverlay('externalLink.searching')))
@@ -70,7 +70,7 @@ const useFindItemInSurvey = ({ uid, name, latitude, longitude, itemType, navigat
 
     const navigateToView = useCallback((id) => {
         navigateToItem(id)
-    }, [])
+    }, [navigateToItem])
 
 
     return {

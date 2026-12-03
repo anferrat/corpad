@@ -56,7 +56,7 @@ const ItemList = ({ itemType, navigateToView }) => {
             EventRegister.removeEventListener(onUpdateHandler)
             EventRegister.removeEventListener(onDeleteHandler)
         }
-    }, [t.settings.appliedFilters, t.settings.displayedReading, dispatch])
+    }, [t.settings.appliedFilters, t.settings.displayedReading, dispatch, itemType])
 
     useEffect(() => { //loading data from database to state
         let cancelled = false
@@ -108,22 +108,23 @@ const ItemList = ({ itemType, navigateToView }) => {
         return () => {
             cancelled = true
         }
+        //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [t.settings.refreshing, dispatch])
 
     useEffect(() => {
         return () => {
             dispatch(resetListState(itemType))
         }
-    }, [dispatch])
+    }, [dispatch, itemType])
 
     const refreshHandler = React.useCallback(() => { //refresh
         dispatch(setRefresh(itemType))
-    }, [dispatch])
+    }, [dispatch, itemType])
 
     const offsetHandler = React.useCallback(() => { // sets offset + 1, triggers loading more data from database (pagination)
         if (!t.settings.refreshing && !t.settings.endReached)
             dispatch(setOffset(itemType))
-    }, [t.settings.refreshing, !t.settings.endReached, dispatch])
+    }, [t.settings.refreshing, t.settings.endReached, dispatch, itemType])
 
     const renderItem = React.useCallback(({ item }) => <DisplayCard
         timeModified={item.timeModified} // timeModified is used in React.memo to initiate rerender. if doesn't change DisplayCard won't rerender
@@ -152,18 +153,18 @@ const ItemList = ({ itemType, navigateToView }) => {
             visible={!t.settings.refreshing} />, [t.settings.refreshing, t.settings.filterCounter])
 
     //When elements are updated from outside we only recieve an id, so we create a blocking view with loading indicator while data is fetched from db to update that element.
-    const UpdatingView = React.memo(({ updating }) => updating ? <View style={styles.backdrop}><ActivityIndicator color={primary} size='large' /></View> : null)
+    const updatingView = React.useMemo(() => t.settings.updating ? <View style={styles.backdrop}><ActivityIndicator color={primary} size='large' /></View> : null, [t.settings.updating])
 
     //Keep timeModified as part of the key. When card is updated, it will reset internal card state
     const keyExtractor = React.useCallback((item) => itemType + item.uid + item.timeModified, [itemType])
 
-    const Header = React.memo(() => <ListHeader
+    const header = React.useMemo(() => <ListHeader
         itemType={itemType}
-        translateY={translateY} />)
+        translateY={translateY} />, [translateY, itemType])
 
     return (
         <>
-            <Header />
+            {header}
             <FlatList
                 contentContainerStyle={itemType === 'PIPELINE' ? styles.containerPipeline : styles.container}
                 keyExtractor={keyExtractor}
@@ -185,7 +186,7 @@ const ItemList = ({ itemType, navigateToView }) => {
                     }
                 )}
             />
-            <UpdatingView updating={t.settings.updating} />
+            {updatingView}
         </>
     )
 }

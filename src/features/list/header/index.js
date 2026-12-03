@@ -39,7 +39,7 @@ const ListHeader = ({ itemType, translateY, opacity }) => {
                 </View>
             </Animated.View>
         )
-    else return <View style={styles.mainView}></View>
+    else return <View style={styles.mainView} />
 }
 
 export default ListHeader

@@ -86,7 +86,7 @@ const pointIcons = {
 }
 
 export const getPointIcon = (isSelectable = false, color = StrokeColors.BLUE) => {
-    return pointIcons[isSelectable][color] ?? pointIcons[false][StrokeColors.BLUE]
+    return pointIcons[isSelectable][color] ?? pointIcons.false[StrokeColors.BLUE]
 }
 
 export const getMapIcon = (icon, status) => {

@@ -2,8 +2,15 @@ import React from 'react'
 import InputField from '../../../components/Input'
 
 const InputDataField = (props) => {
-    const setValue = React.useCallback((value) => props.setValue(props.index, props.property, value), [props.setValue, props.index, props.property])
-    const setValid = React.useCallback(() => props.setValid(props.index, props.property, props.value), [props.setValid, props.property, props.index, props.value])
+    const {
+        setValue: updateValue,
+        setValid: updateValidity,
+        index,
+        property,
+        value
+    } = props
+    const setValue = React.useCallback((nextValue) => updateValue(index, property, nextValue), [updateValue, index, property])
+    const setValid = React.useCallback(() => updateValidity(index, property, value), [updateValidity, index, property, value])
     return <InputField
         keyboardType={'numeric'}
         disabled={props.disabled}

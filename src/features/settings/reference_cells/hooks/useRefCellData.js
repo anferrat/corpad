@@ -43,7 +43,7 @@ const useRefCellData = () => {
             if (~updatedIndex)
                 EventRegister.emit('MAIN_REFERENCE_UPDATED', { id: referenceCells[updatedIndex].id })
         }
-    }, [])
+    }, [referenceCells, navigation.goBack])
 
     const updateMain = useCallback(async (id) => {
         const { status } = await updateMainReferenceCell({ id }, er => errorHandler(er))

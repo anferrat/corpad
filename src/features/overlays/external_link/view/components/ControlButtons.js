@@ -5,6 +5,10 @@ import { Icon, ListItem, Text } from '@ui-kitten/components'
 import { primary } from '../../../../../styles/colors'
 import { translateOverlay } from '../../../../../localization'
 
+const accessoryPlusCircle = (props) => <Icon {...props} fill={primary} name='plus-circle' />
+
+const accessorySearch = (props) => <Icon {...props} fill={primary} name='search' />
+
 const ControlButtons = ({ loading, goToFindInSurvey, isSurveyLoaded, addToSurvey, isCreating }) => {
     if (!isSurveyLoaded && !loading)
         return (
@@ -28,12 +32,12 @@ const ControlButtons = ({ loading, goToFindInSurvey, isSurveyLoaded, addToSurvey
                         title={translateOverlay('externalLink.addToSurvey')}
                         description={translateOverlay('externalLink.createItemDescription')}
                         disabled={loading || isCreating}
-                        accessoryLeft={isCreating ? activity : (props) => <Icon {...props} fill={primary} name='plus-circle' />} />
+                        accessoryLeft={isCreating ? activity : accessoryPlusCircle} />
                     <ListItem
                         style={styles.listItem}
                         title={translateOverlay('externalLink.findInSurvey')}
                         description={translateOverlay('externalLink.findItemDescription')}
-                        accessoryLeft={(props) => <Icon {...props} fill={primary} name='search' />}
+                        accessoryLeft={accessorySearch}
                         disabled={loading || isCreating}
                         onPress={goToFindInSurvey}
                     />

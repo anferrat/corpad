@@ -19,7 +19,7 @@ const SurveyNameView = ({ name, inputText, updateSurveyName, resetNameInput, onC
     const hideModal = useCallback(() => {
         setVisible(false)
         resetNameInput()
-    }, [])
+    }, [resetNameInput])
     return (
         <View style={styles.surveyTitle}>
             <View style={styles.titleView}>

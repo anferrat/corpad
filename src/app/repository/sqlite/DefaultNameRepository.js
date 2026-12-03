@@ -39,7 +39,7 @@ export class DefaultNameRepository extends SQLiteRepository {
             return this.generateArray(result.rows.length, result.rows.item).map(({ type, name }) => ({ type, name }))
         }
         catch (err) {
-            throw new Error(errors.DATABASE, `Unable to get default name fro type ${type}`, err)
+            throw new Error(errors.DATABASE, `Unable to get default names`, err)
         }
     }
 }

@@ -3,7 +3,7 @@ export class PropertyConverter {
 
     getValueFromAttributeMap(value = null, attributeMap) {
         let result = null
-        for (i = 0; i < attributeMap.length; i++) {
+        for (let i = 0; i < attributeMap.length; i++) {
             if (~attributeMap[i].mappedValues.indexOf(value)) {
                 result = attributeMap[i].index
                 break

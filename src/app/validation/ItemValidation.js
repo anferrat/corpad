@@ -100,14 +100,6 @@ export class ItemValidation extends Validation {
         )
     }
 
-    getNearbyItems(obj) {
-        return this.validate(obj,
-            object({
-                itemType: this.itemType.required()
-            })
-        )
-    }
-
     getById(obj) {
         return this.validate(obj,
             object({

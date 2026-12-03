@@ -17,7 +17,7 @@ const FileData = ({ navigateToSpreadsheet }) => {
     const renderIcon = React.useCallback(() => <IconButton
         iconName={'diagonal-arrow-right-up'}
         onPress={navigateToSpreadsheet.bind(this, path, fileName)}
-    />, [])
+    />, [fileName, path, navigateToSpreadsheet])
 
     return (
         <View style={{ ...globalStyle.card, ...styles.mainView }} >

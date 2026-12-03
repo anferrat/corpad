@@ -18,7 +18,7 @@ const useActiveMarkerInfo = ({ zoomToCoordinates, navigateToView, navigateToMapL
         const { latitude, longitude } = activeMarkerVisible ? activeMarker : (activeMapLayerMarkerVisible ? activeMapLayerMarker : calculatorMarker)
         if (latitude !== null && longitude !== null)
             zoomToCoordinates(latitude, longitude)
-    }, [activeMarkerVisible, activeMapLayerMarkerVisible, activeMarker.latitude, activeMarker.longitude, activeMapLayerMarker.latitude, activeMapLayerMarker.longitude, calculatorMarker.latitude, calculatorMarker.longitude, activeCalculatorMarkerVisibe])
+    }, [activeMarkerVisible, activeMapLayerMarkerVisible, activeMarker, activeMapLayerMarker, calculatorMarker, zoomToCoordinates])
 
     const onPress = useCallback(() => {
         if (activeMarkerVisible)
@@ -27,7 +27,7 @@ const useActiveMarkerInfo = ({ zoomToCoordinates, navigateToView, navigateToMapL
             navigateToMapLayerPointView(activeMapLayerMarker.layerId, activeMapLayerMarker.index)
         else if (activeCalculatorMarkerVisibe)
             navigateToCalculatorView(calculatorMarker.calculatorId, calculatorMarker.calculatorType)
-    }, [activeMarker.itemType, activeMarker.id, activeMarkerVisible, navigateToView, activeMapLayerMarker.layerId, activeMapLayerMarker.index, navigateToMapLayerPointView, activeCalculatorMarkerVisibe, calculatorMarker.calculatorId, calculatorMarker.calculatorType])
+    }, [activeMapLayerMarkerVisible, navigateToCalculatorView, activeMarker.itemType, activeMarker.id, activeMarkerVisible, navigateToView, activeMapLayerMarker.layerId, activeMapLayerMarker.index, navigateToMapLayerPointView, activeCalculatorMarkerVisibe, calculatorMarker.calculatorId, calculatorMarker.calculatorType])
 
     const onShare = useCallback(() => {
         if (activeMarkerVisible)

@@ -10,7 +10,7 @@ export const useTestPointHideEmptyToggleFilter = ({ closeSheet }) => {
     const onApply = useCallback((filterInner) => {
         dispatch(applyFilter(ItemTypes.TEST_POINT, 'hideEmptyTestPoints', filterInner))
         closeSheet()
-    }, [dispatch])
+    }, [dispatch, closeSheet])
 
     return {
         filter,

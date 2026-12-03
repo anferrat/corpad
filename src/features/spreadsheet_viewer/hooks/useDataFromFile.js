@@ -19,8 +19,6 @@ export const useDataFromFile = (uri) => {
 
     useEffect(() => {
         const loadData = async () => {
-            if (!values.loading)
-                setValues(old => ({ ...old, loading: true }))
             const { response, status } = await loadSpreadsheetFile({ path: uri })
             if (status === 200) {
                 const { rowLimitReached, fieldsLimitReached, fields, data } = response
@@ -39,6 +37,6 @@ export const useDataFromFile = (uri) => {
             }
         }
         loadData()
-    }, [navigation.goBack])
+    }, [navigation.goBack, uri])
     return values
 }

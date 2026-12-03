@@ -10,7 +10,7 @@ export const useTestPointFilterButton = ({ closeSheet }) => {
     const onResetPress = useCallback(() => {
         closeSheet()
         dispatch(resetFilters(ItemTypes.TEST_POINT))
-    }, [dispatch])
+    }, [dispatch, closeSheet])
 
     return {
         onResetPress,

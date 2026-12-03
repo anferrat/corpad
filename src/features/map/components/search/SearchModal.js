@@ -53,7 +53,7 @@ const SearchModal = ({ hideModal, keyword, onChangeKeyword, markersFound, showOn
             markerType={item.markerType}
             status={item.status}
             location={item.location} />
-    ), [])
+    ), [showOnMap])
 
     const onSubmitEditing = React.useCallback(() => {
         if (markersFound[0] && !searching) {

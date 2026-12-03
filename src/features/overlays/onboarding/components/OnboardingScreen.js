@@ -12,6 +12,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 const OnboardingScreen = () => {
     const { primary, markVisited } = useOnboardingScreen()
     const insets = useSafeAreaInsets()
+    const doneButton = () => (
+        <View
+            style={styles.doneButton}>
+            <IconButton
+                iconName='checkmark-circle-2'
+                onPress={markVisited} />
+        </View>
+    )
     return (
         <>
             <FocusAwareStatusBar
@@ -20,15 +28,7 @@ const OnboardingScreen = () => {
                 barStyle='dark-content' />
             <Onboarding
                 bottomBarHeight={60 + insets.bottom}
-                DoneButtonComponent={
-                    () => (
-                        <View
-                            style={styles.doneButton}>
-                            <IconButton
-                                iconName='checkmark-circle-2'
-                                onPress={markVisited} />
-                        </View>
-                    )}
+                DoneButtonComponent={doneButton}
                 controlStatusBar={false}
                 onSkip={markVisited}
                 onDone={markVisited}

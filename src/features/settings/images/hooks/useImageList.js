@@ -65,7 +65,7 @@ const useImageList = ({ goBack, navigateToItem }) => {
             onImageViewClose()
             navigateToItem(item.id, item.type)
         }
-    }, [item])
+    }, [item, navigateToItem, onImageViewClose])
 
     const onImageViewClose = useCallback(() => {
         setIsViewVisible(false)

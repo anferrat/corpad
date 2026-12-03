@@ -1,6 +1,6 @@
 export class FileNameGenerator {
     constructor() {
-        this.invalidCharsRegex = /[\/:*?"<>|\\]/g;
+        this.invalidCharsRegex = /[\\/:*?"<>|\\]/g;
     }
 
     monthToString(month) {

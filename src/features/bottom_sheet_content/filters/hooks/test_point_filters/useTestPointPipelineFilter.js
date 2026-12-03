@@ -36,7 +36,7 @@ export const useTestPointPipelineFilter = ({ visible }) => {
         return () => {
             EventRegister.removeEventListener(deleteListener)
         }
-    }, [dispatch])
+    }, [dispatch, filter])
 
     const onApply = useCallback((filterInner) => dispatch(applyFilter(ItemTypes.TEST_POINT, 'pipelines', filterInner)), [dispatch])
     return {

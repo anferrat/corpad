@@ -6,11 +6,13 @@ export const useToggle = ({ isChecked, onApply }) => {
     useEffect(() => {
         if (turnedOn !== isChecked)
             onApply(turnedOn)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [turnedOn])
 
     useEffect(() => {
         if (turnedOn !== isChecked)
             setTurnedOn(isChecked)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isChecked])
 
     return {

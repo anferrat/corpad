@@ -77,7 +77,7 @@ const useExportItemProperties = ({ navigateToExportOverview, navigateToExportPot
             navigateToExportOverview()
         else
             navigateToExportSubitems()
-    }, [itemType])
+    }, [itemType, navigateToExportOverview, navigateToExportPotentials, navigateToExportSubitems])
 
     return {
         itemType,

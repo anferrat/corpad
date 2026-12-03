@@ -5,7 +5,8 @@ import LayerTitle from './LayerTitle'
 import { translateCalculator } from '../../../localization'
 
 const WennerLayer = (props) => {
-    const removeLayerHandler = React.useCallback(() => { props.removeLayerHandler(props.index) }, [props.removeLayerHandler, props.index])
+    const { removeLayerHandler: removeLayer, index } = props
+    const removeLayerHandler = React.useCallback(() => { removeLayer(index) }, [removeLayer, index])
     if (props.data.length > props.index)
         return (
             <>

@@ -21,20 +21,20 @@ const reg = (expression) => new RegExp(expression)
 const validate = (v, type) => {
     switch (type) {
         case 'longitude':
-            return (reg('^[+-]?((180\.?0*$)|(((1[0-7][0-9])|([0-9]{0,2}))\.?[0-9]*$))').test(v) && (v <= 180) && (v >= -180)) || isNull(v)
+            return (reg('^[+-]?((180.?0*$)|(((1[0-7][0-9])|([0-9]{0,2})).?[0-9]*$))').test(v) && (v <= 180) && (v >= -180)) || isNull(v)
         case 'latitude':
-            return (reg('^[+-]?((90\.?0*$)|(([0-8]?[0-9])\.?[0-9]*$))').test(v) && (v <= 90) && (v >= -90) || isNull(v))
+            return (reg('^[+-]?((90.?0*$)|(([0-8]?[0-9]).?[0-9]*$))').test(v) && (v <= 90) && (v >= -90) || isNull(v))
         case 'potential':
             return !isNaN(v)
         case 'potentialAc':
             return !isNaN(v) && v >= 0
         case 'name':
-            return isNull(v) || reg('^[-a-zA-Z0-9_.\s() ]*$').test(v) && String(v).length <= 40
+            return isNull(v) || reg('^[-a-zA-Z0-9_.() ]*$').test(v) && String(v).length <= 40
         case 'defaultName':
-            return isNull(v) || reg('^[-a-zA-Z0-9_.\s() ]*$').test(v) && String(v).length <= 30
+            return isNull(v) || reg('^[-a-zA-Z0-9_.() ]*$').test(v) && String(v).length <= 30
         case 'name_not_empty':
         case 'surveyName':
-            return !isNull(v) && reg('^[-a-zA-Z0-9_.\s() ]*$').test(v) && String(v).length <= 40
+            return !isNull(v) && reg('^[-a-zA-Z0-9_.() ]*$').test(v) && String(v).length <= 40
         case 'location':
             return isNull(v) || String(v).length <= 80
         case 'comment':
@@ -61,7 +61,7 @@ const validate = (v, type) => {
         case 'area':
             return !isNaN(v)
         case 'potentialName':
-            return !isNull(v) && reg('^[-a-zA-Z0-9_.\s() ]*$').test(v) && String(v).length <= 12 && String(v).length >= 2
+            return !isNull(v) && reg('^[-a-zA-Z0-9_.() ]*$').test(v) && String(v).length <= 12 && String(v).length >= 2
         case 'testPointType':
             return !isNull(v)
         case 'timeCreated':

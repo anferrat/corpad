@@ -13,8 +13,7 @@ const UnitSelect = ({ unit, updateUnit }) => {
             label={translate('measurements.potentialUnit')}
             selectedIndex={unit}
             onSelect={updateUnit}
-            itemList={itemList}>
-        </Select>
+            itemList={itemList} />
     )
 }
 

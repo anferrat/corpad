@@ -30,13 +30,13 @@ const useExportSubitems = (navigateToExportOverview) => {
         return () => {
             componentMounted.current = false
         }
-    }, [])
+    }, [itemType])
 
     const toggleSubitemProperty = useCallback((subitemType, property) => dispatch(toggleExportSubitemProperty(subitemType, property)), [dispatch])
 
     const onNextPress = useCallback(() => {
         navigateToExportOverview()
-    }, [])
+    }, [navigateToExportOverview])
 
     return {
         loading,

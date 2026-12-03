@@ -121,7 +121,6 @@ export const errorMessages = {
     611: 'Unable to update potential.',
     612: 'Unable to load potential list from database.',
     613: 'An error occured while retrieving list data.',
-    614: 'Inable to loacate nearby items.',
     615: 'Unable to retrieve marker info from database.',
     616: 'Unable to update map marker.',
     618: 'An error occured while searching.',

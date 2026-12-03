@@ -19,24 +19,29 @@ const renderActionText = text => evaProps => (
 )
 
 const ResultViewWrapper = (props) => {
+    const {
+        saveHandler: save,
+        onDeleteHandler: onDelete,
+        resetHandler: reset
+    } = props
     const [saving, setSaving] = useState(false)
     const [exporting, setExporting] = useState(false)
     const saveHandler = React.useCallback(async () => {
         setSaving(true)
-        await props.saveHandler()
+        await save()
         setSaving(false)
-    }, [setSaving, props.saveHandler])
+    }, [setSaving, save])
 
     const deleteHandler = React.useCallback(async () => {
         const confirm = await warningHandler(46, translate('actions.delete'), translate('actions.cancel'))
         if (confirm) {
             setSaving(true)
-            const del = await props.onDeleteHandler()
+            const del = await onDelete()
             if (del)
-                props.resetHandler()
+                reset()
             setSaving(false)
         }
-    }, [setSaving, props.resetHandler, props.onDeleteHandler])
+    }, [setSaving, reset, onDelete])
 
     const exportHandler = async () => {
         setExporting(true)

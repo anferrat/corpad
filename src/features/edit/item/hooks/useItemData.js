@@ -42,7 +42,7 @@ const useItemData = ({ itemId, itemType, isNew, navigateToView, navigateToSubite
 
         if (loading)
             loadData()
-    }, [loading, dispatch, navigation.goBack])
+    }, [loading, dispatch, navigation.goBack, itemId, itemType])
 
     useEffect(() => {
         const onSaveHandler = EventRegister.addEventListener('onItemSave', async (itemInner) => {
@@ -80,7 +80,7 @@ const useItemData = ({ itemId, itemType, isNew, navigateToView, navigateToSubite
                 dispatch(resetState())
             }
         }
-    }, [dispatch, navigateToView, allowRemoval])
+    }, [dispatch, navigateToView, allowRemoval, itemId, itemType])
 
     const update = useCallback((value, property) => dispatch(updateEditItemProperty(value, property)), [dispatch])
 
@@ -90,16 +90,16 @@ const useItemData = ({ itemId, itemType, isNew, navigateToView, navigateToSubite
 
     const createSubitem = useCallback(async (type) => {
         const {
-  response,
-  status
-} = await createSubitemRequest({
-  subitemType: type,
-  itemId
-}, er => errorHandler(er))
+            response,
+            status
+        } = await createSubitemRequest({
+            subitemType: type,
+            itemId
+        }, er => errorHandler(er))
 
         if (status === 200)
             navigateToSubitem(response.id, true, type)
-    }, [itemId])
+    }, [itemId, navigateToSubitem])
 
     const updateTap = useCallback((value) => { dispatch(updateTapSetting(value)) }, [dispatch])
 

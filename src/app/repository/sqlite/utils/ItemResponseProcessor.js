@@ -76,7 +76,7 @@ export class ItemResponseProcessor {
     generateDisplayCardList(result, idList, itemType) {
         let map = new Map()
         let savedValue
-        for (i = 0; i < result.rows.length; i++) {
+        for (let i = 0; i < result.rows.length; i++) {
             let value = result.rows.item(i)
             if (value?.itemId !== savedValue?.itemId) {
                 if (savedValue)

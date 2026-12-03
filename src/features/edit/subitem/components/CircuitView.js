@@ -11,7 +11,7 @@ const CurrentView = ({ current, voltage, currentValid, voltageValid, validate, u
 
     const onChangeVoltage = React.useCallback((value) => update(value, 'voltage'), [update])
 
-    const onEndEditingCurrent = React.useCallback(() => validate('current'), [update])
+    const onEndEditingCurrent = React.useCallback(() => validate('current'), [validate])
 
     const onEndEditingVoltage = React.useCallback(() => validate('voltage'), [validate])
 

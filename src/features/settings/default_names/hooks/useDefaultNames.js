@@ -6,11 +6,11 @@ import { useNavigation } from "@react-navigation/native";
 import { ItemTypes, SubitemTypes } from "../../../../constants/global";
 import { ItemTypeLabels, SubitemTypeLabels } from "../../../../constants/labels";
 
-
+const INITIAL_SELECTED_TYPE = ItemTypes.TEST_POINT
 const useDefaultNames = () => {
     const [defaultNames, setDefaultNames] = useState({})
     const [loading, setLoading] = useState(true)
-    const [selectedType, setSelectedType] = useState(ItemTypes.TEST_POINT)
+    const [selectedType, setSelectedType] = useState(INITIAL_SELECTED_TYPE)
     const [pipelineNameAsDefault, setPipelineNameAsDefault] = useState(true)
     const [name, setName] = useState({
         value: true,
@@ -36,7 +36,7 @@ const useDefaultNames = () => {
                 setPipelineNameAsDefault(pipelineNameAsDefaultInner)
                 setLoading(false)
                 setName({
-                    value: defaultNamesInner[selectedType] ?? null,
+                    value: defaultNamesInner[INITIAL_SELECTED_TYPE] ?? null,
                     valid: true
                 })
             }

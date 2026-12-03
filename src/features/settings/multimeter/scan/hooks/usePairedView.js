@@ -17,7 +17,7 @@ const usePairedView = () => {
 
     useEffect(() => {
         componentMounted.current = true
-        return () => componentMounted.current = false
+        return () => { componentMounted.current = false }
     }, [])
 
     const unpairDevice = useCallback(async () => {

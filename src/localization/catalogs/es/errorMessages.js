@@ -121,7 +121,6 @@ export const errorMessages = {
     611: 'No se pudo actualizar el potencial.',
     612: 'No se pudo cargar la lista de potenciales de la base de datos.',
     613: 'Se produjo un error al recuperar los datos de la lista.',
-    614: 'No se pudieron localizar los elementos cercanos.',
     615: 'No se pudo recuperar la información del marcador de la base de datos.',
     616: 'No se pudo actualizar el marcador del mapa.',
     618: 'Se produjo un error durante la búsqueda.',

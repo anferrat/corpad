@@ -11,20 +11,21 @@ import { onSubitemSave } from '../../../../helpers/events'
 const usePotentialsData = ({ itemId, subitemId }) => {
     const potentialsData = useSelector(state => state.potentials)
     const {
-  potentials,
-  referenceCells,
-  potentialTypes,
-  loading
-} = potentialsData
+        potentials,
+        referenceCells,
+        potentialTypes,
+        loading
+    } = potentialsData
     const dispatch = useDispatch()
 
     //array of rc and types that are used for potentials add button
     const selected = useMemo(() => {
         return potentials.map(p => ({
-            referenceCellIndex: referenceCells.findIndex(rc => (rc.id === p.referenceCellId) && (rc.isPortable == p.isPortable)),
+            referenceCellIndex: referenceCells.findIndex(rc => (rc.id === p.referenceCellId) && (rc.isPortable === p.isPortable)),
             potentialTypeIndex: potentialTypes.findIndex(pt => pt.id === p.potentialTypeId)
         }
         )).filter(({ referenceCellIndex, potentialTypeIndex }) => (referenceCellIndex !== -1 && potentialTypeIndex !== -1))
+        //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [potentials.length, referenceCells, potentialTypes])
 
     useEffect(() => {
@@ -41,7 +42,7 @@ const usePotentialsData = ({ itemId, subitemId }) => {
         return () => {
             dispatch(resetPotentialsState())
         }
-    }, [dispatch])
+    }, [dispatch, itemId, subitemId])
 
     useEffect(() => {
         const onSaveHandler = EventRegister.addEventListener(onSubitemSave, async ({ potentials: potentialsInner2 }) => {
@@ -55,7 +56,7 @@ const usePotentialsData = ({ itemId, subitemId }) => {
             EventRegister.removeEventListener(onSaveHandler)
         }
     },
-        [loading])
+        [loading, subitemId])
 
 
     //creates potential in state

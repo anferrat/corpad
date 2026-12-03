@@ -109,7 +109,7 @@ export const useMultimeterModal = ({ goBack }) => {
             if (listener?.response)
                 listener.response.remove()
         }
-    }, [selectedMode, selectedRange, isAppStateActive, isFocused, captureRate, peripheralId, multimeterType, loading, connected, onHold, connecting, executing, toggleStatus, xMax])
+    }, [selectedMode, selectedRange, isAppStateActive, isFocused, captureRate, peripheralId, multimeterType, loading, connected, onHold, connecting, executing, toggleStatus, xMax, saveReading, isAvailable])
 
     useEffect(() => () => setLoading(true), [toggleStatus])
 
@@ -133,7 +133,7 @@ export const useMultimeterModal = ({ goBack }) => {
                     setOnHold(false)
                 })
         }
-    }, [isAvailable, loading, connected, executing, toggleStatus, connecting])
+    }, [isAvailable, loading, connected, executing, toggleStatus, connecting, goBack])
 
     useEffect(() => () => {
         //Stop capture when leaving MM modal
@@ -153,7 +153,7 @@ export const useMultimeterModal = ({ goBack }) => {
                 type: 'successToast',
                 visibilityTime: 1000,
                 autoHide: true,
-                 props: { text: translateMultimeterOverlay('readingSaved') }
+                props: { text: translateMultimeterOverlay('readingSaved') }
             }))
     }, [])
 

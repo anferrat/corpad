@@ -31,7 +31,7 @@ const usePaywall = () => {
         }
         if (isUnavailable)
             loadData()
-    }, [visible, isInternetOn])
+    }, [visible, isInternetOn, isUnavailable])
 
     const onClose = useCallback(() => {
         dispatch(hidePaywall())

@@ -18,7 +18,7 @@ const SearchBar = ({ satelliteMode }) => {
         StatusBar.setBarStyle('dark-content')
     useEffect(() => {
         return () => modalEnabled ? StatusBar.setBarStyle(satelliteMode ? 'light-content' : 'dark-content') : null
-    }, [modalEnabled])
+    }, [modalEnabled, satelliteMode])
 
 
     return (

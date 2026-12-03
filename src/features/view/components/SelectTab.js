@@ -5,7 +5,7 @@ import { basic300 } from '../../../styles/colors'
 
 
 const SelectTab = ({ selectedTabIndex, labels, onPress, visible }) => {
-    React.useCallback(index => onPress(index), [])
+    React.useCallback(index => onPress(index), [onPress])
     if (visible)
         return (
             <View style={styles.container}>

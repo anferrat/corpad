@@ -207,7 +207,7 @@ export const getSideIcon = (fromAtoB) => {
 }
 
 export const getItemIcon = (itemType) => {
-    if (itemType = 'TEST_POINT')
+    if (itemType === 'TEST_POINT')
         return 'TSS'
     else if (itemType === 'RECTIFIER')
         return 'RT'
@@ -237,7 +237,7 @@ export const getTextByWarningType = (warning) => {
     }
 }
 
-export const getDefaultUnit = (unitList, defaultUnitIndex, extraData=[], referenceCellIndex = undefined) => {
+export const getDefaultUnit = (unitList, defaultUnitIndex, extraData = [], referenceCellIndex = undefined) => {
     if (unitList.length === 0)
         return null
     else
@@ -257,7 +257,7 @@ export const getDefaultUnit = (unitList, defaultUnitIndex, extraData=[], referen
             if (unit) {
                 if (!isNaN(unit[unit.length - 1]))
                     return {
-                        main: unit.slice(0,unit.length - 1),
+                        main: unit.slice(0, unit.length - 1),
                         format: 'super',
                         script: unit.slice(-1)
                     }

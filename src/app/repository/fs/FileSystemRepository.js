@@ -191,6 +191,8 @@ export class FileSystemRepository {
             case FileSystemLocations.ASSETS:
                 if (uid)
                     return `${this.assetsFolder}/${uid}`
+                else
+                    throw new Error(errors.FILESYSTEM, `Unknown destination ${location}.`, 'Location doesnt exist', 406)
             default:
                 throw new Error(errors.FILESYSTEM, `Unknown destination ${location}.`, 'Location doesnt exist', 406)
         }

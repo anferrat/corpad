@@ -5,7 +5,7 @@ export class FieldConverter {
 
     convertName(name) {
         //make sure this matches reg expression in Validation.name!
-        return name.replace(new RegExp(`[^-a-zA-Z0-9_.\s() ]`, 'g'), '')
+        return name.replace(new RegExp(`[^-a-zA-Z0-9_.() ]`, 'g'), '')
     }
 
     truncate(string, length) {

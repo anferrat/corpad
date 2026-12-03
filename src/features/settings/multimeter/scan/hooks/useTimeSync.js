@@ -25,7 +25,7 @@ export const useTimeSync = () => {
     useEffect(() => {
         componentMounted.current = true
         loadInfo()
-        return () => componentMounted.current = false
+        return () => { componentMounted.current = false }
     }, [])
 
     const loadInfo = async () => {
