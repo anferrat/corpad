@@ -53,9 +53,17 @@ export const applyDeclination = (bearing, declination) => {
     return normalizeDegrees(bearing - declination)
 }
 
-export const createBearingVector = (bearing) => {
+export const createBearingVector = (bearing, useIOSReferenceFrame = false) => {
     'worklet'
     const radians = bearing * Math.PI / 180
+    if (useIOSReferenceFrame) {
+        return {
+            x: Math.cos(radians),
+            y: -Math.sin(radians),
+            z: 0
+        }
+    }
+
     return {
         x: Math.sin(radians),
         y: Math.cos(radians),
@@ -158,12 +166,12 @@ export const transformWorldVectorToDevice = (vector, attitude) => {
     return rotateVector(vector, conjugateQuaternion(quaternion))
 }
 
-export const calculateTiltCompensatedAngle = (bearing, attitude) => {
+export const calculateTiltCompensatedAngle = (bearing, attitude, useIOSReferenceFrame = false) => {
     'worklet'
     if (!Number.isFinite(bearing) || !attitude)
         return null
 
-    const deviceVector = transformWorldVectorToDevice(createBearingVector(bearing), attitude)
+    const deviceVector = transformWorldVectorToDevice(createBearingVector(bearing, useIOSReferenceFrame), attitude)
     if (deviceVector === null || Math.hypot(deviceVector.x, deviceVector.y) < 0.0001)
         return null
 

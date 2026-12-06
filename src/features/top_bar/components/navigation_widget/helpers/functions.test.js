@@ -2,6 +2,7 @@ import {
     applyDeclination,
     calculateTiltCompensatedAngle,
     calculateAngularDistance,
+    createBearingVector,
     getNearbyExitRadius,
     getNearbyRadius,
     isNearby,
@@ -49,8 +50,30 @@ describe('navigation widget calculations', () => {
         expect(calculateTiltCompensatedAngle(90, identity)).toBeCloseTo(90)
     })
 
+    test('uses the correct bearing-vector axes for each sensor reference frame', () => {
+        const androidNorth = createBearingVector(0)
+        const iosNorth = createBearingVector(0, true)
+        const iosEast = createBearingVector(90, true)
+
+        expect(androidNorth.x).toBeCloseTo(0)
+        expect(androidNorth.y).toBeCloseTo(1)
+        expect(iosNorth.x).toBeCloseTo(1)
+        expect(iosNorth.y).toBeCloseTo(0)
+        expect(iosEast.x).toBeCloseTo(0)
+        expect(iosEast.y).toBeCloseTo(-1)
+    })
+
     test('accounts for device rotation', () => {
         expect(calculateTiltCompensatedAngle(0, zRotation(90))).toBeCloseTo(90)
+    })
+
+    test('points north correctly when the iOS device is aligned with magnetic north', () => {
+        const northAlignedIOSAttitude = zRotation(-90)
+
+        expect(calculateTiltCompensatedAngle(0, northAlignedIOSAttitude, true)).toBeCloseTo(0)
+        expect(calculateTiltCompensatedAngle(90, northAlignedIOSAttitude, true)).toBeCloseTo(90)
+        expect(calculateTiltCompensatedAngle(180, northAlignedIOSAttitude, true)).toBeCloseTo(180)
+        expect(calculateTiltCompensatedAngle(270, northAlignedIOSAttitude, true)).toBeCloseTo(270)
     })
 
     test('uses accuracy-aware nearby thresholds with hysteresis', () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import Animated, {
     IOSReferenceFrame,
     SensorType,
@@ -17,6 +17,7 @@ import { calculateAngularDistance, calculateRotationAngle, calculateTiltCompensa
 const SENSOR_INTERVAL = 50
 const SENSOR_TIMEOUT = 5000
 const ANGLE_DEADBAND = 2
+const USE_IOS_REFERENCE_FRAME = Platform.OS === 'ios'
 
 const NavigationArrow = ({ bearing, loading, onReady, onUnavailable }) => {
     const sensor = useAnimatedSensor(SensorType.ROTATION, {
@@ -55,7 +56,9 @@ const NavigationArrow = ({ bearing, loading, onReady, onUnavailable }) => {
             return {
                 attitude,
                 hasSensorReading,
-                angle: hasSensorReading ? calculateTiltCompensatedAngle(targetBearing.value, attitude) : null
+                angle: hasSensorReading
+                    ? calculateTiltCompensatedAngle(targetBearing.value, attitude, USE_IOS_REFERENCE_FRAME)
+                    : null
             }
         },
         current => {
