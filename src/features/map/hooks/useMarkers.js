@@ -19,6 +19,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
     const dispatch = useDispatch()
     const { loading, activeMarker, markers, newItemMarker, satelliteMode, activeMapLayerMarker, isFirstLoad, filters, activeCalculatorMarker, mapReady, pendingMarker, fitMarkersAfterLoad } = map
     const [initialCameraState, setInitialCameraState] = useState('idle')
+    const [markerPressVersion, setMarkerPressVersion] = useState(0)
 
     const currentRegion = useRef({
         latitudeDelta: 0.0135,
@@ -34,6 +35,7 @@ const useMarkers = ({ navigateToEdit, ref }) => {
     const pendingCameraRef = useRef(false)
     const initialCameraMarkersRef = useRef(null)
     const mountedRef = useRef(true)
+    const markerPressRef = useRef(null)
     const activeMarkerRef = useRef({
         itemType: null,
         itemId: null
@@ -124,11 +126,6 @@ const useMarkers = ({ navigateToEdit, ref }) => {
         }
     }, [activateMarkerFromSource, isFocused, loading, activeMarkerRef])
 
-    useEffect(() => {
-        if (mapReady && isFocused && initialCameraState === 'idle' && !pendingCameraRef.current && activeMarker.latitude !== null && activeMarker.longitude !== null)
-            animateToCoordinates(activeMarker.latitude, activeMarker.longitude)
-    }, [activeMarker.latitude, activeMarker.longitude, animateToCoordinates, initialCameraState, isFocused, mapReady])
-
     const zoomToCoordinates = useCallback((latitude, longitude) => {
         const LATITUDE_OFFSET = 0.00007 //offset due to info view overlay
         const DELTA = 0.001
@@ -149,6 +146,36 @@ const useMarkers = ({ navigateToEdit, ref }) => {
             longitudeDelta: currentRegion.current.longitudeDelta,
         }, 300)
     }, [currentRegion, ref])
+
+    const animateToCoordinatesPreservingHeading = useCallback((latitude, longitude) => {
+        if (!ref.current?.animateCamera)
+            return animateToCoordinates(latitude, longitude)
+
+
+        ref.current.animateCamera({
+            // Supplying only the center preserves the current heading, pitch, and zoom.
+            center: {
+                latitude: latitude,
+                longitude,
+            },
+        }, { duration: 300 })
+    }, [animateToCoordinates, ref])
+
+    useEffect(() => {
+        if (activeMarker.latitude === null || activeMarker.longitude === null) {
+            markerPressRef.current = null
+            return
+        }
+
+        if (mapReady && isFocused && initialCameraState === 'idle' && !pendingCameraRef.current) {
+            const preserveHeading = markerPressRef.current === activeMarker.uid
+            markerPressRef.current = null
+            if (preserveHeading)
+                animateToCoordinatesPreservingHeading(activeMarker.latitude, activeMarker.longitude)
+            else
+                animateToCoordinates(activeMarker.latitude, activeMarker.longitude)
+        }
+    }, [activeMarker.latitude, activeMarker.longitude, activeMarker.uid, animateToCoordinates, animateToCoordinatesPreservingHeading, initialCameraState, isFocused, mapReady, markerPressVersion])
 
     useEffect(() => {
         if (initialCameraState !== 'waiting' || loading || !isFocused || !mapReady)
@@ -290,6 +317,8 @@ const useMarkers = ({ navigateToEdit, ref }) => {
 
     const onMarkerPress = useCallback((marker) => {
         hapticMapPress()
+        markerPressRef.current = marker.uid
+        setMarkerPressVersion(version => version + 1)
         dispatch(activateMarker(marker))
     }, [dispatch])
 
