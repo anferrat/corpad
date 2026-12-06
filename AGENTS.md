@@ -34,3 +34,10 @@
 
 - UI code is linted with `@react-native`; Prettier uses single quotes, no bracket spacing, trailing commas, and omitted arrow-function parentheses where valid.
 - The checked-in Azure Android pipeline calls `npm run bootstrap-ui-kitten`, but that script does not exist. The package script is `bootstrap`; update the pipeline or invoke the existing script rather than copying that CI command.
+
+## Post-Change Review
+
+- After changing app code, tests, or build configuration, complete the relevant checks and then launch the `reviewer` subagent to review the final changes against this file and the surrounding code.
+- Wait for the review report. Fix valid findings, rerun relevant checks, and review again if you made further changes.
+- Do not repeat the review if no changes have been made since the last review. Skip it for documentation-only tasks or when the user explicitly asks to skip review.
+- If the reviewer cannot be launched or cannot inspect the changes, report that rather than claiming the review passed.
